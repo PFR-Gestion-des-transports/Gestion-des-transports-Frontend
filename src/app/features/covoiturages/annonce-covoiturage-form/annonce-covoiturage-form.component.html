@@ -1,0 +1,18 @@
+<section class="page">
+  <h1>{{ id() ? 'Modifier le covoiturage' : 'Proposer un covoiturage' }}</h1>
+
+  <div class="todo">
+    <strong>À faire</strong>
+    <ul>
+      <li>
+        Création si pas d'id (<code>creer()</code>), modification sinon (<code>modifier()</code>,
+        cassé côté back : C2).
+      </li>
+      <li>
+        Véhicule : liste de <code>VehiculeApiService.mesVehiculesDisponibles()</code>. Places entre
+        1 et le nombre de places du véhicule.
+      </li>
+      <li>Date : champ datetime-local converti avec <code>depuisChampDateHeure()</code>.</li>
+    </ul>
+  </div>
+</section>

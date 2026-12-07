@@ -1,0 +1,16 @@
+:host {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.carte {
+  width: 100%;
+  max-width: 28rem;
+}
+
+.lien {
+  margin-top: 1rem;
+  text-align: center;
+}
