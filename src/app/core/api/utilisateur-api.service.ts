@@ -9,9 +9,14 @@ export class UtilisateurApiService {
   private readonly http = inject(HttpClient);
   private readonly url = apiUrl('/utilisateurs');
 
-  /** GET /utilisateurs (admin). */
+  /** GET /utilisateurs (admin) : utilisateurs non supprimés. */
   lister(): Observable<Utilisateur[]> {
     return this.http.get<Utilisateur[]>(this.url);
+  }
+
+  /** GET /utilisateurs/me : profil de l'utilisateur connecté, avec son id et ses rôles. */
+  moi(): Observable<Utilisateur> {
+    return this.http.get<Utilisateur>(`${this.url}/me`);
   }
 
   /** GET /utilisateurs/{id} (admin ou soi-même). */
@@ -24,16 +29,11 @@ export class UtilisateurApiService {
     return this.http.put<Utilisateur>(`${this.url}/${id}`, modification);
   }
 
-  /** DELETE /utilisateurs/{id} (admin). Renvoie 500 si l'utilisateur a des véhicules (M8). */
+  /**
+   * DELETE /utilisateurs/{id} (admin) : suppression logique, ses réservations à venir sont annulées.
+   * 409 s'il possède encore des véhicules ou des covoiturages à venir ou en cours.
+   */
   supprimer(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
-  }
-
-  /**
-   * GET /utilisateurs/me : profil de l'utilisateur connecté.
-   * @todo back : route absente (point C7 de l'audit). Aujourd'hui « me » est lu comme un id : erreur.
-   */
-  moi(): Observable<Utilisateur> {
-    return this.http.get<Utilisateur>(`${this.url}/me`);
   }
 }

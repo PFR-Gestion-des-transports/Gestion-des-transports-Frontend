@@ -17,7 +17,7 @@ export type RaisonDeconnexion = 'volontaire' | 'expiree';
 /**
  * Session de l'utilisateur, lue dans le JWT (sub = email, roles, exp).
  * Le token ne contient pas l'id de l'utilisateur : utiliser UtilisateurApiService.moi()
- * quand la route GET /utilisateurs/me existera (point C7 de l'audit).
+ * (GET /utilisateurs/me) pour le profil complet.
  * Pas de refresh token : à l'expiration (1 h), retour à la page de connexion.
  */
 @Injectable({ providedIn: 'root' })

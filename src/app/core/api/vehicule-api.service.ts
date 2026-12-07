@@ -29,8 +29,8 @@ export class VehiculeApiService {
   }
 
   /**
-   * GET /vehicules/service : véhicules de service réservables, filtrés sur une période.
-   * @todo back : route absente (point C8 de l'audit). Paramètres à confirmer avec l'équipe back.
+   * GET /vehicules/service : véhicules de service EN_SERVICE. Avec une période, seulement ceux
+   * qui n'ont aucune réservation active dessus. 400 si la fin n'est pas après le début.
    */
   listerVehiculesService(periode?: { debut: Date; fin: Date }): Observable<Vehicule[]> {
     let params = new HttpParams();
@@ -42,7 +42,7 @@ export class VehiculeApiService {
     return this.http.get<Vehicule[]>(`${this.url}/service`, { params });
   }
 
-  /** GET /vehicules/{id} (admin ou propriétaire ; 403 sur un véhicule de service, C8). */
+  /** GET /vehicules/{id} : véhicule de service pour tous, véhicule personnel pour l'admin ou le propriétaire (403 sinon). */
   recuperer(id: number): Observable<Vehicule> {
     return this.http.get<Vehicule>(`${this.url}/${id}`);
   }
@@ -57,7 +57,7 @@ export class VehiculeApiService {
     return this.http.post<Vehicule>(`${this.url}/service`, vehicule);
   }
 
-  /** PUT /vehicules/{id} (admin ou propriétaire). */
+  /** PUT /vehicules/{id} (admin ou propriétaire). 409 si immatriculation déjà prise. */
   modifier(id: number, vehicule: ModifierVehiculeRequest): Observable<Vehicule> {
     return this.http.put<Vehicule>(`${this.url}/${id}`, vehicule);
   }
@@ -67,7 +67,10 @@ export class VehiculeApiService {
     return this.http.patch<Vehicule>(`${this.url}/${id}/statut`, { statutVehicule });
   }
 
-  /** DELETE /vehicules/{id}. 409 si réservations actives. */
+  /**
+   * DELETE /vehicules/{id} (admin ou propriétaire) : suppression logique.
+   * 409 si réservations actives ou covoiturages à venir ou en cours (le passer hors service d'abord).
+   */
   supprimer(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }
