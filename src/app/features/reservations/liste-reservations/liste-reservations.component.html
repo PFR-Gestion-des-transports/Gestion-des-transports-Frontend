@@ -1,0 +1,34 @@
+@if (reservations().length === 0) {
+  <div class="carte" role="status">
+    <h3>Aucune réservation pour le moment</h3>
+    <p class="texte-doux">Vos réservations apparaîtront ici.</p>
+    <a class="bouton" [routerLink]="lienRecherche()">Faire une réservation</a>
+  </div>
+} @else {
+  <ul class="grille-cartes">
+    @for (reservation of reservations(); track reservation.id) {
+      <li class="carte">
+        <h3>{{ reservation.titre }}</h3>
+        <span class="pastille">{{ libellesStatut[reservation.statut] }}</span>
+        <p>{{ reservation.precision }}</p>
+        <p>Début : {{ reservation.debut | date: 'dd/MM/yyyy à HH:mm' }}</p>
+        @if (reservation.fin; as fin) {
+          <p>Fin : {{ fin | date: 'dd/MM/yyyy à HH:mm' }}</p>
+        }
+        <div class="ligne">
+          @if (reservation.lien; as lien) {
+            <a class="bouton secondaire" [routerLink]="lien">Voir le covoiturage</a>
+          }
+          @if (reservation.annulable) {
+            @if (reservation.dates) {
+              <button type="button" (click)="modifier.emit(reservation)">Modifier les dates</button>
+            }
+            <button type="button" class="secondaire" (click)="annuler.emit(reservation)">
+              Annuler la réservation
+            </button>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+}
