@@ -2,26 +2,64 @@
   max-width: 75rem;
   margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--espace-4) var(--espace-6);
   padding: var(--espace-5) var(--espace-6);
 }
 
 .logo {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
   font-weight: 800;
   font-size: 1.125rem;
   color: var(--texte);
+  white-space: nowrap;
 }
 
+.logo:hover {
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.logo-icone {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--primaire);
+}
+
+.logo-icone svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Onglets pilules sur une ligne ; s'ils ne tiennent pas (mobile), la rangée défile. */
 nav {
   display: flex;
-  flex-wrap: wrap;
   gap: var(--espace-1);
-  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  /* Laisse la place au contour de focus, que le défilement couperait sinon. */
+  padding: var(--espace-1);
 }
 
 nav a {
+  flex: none;
+  white-space: nowrap;
+  scroll-snap-align: start;
   padding: var(--espace-2) var(--espace-4);
   border-radius: var(--rayon-pilule);
   color: var(--texte-doux);
@@ -40,19 +78,84 @@ nav a.actif {
   font-weight: 600;
 }
 
-.utilisateur {
+/* Avatar et menu du compte */
+.compte {
+  flex: 1 1 0;
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: var(--espace-4);
+  justify-content: flex-end;
 }
 
-.utilisateur a {
-  color: var(--texte-doux);
+button.avatar {
+  width: 2.75rem;
+  padding: 0;
+  border-color: var(--accent);
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--texte);
+}
+
+button.avatar:hover:not(:disabled) {
+  border-color: var(--accent-survol);
+  background: var(--accent-survol);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--espace-2));
+  right: 0;
+  z-index: 10;
+  display: grid;
+  gap: var(--espace-1);
+  min-width: 15rem;
+  padding: var(--espace-3);
+  border-radius: var(--rayon-carte);
+  background: var(--surface);
+  box-shadow: var(--ombre-flottante);
+}
+
+.menu .email {
+  margin: 0;
+  padding: var(--espace-1) var(--espace-3) var(--espace-2);
+  font-size: var(--taille-petit);
+  overflow-wrap: anywhere;
+}
+
+.menu a {
+  padding: var(--espace-2) var(--espace-3);
+  border-radius: var(--rayon);
+  color: var(--texte);
   font-weight: 500;
+}
+
+.menu a:hover {
+  background: var(--primaire-clair);
+  text-decoration: none;
+}
+
+.menu button {
+  margin-top: var(--espace-2);
 }
 
 .contenu {
   max-width: 75rem;
   margin: 0 auto;
   padding: var(--espace-2) var(--espace-6) var(--espace-12);
+}
+
+/* Écran étroit : logo et avatar sur la première ligne, onglets en dessous sur toute la largeur. */
+@media (max-width: 52rem) {
+  .entete {
+    flex-wrap: wrap;
+    padding-inline: var(--espace-4);
+  }
+
+  nav {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .contenu {
+    padding-inline: var(--espace-4);
+  }
 }

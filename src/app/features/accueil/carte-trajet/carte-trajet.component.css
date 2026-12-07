@@ -45,8 +45,25 @@
   stroke-linejoin: round;
 }
 
-.detail {
+.pied {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
   padding-top: var(--espace-4);
   border-top: 1px dashed var(--bordure);
   font-size: var(--taille-petit);
+}
+
+.avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--primaire-clair);
+  color: var(--primaire);
+  font-size: 0.75rem;
+  font-weight: 700;
 }

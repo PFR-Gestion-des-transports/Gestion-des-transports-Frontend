@@ -18,7 +18,7 @@ import { RechercheRapideComponent } from './recherche-rapide/recherche-rapide.co
 /** Nombre de trajets à venir affichés sur l'accueil. */
 const NB_TRAJETS = 3;
 /** Nombre de véhicules de service libres affichés sur l'accueil. */
-const NB_VEHICULES = 4;
+const NB_VEHICULES = 3;
 
 /**
  * Accueil de l'utilisateur connecté : recherche rapide de covoiturage, raccourcis, ses prochains

@@ -4,7 +4,11 @@ import {
   ReservationVehicule,
 } from '../../core/models/api.models';
 import { depuisIsoLocal } from '../../core/utils/date-iso';
+import { initiales } from '../../core/utils/initiales';
 import { TypeTrajet } from '../../shared/libelles/libelles';
+
+/** Longueur maximale d'un modèle affiché tel quel dans la pastille ronde ("208"). */
+const MODELE_COURT = 3;
 
 /** Trajet à venir ou en cours de l'utilisateur, prêt à afficher. */
 export interface TrajetAVenir {
@@ -16,6 +20,8 @@ export interface TrajetAVenir {
   depart: string;
   /** Ville d'arrivée ; null pour une réservation de véhicule de service. */
   arrivee: string | null;
+  /** Texte court de la pastille ronde : initiales du conducteur, ou modèle du véhicule. */
+  avatar: string;
   detail: string;
   /** Fin de la réservation de véhicule de service ; null pour un covoiturage. */
   fin: Date | null;
@@ -63,6 +69,7 @@ function depuisReservationCovoiturage(reservation: ReservationCovoiturage): Traj
     debut: depuisIsoLocal(covoiturage.dateHeureDebut),
     depart: covoiturage.adresseDepart.ville,
     arrivee: covoiturage.adresseArrivee.ville,
+    avatar: initiales(prenom, nom),
     detail: `Avec ${prenom} ${nom.charAt(0)}.`,
     fin: null,
     lien: `/covoiturages/${covoiturage.id}`,
@@ -70,6 +77,7 @@ function depuisReservationCovoiturage(reservation: ReservationCovoiturage): Traj
 }
 
 function depuisAnnonce(covoiturage: Covoiturage): TrajetAVenir {
+  const { prenom, nom } = covoiturage.conducteur;
   const places = covoiturage.nbrPlaceRestante;
   const s = places > 1 ? 's' : '';
   return {
@@ -78,7 +86,8 @@ function depuisAnnonce(covoiturage: Covoiturage): TrajetAVenir {
     debut: depuisIsoLocal(covoiturage.dateHeureDebut),
     depart: covoiturage.adresseDepart.ville,
     arrivee: covoiturage.adresseArrivee.ville,
-    detail: places === 0 ? 'Complet' : `${places} place${s} restante${s}`,
+    avatar: initiales(prenom, nom),
+    detail: `Vous conduisez · ${places === 0 ? 'complet' : `${places} place${s} restante${s}`}`,
     fin: null,
     lien: `/covoiturages/${covoiturage.id}`,
   };
@@ -92,6 +101,7 @@ function depuisReservationVehicule(reservation: ReservationVehicule): TrajetAVen
     debut: depuisIsoLocal(reservation.dateHeureDebut),
     depart: `${vehicule.marque} ${vehicule.modele}`,
     arrivee: null,
+    avatar: vehicule.modele.length <= MODELE_COURT ? vehicule.modele : initiales(vehicule.modele),
     detail: vehicule.immatriculation,
     fin: depuisIsoLocal(reservation.dateHeureFin),
     lien: '/reservations',

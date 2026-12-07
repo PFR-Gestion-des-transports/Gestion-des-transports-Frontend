@@ -1,25 +1,46 @@
 <header class="entete">
-  <a routerLink="/accueil" class="logo">Gestion des transports</a>
+  <a routerLink="/accueil" class="logo">
+    <span class="logo-icone" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 18c4-8 12-8 16-12" />
+        <circle cx="4" cy="18" r="2" />
+        <circle cx="20" cy="6" r="2" />
+      </svg>
+    </span>
+    Gestion des transports
+  </a>
 
   <nav aria-label="Navigation principale">
-    <a
-      routerLink="/covoiturages"
-      routerLinkActive="actif"
-      [routerLinkActiveOptions]="{ exact: true }"
-      >Covoiturages</a
-    >
-    <a routerLink="/covoiturages/mes-annonces" routerLinkActive="actif">Mes annonces</a>
-    <a routerLink="/reservations" routerLinkActive="actif">Mes réservations</a>
+    <a routerLink="/accueil" routerLinkActive="actif">Accueil</a>
+    <a routerLink="/covoiturages" routerLinkActive="actif">Covoiturages</a>
+    <a routerLink="/reservations" routerLinkActive="actif">Réservations</a>
     <a routerLink="/vehicules-service" routerLinkActive="actif">Véhicules de service</a>
-    <a routerLink="/mes-vehicules" routerLinkActive="actif">Mes véhicules</a>
-    @if (auth.estAdmin()) {
-      <a routerLink="/admin" routerLinkActive="actif">Administration</a>
-    }
   </nav>
 
-  <div class="utilisateur">
-    <a routerLink="/profil" routerLinkActive="actif">{{ auth.email() }}</a>
-    <button type="button" class="secondaire" (click)="seDeconnecter()">Se déconnecter</button>
+  <div class="compte" (focusout)="fermerSiFocusSort($event)" (keydown.escape)="fermerMenu()">
+    <button
+      type="button"
+      class="avatar"
+      aria-haspopup="true"
+      [attr.aria-expanded]="menuOuvert()"
+      [attr.aria-label]="'Mon compte (' + auth.email() + ')'"
+      (click)="basculerMenu()"
+    >
+      {{ initiales() }}
+    </button>
+
+    @if (menuOuvert()) {
+      <div class="menu">
+        <p class="texte-doux email">{{ auth.email() }}</p>
+        <a routerLink="/profil" (click)="fermerMenu()">Mon profil</a>
+        <a routerLink="/covoiturages/mes-annonces" (click)="fermerMenu()">Mes annonces</a>
+        <a routerLink="/mes-vehicules" (click)="fermerMenu()">Mes véhicules</a>
+        @if (auth.estAdmin()) {
+          <a routerLink="/admin" (click)="fermerMenu()">Administration</a>
+        }
+        <button type="button" class="secondaire" (click)="seDeconnecter()">Se déconnecter</button>
+      </div>
+    }
   </div>
 </header>
 

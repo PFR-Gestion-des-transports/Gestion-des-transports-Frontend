@@ -136,14 +136,20 @@ describe('prochainsTrajets', () => {
       type: 'passager',
       depart: 'Montpellier',
       arrivee: 'Nîmes',
+      avatar: 'JR',
       detail: 'Avec Julien R.',
       lien: '/covoiturages/20',
     });
-    expect(conducteur).toMatchObject({ type: 'conducteur', detail: 'Complet' });
+    expect(conducteur).toMatchObject({
+      type: 'conducteur',
+      avatar: 'JR',
+      detail: 'Vous conduisez · complet',
+    });
     expect(service).toMatchObject({
       type: 'vehicule-service',
       depart: 'Peugeot 208',
       arrivee: null,
+      avatar: '208',
       detail: 'FD-219-AB',
       lien: '/reservations',
     });

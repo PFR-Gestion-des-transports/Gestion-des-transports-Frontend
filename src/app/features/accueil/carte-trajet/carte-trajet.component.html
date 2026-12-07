@@ -20,10 +20,13 @@
     }
   </span>
 
-  <span class="detail texte-doux">
-    {{ t.detail }}
-    @if (t.fin) {
-      · retour le {{ t.fin | date: formatDate }}
-    }
+  <span class="pied">
+    <span class="avatar" aria-hidden="true">{{ t.avatar }}</span>
+    <span class="texte-doux">
+      {{ t.detail }}
+      @if (t.fin) {
+        · retour le {{ t.fin | date: formatDate }}
+      }
+    </span>
   </span>
 </a>

@@ -67,62 +67,6 @@ h1 {
   font-size: 1.0625rem;
 }
 
-/* Raccourcis */
-.raccourcis {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--espace-5);
-}
-
-.raccourci {
-  flex: 1 1 18rem;
-  display: flex;
-  align-items: center;
-  gap: var(--espace-4);
-  color: var(--texte-doux);
-  font-weight: 400;
-}
-
-.raccourci strong {
-  display: block;
-  color: var(--texte);
-  font-size: var(--taille-titre-3);
-  font-weight: 800;
-}
-
-.raccourci:hover,
-.vehicule:hover {
-  background: var(--primaire-clair);
-  text-decoration: none;
-}
-
-.icone {
-  flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  background: var(--primaire);
-  color: var(--texte-sur-primaire);
-}
-
-.icone.accent {
-  background: var(--accent);
-  color: var(--texte);
-}
-
-.icone svg {
-  width: 1.375rem;
-  height: 1.375rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
 /* Sections */
 .titre-section {
   display: flex;
@@ -141,16 +85,100 @@ h1 {
   margin: 0;
 }
 
-.vehicules > .vehicule {
-  flex-basis: 12rem;
+/* Rangée « Proposer un trajet » + véhicules de service libres */
+.rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-5);
+}
+
+/* Carte d'appel à l'action jaune (docs/direction-artistique.md § 1) */
+.proposer {
+  flex: 1 1 21rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--espace-4);
+  min-height: 9rem;
+  padding: var(--espace-6) var(--espace-8);
+  border-radius: var(--rayon-carte);
+  background: var(--accent);
+  color: var(--texte);
+  font-weight: 400;
+}
+
+.proposer:hover {
+  background: var(--accent-survol);
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.proposer strong {
+  display: block;
+  margin-bottom: var(--espace-1);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.plus {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--texte);
+  color: var(--accent);
+}
+
+.plus svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.vehicules {
+  flex: 2 1 30rem;
+  padding-inline: var(--espace-8);
+}
+
+.vehicules .titre-section {
+  margin-bottom: var(--espace-3);
+}
+
+.vehicules h2 {
+  font-size: var(--taille-titre-3);
+}
+
+.vehicules .titre-section a {
+  font-size: var(--taille-petit);
+}
+
+.liste-vehicules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
 }
 
 .vehicule {
+  flex: 1 1 9.5rem;
   display: flex;
   flex-direction: column;
-  gap: var(--espace-1);
+  padding: var(--espace-3) var(--espace-4);
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--rayon-carte);
   color: var(--texte);
   font-weight: 400;
+}
+
+.vehicule:hover {
+  border-color: var(--primaire);
+  color: var(--texte);
+  text-decoration: none;
 }
 
 .vehicule span {

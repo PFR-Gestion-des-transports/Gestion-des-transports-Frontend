@@ -62,7 +62,7 @@ describe('AccueilComponent', () => {
 
     expect(texte).toContain('Bonjour Camille');
     expect(texte).toContain('Sète');
-    expect(texte).toContain('1 place restante');
+    expect(texte).toContain('Vous conduisez · 1 place restante');
     expect(texte).toContain('Peugeot 308 SW');
   });
 
