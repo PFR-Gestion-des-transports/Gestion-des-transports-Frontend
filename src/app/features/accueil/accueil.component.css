@@ -193,4 +193,13 @@ h1 {
   h1 {
     font-size: var(--taille-titre-1);
   }
+
+  .proposer,
+  .vehicules {
+    padding-inline: var(--espace-5);
+  }
+
+  .vehicule {
+    flex-basis: 100%;
+  }
 }
