@@ -115,8 +115,9 @@ export class VehiculeFormComponent {
       .subscribe((statut) => this.horsListe.set(statut !== 'EN_SERVICE'));
   }
 
+  /** Retour à la liste, route parente (« .. » ne remonterait que d'un segment depuis `:id/modifier`). */
   protected fermer(): void {
-    void this.router.navigate(['..'], { relativeTo: this.route });
+    void this.router.navigate(['.'], { relativeTo: this.route.parent });
   }
 
   protected enregistrer(): void {
