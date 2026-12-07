@@ -52,6 +52,7 @@
           "builder": "@angular/build:dev-server",
           "defaultConfiguration": "development",
           "options": {
+            "port": 59993,
             "proxyConfig": "proxy.conf.json"
           },
           "configurations": {

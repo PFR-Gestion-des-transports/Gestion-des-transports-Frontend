@@ -9,7 +9,7 @@ Prérequis : Node.js 22.22.3+, 24.15.0+ ou 26+ (exigé par Angular CLI 22). Vér
 
 ```bash
 npm install
-npm start          # http://localhost:4200
+npm start          # http://localhost:59993
 ```
 
 Le back doit tourner sur http://localhost:8080. En développement, les appels partent vers `/api/...`
