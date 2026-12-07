@@ -25,7 +25,12 @@ npm run build      # build de production dans dist/
 npx prettier --write "src/**/*.{ts,html,css}"
 ```
 
-L'URL du back en production est à renseigner dans `src/environments/environment.ts`.
+Sans back local, `npm run start:render` envoie les appels vers le back déployé
+(https://gestion-des-transports-backend.onrender.com, via `proxy.render.conf.json`). Le premier
+appel peut prendre une minute si le service Render est en veille.
+
+Le build de production (`npm run build`) appelle directement le back Render (URL dans
+`src/environments/environment.ts`) : il faudra que le CORS du back autorise l'URL du front déployé.
 
 ## Structure
 
