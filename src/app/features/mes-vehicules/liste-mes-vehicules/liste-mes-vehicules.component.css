@@ -4,39 +4,58 @@
   gap: var(--espace-6);
 }
 
-.entete {
+/* Bandeau : titre, explication, action phare et résumé (cercles : styles globaux) */
+.bandeau {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: var(--espace-4) var(--espace-6);
+  flex-direction: column;
+  gap: var(--espace-6);
+  padding-block: var(--espace-10);
 }
 
-.entete h1,
-.entete p {
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  max-width: 38rem;
+}
+
+.accroche h1,
+.accroche p,
+.actions p {
   margin: 0;
 }
 
-.entete h1 {
-  margin-bottom: var(--espace-1);
+.accroche p {
+  font-size: 1.0625rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3) var(--espace-5);
 }
 
 .resume {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: var(--espace-2) var(--espace-4);
-  margin-bottom: var(--espace-5);
-}
-
-.resume p {
-  margin: 0;
   font-weight: 600;
+  color: var(--primaire-clair);
 }
 
-.resume .alerte {
-  font-size: var(--taille-petit);
+/* Sur mobile, les cercles se rangent dans les coins pour ne pas passer sous le texte. */
+@media (max-width: 40rem) {
+  .bandeau .decor.vert {
+    top: -4rem;
+    right: -4rem;
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .bandeau .decor.jaune {
+    right: -3rem;
+    bottom: -4rem;
+    width: 7rem;
+    height: 7rem;
+  }
 }
 
 .grille {

@@ -289,8 +289,10 @@ a.bouton.secondaire:hover {
   padding: var(--espace-6);
 }
 
-/* Grand bloc vert d'en-tête de page (accueil, recherche) */
+/* Grand bloc vert d'en-tête de page, avec ses cercles décoratifs <span class="decor vert|jaune"> */
 .bandeau {
+  position: relative;
+  overflow: hidden;
   background: var(--primaire);
   color: var(--texte-sur-primaire);
   border-radius: var(--rayon-bandeau);
@@ -299,6 +301,38 @@ a.bouton.secondaire:hover {
 
 .bandeau :focus-visible {
   outline-color: var(--accent);
+}
+
+/* Contenu du bandeau au-dessus des cercles */
+.bandeau > :not(.decor) {
+  position: relative;
+}
+
+.bandeau .decor {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.bandeau .decor.vert {
+  top: -5rem;
+  right: -5rem;
+  width: 20rem;
+  height: 20rem;
+  background: var(--vert-600);
+}
+
+.bandeau .decor.jaune {
+  right: 9rem;
+  bottom: -7rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: var(--accent);
+}
+
+@media (max-width: 40rem) {
+  .bandeau {
+    padding: var(--espace-8) var(--espace-5);
+  }
 }
 
 /* Liste de cartes qui passent à la ligne */

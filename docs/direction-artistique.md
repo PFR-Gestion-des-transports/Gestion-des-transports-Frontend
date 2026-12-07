@@ -86,7 +86,7 @@ Réutilise-les avant d'écrire du CSS (voir `AGENTS.md` § 5.1) :
 | `a.bouton` (`.accent`, `.secondaire`)     | Lien de navigation avec l'apparence d'un bouton (« Ajouter… »)   |
 | `button.danger`                           | Bouton pilule rouge : confirmer une suppression                  |
 | `.page`, `.carte`                         | Bloc blanc arrondi (20 px), 24 px de marge intérieure            |
-| `.bandeau`                                | Grand bloc vert d'en-tête (accueil, recherche), texte blanc      |
+| `.bandeau`                                | Grand bloc vert d'en-tête de page, texte blanc, cercles `.decor` |
 | `.grille-cartes`                          | Rangée de cartes qui passent à la ligne (18 rem minimum chacune) |
 | `.pastille` (`.jaune`, `.bleu`, `.rouge`) | Étiquette arrondie : type de trajet, statut                      |
 | `.alerte.erreur`, `.alerte.info`          | Message dans un formulaire                                       |
@@ -105,14 +105,16 @@ Fenêtres : une seule modale générique (`app-modale`) et une seule confirmatio
 
 - En-tête sur le fond de page (pas de barre colorée) : logo à gauche, onglets pilules au
   centre, utilisateur à droite. L'onglet actif est en `--texte` (presque noir) avec texte blanc.
-- Une page commence par son `h1` ; l'accueil et la recherche peuvent utiliser un `.bandeau`.
+- Une page commence par son `h1` ; une page principale (accueil, recherche, « Mes véhicules »…)
+  peut le placer dans un `.bandeau`, avec au plus l'action phare et un résumé.
 - Tout est utilisable sur mobile : rangées en `flex-wrap`, pas de largeur fixe en pixels.
 
 ## 6. Icônes et illustrations
 
 - Icônes au trait (SVG inline, trait 2 px, bouts arrondis), en `currentColor`. Pas de
   librairie d'icônes sans accord de l'équipe (`AGENTS.md` § 2).
-- Décor : cercles pleins vert moyen (`--vert-600`) et jaune, uniquement dans le `.bandeau`.
+- Décor : cercles pleins vert moyen (`--vert-600`) et jaune, uniquement dans le `.bandeau`
+  (`<span class="decor vert">` et `<span class="decor jaune">`, styles globaux).
 
 ## 7. Maquette de référence
 

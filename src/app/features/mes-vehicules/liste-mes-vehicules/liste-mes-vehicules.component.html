@@ -1,14 +1,22 @@
-<div class="entete">
-  <div>
+<section class="bandeau">
+  <span class="decor vert" aria-hidden="true"></span>
+  <span class="decor jaune" aria-hidden="true"></span>
+
+  <div class="accroche">
     <h1>Mes véhicules</h1>
-    <p class="texte-doux">
-      Vos voitures personnelles, à choisir quand vous proposez un covoiturage.
+    <p>
+      Vos voitures personnelles, à choisir quand vous proposez un covoiturage. Seules celles en
+      service vous sont proposées au moment de publier un trajet.
     </p>
   </div>
+
   @if (liste().length > 0) {
-    <a class="bouton accent" routerLink="nouveau">Ajouter un véhicule</a>
+    <div class="actions">
+      <a class="bouton accent" routerLink="nouveau">Ajouter un véhicule</a>
+      <p class="resume">{{ resume() }}</p>
+    </div>
   }
-</div>
+</section>
 
 <app-etat-chargement
   [chargement]="vehicules.isLoading()"
@@ -16,13 +24,6 @@
   (reessayer)="vehicules.reload()"
 >
   @if (liste().length > 0) {
-    <div class="resume">
-      <p>{{ resume() }}</p>
-      <p class="alerte info">
-        Seuls les véhicules en service vous sont proposés quand vous publiez un trajet.
-      </p>
-    </div>
-
     <ul class="grille">
       @for (vehicule of liste(); track vehicule.id) {
         <li>
