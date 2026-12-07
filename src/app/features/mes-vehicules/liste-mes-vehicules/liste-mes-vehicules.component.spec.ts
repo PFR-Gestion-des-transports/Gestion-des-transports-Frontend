@@ -33,7 +33,7 @@ describe('ListeMesVehiculesComponent', () => {
         provideRouter([]),
         {
           provide: VehiculeApiService,
-          useValue: { mesVehiculesDisponibles: () => of(vehicules), supprimer },
+          useValue: { mesVehicules: () => of(vehicules), supprimer },
         },
       ],
     });
@@ -50,6 +50,22 @@ describe('ListeMesVehiculesComponent', () => {
     expect(element.textContent).toContain('Électrique');
     expect(element.textContent).toContain('En service');
     expect(element.querySelector('a.bouton.accent')?.textContent).toContain('Ajouter un véhicule');
+  });
+
+  it('affiche aussi les véhicules qui ne sont pas en service, sans proposer de trajet', async () => {
+    const c3: Vehicule = {
+      ...zoe,
+      id: 202,
+      marque: 'Citroën',
+      modele: 'C3',
+      statutVehicule: 'EN_REPARATION',
+    };
+    const { element } = await creer([zoe, c3]);
+    expect(element.textContent).toContain('2 véhicules · 1 disponible pour un covoiturage');
+    const cartes = element.querySelectorAll('app-carte-vehicule');
+    expect(cartes[1].textContent).toContain('En réparation');
+    expect(cartes[1].textContent).toContain('Indisponible pour un covoiturage');
+    expect(cartes[1].querySelector('.pastille.jaune')).not.toBeNull();
   });
 
   it("affiche l'état vide avec une seule action d'ajout", async () => {
