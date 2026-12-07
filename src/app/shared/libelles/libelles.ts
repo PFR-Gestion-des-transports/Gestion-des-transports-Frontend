@@ -64,3 +64,13 @@ export const LIBELLES_TYPE_TRAJET: Record<TypeTrajet, string> = {
   conducteur: 'Conducteur',
   'vehicule-service': 'Véhicule de service',
 };
+
+/**
+ * Couleur de la pastille d'un statut de véhicule (docs/direction-artistique.md) :
+ * en service = `.pastille`, en réparation = `.pastille.jaune`, hors service = `.pastille.rouge`.
+ */
+export const CLASSE_PASTILLE_STATUT_VEHICULE: Record<StatutVehicule, string> = {
+  EN_SERVICE: '',
+  EN_REPARATION: 'jaune',
+  HORS_SERVICE: 'rouge',
+};

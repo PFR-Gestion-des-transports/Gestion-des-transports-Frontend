@@ -15,7 +15,12 @@ export class VehiculeApiService {
   private readonly http = inject(HttpClient);
   private readonly url = apiUrl('/vehicules');
 
-  /** GET /vehicules/disponibles : mes véhicules personnels EN_SERVICE (pour proposer un covoiturage). */
+  /**
+   * GET /vehicules/disponibles : mes véhicules personnels EN_SERVICE (pour proposer un covoiturage).
+   * Sert aussi à la page « Mes véhicules ».
+   * @todo back : il manque une route qui liste tous mes véhicules personnels, en réparation et
+   * hors service compris ; sans elle, un véhicule qui n'est plus en service disparaît de la page.
+   */
   mesVehiculesDisponibles(): Observable<Vehicule[]> {
     return this.http.get<Vehicule[]>(`${this.url}/disponibles`);
   }

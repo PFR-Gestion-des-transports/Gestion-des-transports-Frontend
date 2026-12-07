@@ -1,17 +1,126 @@
-<section class="page">
-  <h1>{{ id() ? 'Modifier le véhicule' : 'Ajouter un véhicule' }}</h1>
+<app-modale [titre]="titre()" (fermer)="fermer()">
+  <app-etat-chargement
+    [chargement]="vehicule.isLoading()"
+    [erreur]="erreurChargement()"
+    (reessayer)="vehicule.reload()"
+  >
+    @let c = form.controls;
+    <form [formGroup]="form" (ngSubmit)="enregistrer()" novalidate>
+      <p class="texte-doux intro">Tous les champs sont obligatoires.</p>
+      @if (erreur(); as message) {
+        <p class="alerte erreur" role="alert">{{ message }}</p>
+      }
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>
-        Création (<code>creer()</code>) ou modification (<code>modifier()</code>) d'un véhicule
-        personnel.
-      </li>
-      <li>
-        Au moins 2 places ; CO2 forcé à 0 si ELECTRIQUE. Listes : <code>LIBELLES_CATEGORIE</code>,
-        <code>LIBELLES_MOTORISATION</code>.
-      </li>
-    </ul>
-  </div>
-</section>
+      <div class="ligne">
+        <label>
+          Immatriculation
+          <input formControlName="immatriculation" placeholder="AB-123-CD" autocomplete="off" />
+          @if (c.immatriculation.touched && c.immatriculation.invalid) {
+            <small class="erreur-champ"
+              >Obligatoire, {{ limites.immatriculation }} caractères au plus.</small
+            >
+          }
+        </label>
+        <label>
+          Marque
+          <input formControlName="marque" placeholder="Peugeot" />
+          @if (c.marque.touched && c.marque.invalid) {
+            <small class="erreur-champ"
+              >Obligatoire, {{ limites.marqueModele }} caractères au plus.</small
+            >
+          }
+        </label>
+        <label>
+          Modèle
+          <input formControlName="modele" placeholder="308 SW" />
+          @if (c.modele.touched && c.modele.invalid) {
+            <small class="erreur-champ"
+              >Obligatoire, {{ limites.marqueModele }} caractères au plus.</small
+            >
+          }
+        </label>
+      </div>
+
+      <div class="ligne">
+        <label>
+          Catégorie
+          <select formControlName="categorie">
+            <option value="" disabled>Choisir…</option>
+            @for (o of categories; track o.valeur) {
+              <option [value]="o.valeur">{{ o.libelle }}</option>
+            }
+          </select>
+          @if (c.categorie.touched && c.categorie.invalid) {
+            <small class="erreur-champ">Choisissez une catégorie.</small>
+          }
+        </label>
+        <label>
+          Nombre de places
+          <input type="number" formControlName="nombreDePlace" [min]="limites.places" />
+          @if (c.nombreDePlace.touched && c.nombreDePlace.invalid) {
+            <small class="erreur-champ">Au moins {{ limites.places }} places.</small>
+          }
+        </label>
+        <label>
+          CO₂ (g/km)
+          <input type="number" formControlName="co2Km" min="0" />
+          @if (c.co2Km.touched && c.co2Km.invalid) {
+            <small class="erreur-champ">Valeur positive ou nulle.</small>
+          }
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Motorisation</legend>
+        <div class="pilules">
+          @for (o of motorisations; track o.valeur) {
+            <label class="pilule">
+              <input type="radio" formControlName="motorisation" [value]="o.valeur" />
+              {{ o.libelle }}
+            </label>
+          }
+        </div>
+        @if (estElectrique()) {
+          <small class="texte-doux">Électrique : les émissions sont fixées à 0 g/km.</small>
+        }
+        @if (c.motorisation.touched && c.motorisation.invalid) {
+          <small class="erreur-champ">Choisissez une motorisation.</small>
+        }
+      </fieldset>
+
+      <fieldset>
+        <legend>Statut</legend>
+        <div class="pilules">
+          @for (o of statuts; track o.valeur) {
+            <label class="pilule">
+              <input type="radio" formControlName="statutVehicule" [value]="o.valeur" />
+              {{ o.libelle }}
+            </label>
+          }
+        </div>
+        @if (horsListe()) {
+          <small class="texte-doux"
+            >Un véhicule qui n'est pas en service ne peut pas servir à un covoiturage.</small
+          >
+        }
+      </fieldset>
+
+      <label>
+        Lien de la photo
+        <input type="url" formControlName="urlPhoto" placeholder="https://…" />
+        @if (c.urlPhoto.touched && c.urlPhoto.invalid) {
+          <small class="erreur-champ"
+            >Obligatoire, {{ limites.urlPhoto }} caractères au plus.</small
+          >
+        }
+      </label>
+
+      <div class="actions">
+        <button type="button" class="secondaire" (click)="fermer()">Annuler</button>
+        <button type="submit" [disabled]="enCours()">
+          {{ libelleValider() }}
+        </button>
+      </div>
+    </form>
+  </app-etat-chargement>
+</app-modale>

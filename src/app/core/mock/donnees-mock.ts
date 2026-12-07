@@ -82,6 +82,47 @@ const vehiculesService: Vehicule[] = [
   vehiculeService(103, 'Peugeot', '208', 'HB-512-QS', { categorie: 'CITADINES_POLYVALENTES' }),
 ];
 
+/** Véhicules personnels de l'utilisateur connecté (le 200 sert à ses annonces de covoiturage). */
+const mesVehicules: Vehicule[] = [
+  {
+    id: 200,
+    immatriculation: 'GL-482-KD',
+    marque: 'Peugeot',
+    modele: '308 SW',
+    urlPhoto: 'https://photos.exemple.fr/vehicules/peugeot-308-sw.jpg',
+    co2Km: 98,
+    nombreDePlace: 5,
+    categorie: 'COMPACTES',
+    motorisation: 'HYBRIDE',
+    estVehiculeService: false,
+    statutVehicule: 'EN_SERVICE',
+    utilisateurId: moi.id,
+  },
+  {
+    id: 201,
+    immatriculation: 'FT-117-RS',
+    marque: 'Renault',
+    modele: 'Zoé',
+    urlPhoto: 'https://photos.exemple.fr/vehicules/renault-zoe.jpg',
+    co2Km: 0,
+    nombreDePlace: 5,
+    categorie: 'CITADINES_POLYVALENTES',
+    motorisation: 'ELECTRIQUE',
+    estVehiculeService: false,
+    statutVehicule: 'EN_SERVICE',
+    utilisateurId: moi.id,
+  },
+];
+
+/** GET, PUT et DELETE /vehicules/{id} pour chaque véhicule personnel. */
+const reponsesMesVehicules: Record<string, () => unknown> = Object.fromEntries(
+  mesVehicules.flatMap((v) => [
+    [`GET /vehicules/${v.id}`, () => v],
+    [`PUT /vehicules/${v.id}`, () => v],
+    [`DELETE /vehicules/${v.id}`, () => null],
+  ]),
+);
+
 function covoiturage(
   id: number,
   depart: string,
@@ -150,4 +191,8 @@ export const REPONSES_MOCK: Record<string, () => unknown> = {
   'GET /reservations-covoiturage/mes-reservations': () => mesReservationsCovoiturage,
   'GET /reservations-vehicules/mes-reservations': () => mesReservationsVehicule,
   'GET /vehicules/service': () => vehiculesService,
+  // Le back ne renvoie que les véhicules personnels EN_SERVICE sur cette route.
+  'GET /vehicules/disponibles': () => mesVehicules,
+  'POST /vehicules': () => mesVehicules[0],
+  ...reponsesMesVehicules,
 };

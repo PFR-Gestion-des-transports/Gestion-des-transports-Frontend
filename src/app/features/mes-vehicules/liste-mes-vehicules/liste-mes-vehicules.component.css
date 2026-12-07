@@ -1,0 +1,105 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-6);
+}
+
+/* Bandeau : titre, explication, action phare et résumé (cercles : styles globaux) */
+.bandeau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-6);
+  padding-block: var(--espace-10);
+}
+
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  max-width: 38rem;
+}
+
+.accroche h1,
+.accroche p,
+.actions p {
+  margin: 0;
+}
+
+.accroche p {
+  font-size: 1.0625rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3) var(--espace-5);
+}
+
+.resume {
+  font-weight: 600;
+  color: var(--primaire-clair);
+}
+
+/* Sur mobile, les cercles se rangent dans les coins pour ne pas passer sous le texte. */
+@media (max-width: 40rem) {
+  .bandeau .decor.vert {
+    top: -4rem;
+    right: -4rem;
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .bandeau .decor.jaune {
+    right: -3rem;
+    bottom: -4rem;
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: var(--espace-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-4);
+  padding-block: var(--espace-12);
+  text-align: center;
+}
+
+.vide h2,
+.vide p {
+  margin: 0;
+}
+
+.vide p {
+  max-width: 29rem;
+}
+
+.vide .illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8.25rem;
+  height: 8.25rem;
+  border-radius: 50%;
+  background: var(--primaire-clair);
+  color: var(--primaire);
+}
+
+.vide svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

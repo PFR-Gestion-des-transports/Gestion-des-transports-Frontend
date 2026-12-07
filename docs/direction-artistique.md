@@ -32,7 +32,8 @@ palette (`--vert-700`, `--jaune`…) ne servent qu'à définir les rôles.
 | Focus             | `--focus`           | `#2A8159` | Contour `:focus-visible` (jaune sur le bandeau)   |
 | Succès            | `--succes`          | `#1E7B45` | Notification de succès                            |
 | Erreur            | `--erreur`          | `#B42318` | Messages d'erreur, champ invalide                 |
-| Erreur clair      | `--erreur-clair`    | `#FDECEA` | Fond des alertes d'erreur                         |
+| Erreur (survol)   | `--erreur-survol`   | `#8E1B13` | Survol du bouton de suppression                   |
+| Erreur clair      | `--erreur-clair`    | `#FDECEA` | Fond des alertes d'erreur, pastille `.rouge`      |
 
 Contrastes vérifiés (WCAG AA, 4,5:1 pour le texte, 3:1 pour les contours) :
 texte sur fond 14,6:1, texte secondaire sur blanc 8,5:1, blanc sur primaire 8,0:1,
@@ -77,34 +78,43 @@ Règles :
 
 Réutilise-les avant d'écrire du CSS (voir `AGENTS.md` § 5.1) :
 
-| Classe                           | Rendu                                                            |
-| -------------------------------- | ---------------------------------------------------------------- |
-| `button` (par défaut)            | Bouton pilule vert, texte blanc                                  |
-| `button.accent`                  | Bouton pilule jaune, texte foncé : l'action phare de l'écran     |
-| `button.secondaire`              | Bouton pilule à contour                                          |
-| `.page`, `.carte`                | Bloc blanc arrondi (20 px), 24 px de marge intérieure            |
-| `.bandeau`                       | Grand bloc vert d'en-tête (accueil, recherche), texte blanc      |
-| `.grille-cartes`                 | Rangée de cartes qui passent à la ligne (18 rem minimum chacune) |
-| `.pastille` (`.jaune`, `.bleu`)  | Étiquette arrondie : type de trajet, statut                      |
-| `.alerte.erreur`, `.alerte.info` | Message dans un formulaire                                       |
-| `.ligne`                         | Champs côte à côte, qui passent à la ligne sur mobile            |
-| `.texte-doux`                    | Texte secondaire                                                 |
+| Classe                                    | Rendu                                                            |
+| ----------------------------------------- | ---------------------------------------------------------------- |
+| `button` (par défaut)                     | Bouton pilule vert, texte blanc                                  |
+| `button.accent`                           | Bouton pilule jaune, texte foncé : l'action phare de l'écran     |
+| `button.secondaire`                       | Bouton pilule à contour                                          |
+| `a.bouton` (`.accent`, `.secondaire`)     | Lien de navigation avec l'apparence d'un bouton (« Ajouter… »)   |
+| `button.danger`                           | Bouton pilule rouge : confirmer une suppression                  |
+| `.page`, `.carte`                         | Bloc blanc arrondi (20 px), 24 px de marge intérieure            |
+| `.bandeau`                                | Grand bloc vert d'en-tête de page, texte blanc, cercles `.decor` |
+| `.grille-cartes`                          | Rangée de cartes qui passent à la ligne (18 rem minimum chacune) |
+| `.pastille` (`.jaune`, `.bleu`, `.rouge`) | Étiquette arrondie : type de trajet, statut                      |
+| `.alerte.erreur`, `.alerte.info`          | Message dans un formulaire                                       |
+| `.ligne`                                  | Champs côte à côte, qui passent à la ligne sur mobile            |
+| `.texte-doux`                             | Texte secondaire                                                 |
 
 Convention des pastilles de trajet : **passager** = `.pastille` (vert),
 **véhicule de service** = `.pastille.jaune`, **conducteur** = `.pastille.bleu`.
+Statut d'un véhicule : **en service** = `.pastille`, **en réparation** = `.pastille.jaune`,
+**hors service** = `.pastille.rouge`.
+
+Fenêtres : une seule modale générique (`app-modale`) et une seule confirmation
+(`app-confirmation`), dans `src/app/shared/components/`.
 
 ## 5. Navigation et mise en page
 
 - En-tête sur le fond de page (pas de barre colorée) : logo à gauche, onglets pilules au
   centre, utilisateur à droite. L'onglet actif est en `--texte` (presque noir) avec texte blanc.
-- Une page commence par son `h1` ; l'accueil et la recherche peuvent utiliser un `.bandeau`.
+- Une page commence par son `h1` ; une page principale (accueil, recherche, « Mes véhicules »…)
+  peut le placer dans un `.bandeau`, avec au plus l'action phare et un résumé.
 - Tout est utilisable sur mobile : rangées en `flex-wrap`, pas de largeur fixe en pixels.
 
 ## 6. Icônes et illustrations
 
 - Icônes au trait (SVG inline, trait 2 px, bouts arrondis), en `currentColor`. Pas de
   librairie d'icônes sans accord de l'équipe (`AGENTS.md` § 2).
-- Décor : cercles pleins vert moyen (`--vert-600`) et jaune, uniquement dans le `.bandeau`.
+- Décor : cercles pleins vert moyen (`--vert-600`) et jaune, uniquement dans le `.bandeau`
+  (`<span class="decor vert">` et `<span class="decor jaune">`, styles globaux).
 
 ## 7. Maquette de référence
 
