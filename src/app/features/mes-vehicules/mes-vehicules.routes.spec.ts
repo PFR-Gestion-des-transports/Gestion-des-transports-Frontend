@@ -27,7 +27,7 @@ class RacineComponent {}
 
 describe('Routes de Mes véhicules', () => {
   const api = {
-    mesVehiculesDisponibles: vi.fn(() => of([peugeot])),
+    mesVehicules: vi.fn(() => of([peugeot])),
     recuperer: vi.fn(() => of(peugeot)),
     modifier: vi.fn(() => of({ ...peugeot, statutVehicule: 'EN_REPARATION' as const })),
     creer: vi.fn(() => of({ ...peugeot, id: 201, modele: '208' })),
@@ -80,7 +80,7 @@ describe('Routes de Mes véhicules', () => {
     expect(TestBed.inject(Router).url).toBe('/mes-vehicules');
     expect(element.querySelectorAll('app-carte-vehicule').length).toBe(1);
     expect(element.querySelector('app-carte-vehicule')?.textContent).toContain('En réparation');
-    expect(api.mesVehiculesDisponibles).toHaveBeenCalledTimes(1);
+    expect(api.mesVehicules).toHaveBeenCalledTimes(1);
   });
 
   it('ajoute le véhicule créé à la liste sans la recharger', async () => {
@@ -112,6 +112,6 @@ describe('Routes de Mes véhicules', () => {
     await harness.fixture.whenStable();
     expect(api.creer).toHaveBeenCalled();
     expect(element.querySelectorAll('app-carte-vehicule').length).toBe(2);
-    expect(api.mesVehiculesDisponibles).toHaveBeenCalledTimes(1);
+    expect(api.mesVehicules).toHaveBeenCalledTimes(1);
   });
 });

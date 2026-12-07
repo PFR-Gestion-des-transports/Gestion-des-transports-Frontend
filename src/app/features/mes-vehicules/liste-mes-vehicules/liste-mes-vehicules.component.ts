@@ -34,9 +34,8 @@ export class ListeMesVehiculesComponent implements ListeVehicules {
   private readonly vehiculeApi = inject(VehiculeApiService);
   private readonly notification = inject(NotificationService);
 
-  // Ne renvoie pour l'instant que les véhicules EN_SERVICE (voir le @todo back du service).
   protected readonly vehicules = rxResource({
-    stream: () => this.vehiculeApi.mesVehiculesDisponibles(),
+    stream: () => this.vehiculeApi.mesVehicules(),
   });
 
   // Le contenu projeté dans <app-etat-chargement> est évalué même en erreur, où value() lève.
