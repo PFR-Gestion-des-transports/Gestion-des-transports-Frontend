@@ -1,4 +1,5 @@
-// Modèles de l'API Gestion des transports (backend Spring Boot, branche develop, état au 07/12/2026).
+// Modèles de l'API Gestion des transports (backend Spring Boot, branche main au 07/12/2026,
+// après les corrections des PR #29 à #32 du back).
 // Dates : chaînes ISO locales sans fuseau, ex. "2026-12-15T08:30:00" (LocalDateTime côté Java).
 
 // ---------- Enums ----------
@@ -23,6 +24,11 @@ export type StatutReservation = 'PAS_COMMENCEE' | 'COMMENCEE' | 'TERMINEE' | 'AN
 export type IsoLocalDateTime = string;
 
 // ---------- Erreurs ----------
+/**
+ * Corps de toute erreur du back (ErreurDTO). Codes notables : 400 règle métier ou validation,
+ * 401 token absent, invalide, expiré ou révoqué, 403 droits insuffisants, 404 introuvable,
+ * 409 conflit (email ou immatriculation déjà pris, suppression impossible), 415 corps non JSON.
+ */
 export interface Erreur {
   status: number;
   message: string;
@@ -71,6 +77,7 @@ export interface Utilisateur {
   nom: string;
   email: string;
   adresse: Adresse;
+  roles: Role[];
 }
 export interface ModifierUtilisateurRequest {
   prenom: string;
@@ -129,28 +136,37 @@ export interface ModifierReservationVehiculeRequest {
 }
 
 // ---------- Covoiturage ----------
+/** Conducteur d'un covoiturage (ConducteurDTO), sans email ni adresse. */
+export interface Conducteur {
+  id: number;
+  prenom: string;
+  nom: string;
+}
 export interface Covoiturage {
   id: number;
   nbrPlaceInitial: number;
-  // nbrPlaceRestante et conducteur absents du DTO actuel (point C10 de l'audit)
+  nbrPlaceRestante: number;
   dateHeureDebut: IsoLocalDateTime;
+  /** Durée estimée du trajet, en minutes : fixe le passage automatique EN_COURS puis TERMINE. */
+  dureeMinutes: number;
   adresseDepart: Adresse;
   adresseArrivee: Adresse;
   statut: StatutCovoiturage;
   vehiculeId: number;
+  conducteur: Conducteur;
 }
 export interface CreerCovoiturageRequest {
-  nbrPlaceInitial: number; // >= 1 et <= places du véhicule
-  dateHeureDebut: IsoLocalDateTime;
+  nbrPlaceInitial: number; // >= 1 et <= places du véhicule moins le conducteur
+  dateHeureDebut: IsoLocalDateTime; // dans le futur
+  dureeMinutes: number; // obligatoire, entre 1 et 1440
   adresseDepart: AdresseInput;
   adresseArrivee: AdresseInput;
-  vehiculeId: number;
+  vehiculeId: number; // véhicule personnel du conducteur, ou de service réservé par lui sur tout le trajet
 }
-export interface ModifierCovoiturageRequest extends CreerCovoiturageRequest {
-  statut: StatutCovoiturage;
-}
+/** Le statut ne se modifie plus par le PUT : annulation via PATCH /covoiturages/{id}/annuler. */
+export type ModifierCovoiturageRequest = CreerCovoiturageRequest;
 export interface ModifierPlacesCovoiturageRequest {
-  nbrPlaceRestante: number; // >= 0 et <= nbrPlaceInitial
+  nbrPlaceRestante: number; // >= 0 et <= nbrPlaceInitial moins les places réservées
 }
 
 // ---------- Réservation de covoiturage ----------

@@ -6,13 +6,17 @@
     <ul>
       <li>
         Création si pas d'id (<code>creer()</code>), modification sinon (<code>modifier()</code>,
-        cassé côté back : C2).
+        refusée à moins de 24 h du départ).
       </li>
       <li>
-        Véhicule : liste de <code>VehiculeApiService.mesVehiculesDisponibles()</code>. Places entre
-        1 et le nombre de places du véhicule.
+        Véhicule : <code>VehiculeApiService.mesVehiculesDisponibles()</code>, plus les véhicules de
+        service réservés sur le trajet (<code>vehiculesServiceReservesParMoi()</code>). Places entre
+        1 et le nombre de places du véhicule moins le conducteur.
       </li>
-      <li>Date : champ datetime-local converti avec <code>depuisChampDateHeure()</code>.</li>
+      <li>
+        Date : champ datetime-local converti avec <code>depuisChampDateHeure()</code>. Durée estimée
+        obligatoire (<code>dureeMinutes</code>, de 1 à 1440).
+      </li>
     </ul>
   </div>
 </section>

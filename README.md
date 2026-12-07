@@ -64,8 +64,8 @@ src/app/
 - Toute erreur HTTP arrive sous forme d'`ApiError { status, message }`. Le message du back est en
   français et s'affiche tel quel. Les erreurs 0 et 5xx sont déjà notifiées par l'intercepteur ;
   une session expirée renvoie vers `/connexion`.
-- Les méthodes marquées `@todo back` appellent des routes qui n'existent pas encore côté back
-  (voir l'audit du back : C7, C8, C9, D6).
+- Les méthodes marquées `@todo back` compensent une route qui n'existe pas encore côté back
+  (aujourd'hui seulement la recherche de covoiturages, D6 de l'audit, filtrée côté front).
 
 ## Routes
 
