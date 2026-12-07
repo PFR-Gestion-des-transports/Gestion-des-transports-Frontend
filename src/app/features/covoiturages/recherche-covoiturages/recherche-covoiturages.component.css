@@ -1,0 +1,18 @@
+:host {
+  display: grid;
+  gap: var(--espace-10);
+}
+
+input {
+  min-width: 0;
+  width: 100%;
+}
+
+button {
+  justify-self: start;
+}
+
+.carte {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
