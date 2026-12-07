@@ -9,11 +9,13 @@ import { NotificationService } from '../../../core/notification/notification.ser
 import { ConfirmationComponent } from '../../../shared/components/confirmation/confirmation.component';
 import { EtatChargementComponent } from '../../../shared/components/etat-chargement/etat-chargement.component';
 import { CarteVehiculeComponent } from '../carte-vehicule/carte-vehicule.component';
+import { ListeVehicules } from '../liste-vehicules';
 
 /**
  * Page « Mes véhicules » : véhicules personnels de l'utilisateur, ceux qu'il peut choisir pour
  * proposer un covoiturage. L'ajout et la modification s'ouvrent en modale par les routes
- * enfants (`nouveau`, `:id/modifier`) ; la liste se recharge quand la modale se ferme.
+ * enfants (`nouveau`, `:id/modifier`). Après un enregistrement ou une suppression, la liste est
+ * mise à jour avec la réponse du back, sans être rechargée.
  */
 @Component({
   selector: 'app-liste-mes-vehicules',
@@ -26,8 +28,9 @@ import { CarteVehiculeComponent } from '../carte-vehicule/carte-vehicule.compone
   ],
   templateUrl: './liste-mes-vehicules.component.html',
   styleUrl: './liste-mes-vehicules.component.css',
+  providers: [{ provide: ListeVehicules, useExisting: ListeMesVehiculesComponent }],
 })
-export class ListeMesVehiculesComponent {
+export class ListeMesVehiculesComponent implements ListeVehicules {
   private readonly vehiculeApi = inject(VehiculeApiService);
   private readonly notification = inject(NotificationService);
 
@@ -58,6 +61,14 @@ export class ListeMesVehiculesComponent {
   protected readonly suppressionEnCours = signal(false);
   protected readonly erreurSuppression = signal<string | null>(null);
 
+  enregistre(vehicule: Vehicule): void {
+    this.vehicules.update((liste = []) =>
+      liste.some((v) => v.id === vehicule.id)
+        ? liste.map((v) => (v.id === vehicule.id ? vehicule : v))
+        : [...liste, vehicule],
+    );
+  }
+
   protected demanderSuppression(vehicule: Vehicule): void {
     this.erreurSuppression.set(null);
     this.aSupprimer.set(vehicule);
@@ -81,7 +92,7 @@ export class ListeMesVehiculesComponent {
         next: () => {
           this.aSupprimer.set(null);
           this.notification.succes('Véhicule supprimé.');
-          this.vehicules.reload();
+          this.vehicules.update((liste = []) => liste.filter((v) => v.id !== vehicule.id));
         },
         error: (err: ApiError) => {
           if (err.status === 404 || err.status === 409) {

@@ -15,6 +15,7 @@ import {
 import { NotificationService } from '../../../core/notification/notification.service';
 import { EtatChargementComponent } from '../../../shared/components/etat-chargement/etat-chargement.component';
 import { ModaleComponent } from '../../../shared/components/modale/modale.component';
+import { ListeVehicules } from '../liste-vehicules';
 import {
   LIBELLES_CATEGORIE,
   LIBELLES_MOTORISATION,
@@ -43,6 +44,8 @@ export class VehiculeFormComponent {
   private readonly notification = inject(NotificationService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  /** Liste de la page parente, mise à jour avec le véhicule enregistré (absente hors de la page). */
+  private readonly liste = inject(ListeVehicules, { optional: true });
 
   /** Paramètre :id de la route : absent en création, présent en modification. */
   readonly id = input<string>();
@@ -136,7 +139,8 @@ export class VehiculeFormComponent {
     (id ? this.vehiculeApi.modifier(Number(id), requete) : this.vehiculeApi.creer(requete))
       .pipe(finalize(() => this.enCours.set(false)))
       .subscribe({
-        next: () => {
+        next: (vehicule) => {
+          this.liste?.enregistre(vehicule);
           this.notification.succes(id ? 'Véhicule modifié.' : 'Véhicule ajouté.');
           this.fermer();
         },
