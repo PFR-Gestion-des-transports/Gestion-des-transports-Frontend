@@ -9,7 +9,7 @@ Prérequis : Node.js 22.22.3+, 24.15.0+ ou 26+ (exigé par Angular CLI 22). Vér
 
 ```bash
 npm install
-npm start          # http://localhost:4200
+npm start          # http://localhost:59993
 ```
 
 Le back doit tourner sur http://localhost:8080. En développement, les appels partent vers `/api/...`
@@ -22,15 +22,21 @@ Autres commandes :
 ```bash
 npm test           # tests unitaires (Vitest)
 npm run build      # build de production dans dist/
-npx prettier --write "src/**/*.{ts,html,css}"
+npm run format     # formate le code (Prettier)
 ```
 
 Sans back local, `npm run start:render` envoie les appels vers le back déployé
-(https://gestion-des-transports-backend.onrender.com, via `proxy.render.conf.json`). Le premier
+(https://gestion-des-transports-backend.onrender.com, via `proxy.render.conf.mjs`). Le premier
 appel peut prendre une minute si le service Render est en veille.
 
 Le build de production (`npm run build`) appelle directement le back Render (URL dans
 `src/environments/environment.ts`) : il faudra que le CORS du back autorise l'URL du front déployé.
+
+## Règles de développement
+
+Toutes les règles (architecture, conventions, Git, tests) sont dans [AGENTS.md](AGENTS.md).
+Elles s'appliquent aux développeurs comme aux agents IA (Claude Code via `CLAUDE.md`, Copilot via
+`.github/copilot-instructions.md`, Codex et Cursor lisent `AGENTS.md` directement).
 
 ## Structure
 
