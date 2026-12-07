@@ -112,6 +112,20 @@ const mesVehicules: Vehicule[] = [
     statutVehicule: 'EN_SERVICE',
     utilisateurId: moi.id,
   },
+  {
+    id: 202,
+    immatriculation: 'EX-905-PL',
+    marque: 'Citroën',
+    modele: 'C3',
+    urlPhoto: 'https://photos.exemple.fr/vehicules/citroen-c3.jpg',
+    co2Km: 112,
+    nombreDePlace: 5,
+    categorie: 'CITADINES_POLYVALENTES',
+    motorisation: 'ESSENCE',
+    estVehiculeService: false,
+    statutVehicule: 'EN_REPARATION',
+    utilisateurId: moi.id,
+  },
 ];
 
 /** GET, PUT et DELETE /vehicules/{id} pour chaque véhicule personnel. */
@@ -191,8 +205,8 @@ export const REPONSES_MOCK: Record<string, () => unknown> = {
   'GET /reservations-covoiturage/mes-reservations': () => mesReservationsCovoiturage,
   'GET /reservations-vehicules/mes-reservations': () => mesReservationsVehicule,
   'GET /vehicules/service': () => vehiculesService,
-  // Le back ne renvoie que les véhicules personnels EN_SERVICE sur cette route.
-  'GET /vehicules/disponibles': () => mesVehicules,
+  'GET /vehicules/mes-vehicules': () => mesVehicules,
+  'GET /vehicules/disponibles': () => mesVehicules.filter((v) => v.statutVehicule === 'EN_SERVICE'),
   'POST /vehicules': () => mesVehicules[0],
   ...reponsesMesVehicules,
 };

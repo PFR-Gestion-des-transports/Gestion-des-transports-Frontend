@@ -16,11 +16,14 @@ export class VehiculeApiService {
   private readonly url = apiUrl('/vehicules');
 
   /**
-   * GET /vehicules/disponibles : mes véhicules personnels EN_SERVICE (pour proposer un covoiturage).
-   * Sert aussi à la page « Mes véhicules ».
-   * @todo back : il manque une route qui liste tous mes véhicules personnels, en réparation et
-   * hors service compris ; sans elle, un véhicule qui n'est plus en service disparaît de la page.
+   * GET /vehicules/mes-vehicules : tous mes véhicules personnels, quel que soit leur statut
+   * (en service, en réparation, hors service), sans les véhicules supprimés.
    */
+  mesVehicules(): Observable<Vehicule[]> {
+    return this.http.get<Vehicule[]>(`${this.url}/mes-vehicules`);
+  }
+
+  /** GET /vehicules/disponibles : mes véhicules personnels EN_SERVICE (pour proposer un covoiturage). */
   mesVehiculesDisponibles(): Observable<Vehicule[]> {
     return this.http.get<Vehicule[]>(`${this.url}/disponibles`);
   }

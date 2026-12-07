@@ -41,6 +41,11 @@
   left: var(--espace-3);
 }
 
+/* La pastille verte se confondrait avec le fond vert clair de l'illustration. */
+.statut:not(.jaune, .rouge) {
+  background: var(--surface);
+}
+
 .titre,
 .caracteristiques,
 .pied {
