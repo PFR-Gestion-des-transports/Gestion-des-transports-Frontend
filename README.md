@@ -22,7 +22,7 @@ Autres commandes :
 ```bash
 npm test           # tests unitaires (Vitest)
 npm run build      # build de production dans dist/
-npx prettier --write "src/**/*.{ts,html,css}"
+npm run format     # formate le code (Prettier)
 ```
 
 Sans back local, `npm run start:render` envoie les appels vers le back déployé
@@ -31,6 +31,12 @@ appel peut prendre une minute si le service Render est en veille.
 
 Le build de production (`npm run build`) appelle directement le back Render (URL dans
 `src/environments/environment.ts`) : il faudra que le CORS du back autorise l'URL du front déployé.
+
+## Règles de développement
+
+Toutes les règles (architecture, conventions, Git, tests) sont dans [AGENTS.md](AGENTS.md).
+Elles s'appliquent aux développeurs comme aux agents IA (Claude Code via `CLAUDE.md`, Copilot via
+`.github/copilot-instructions.md`, Codex et Cursor lisent `AGENTS.md` directement).
 
 ## Structure
 
