@@ -48,6 +48,17 @@
                   "with": "src/environments/environment.development.ts"
                 }
               ]
+            },
+            "mock": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.mock.ts"
+                }
+              ]
             }
           }
         },
@@ -60,7 +71,8 @@
           },
           "configurations": {
             "production": { "buildTarget": "gestion-transports-front:build:production" },
-            "development": { "buildTarget": "gestion-transports-front:build:development" }
+            "development": { "buildTarget": "gestion-transports-front:build:development" },
+            "mock": { "buildTarget": "gestion-transports-front:build:mock" }
           }
         },
         "test": {

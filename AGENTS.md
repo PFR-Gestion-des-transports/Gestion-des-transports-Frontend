@@ -23,7 +23,7 @@ règle métier ou sur un choix qui sort de ces règles, **pose la question avant
 
 ```
 src/app/
-  core/       services uniques : api/, auth/, http/, layout/, models/, notification/, utils/
+  core/       services uniques : api/, auth/, http/, layout/, mock/, models/, notification/, utils/
   shared/     composants, pipes, libellés réutilisables, sans logique métier ni appel HTTP
   features/   un dossier par écran ou groupe d'écrans, chargé à la demande
 ```
@@ -124,6 +124,31 @@ src/app/
 - Pas de `console.log` laissé. Aucun secret, mot de passe ou token dans le code ; l'URL du
   back est dans `src/environments/`.
 
+### 5.6 Données fictives (mode mock)
+
+Le mock est **autorisé pour voir le rendu d'un écran** sans back, ou avant qu'une route soit
+déployée. Il passe par un seul mécanisme, `npm run start:mock`, et suit ces règles :
+
+- **Un seul endroit pour les données** : `core/mock/donnees-mock.ts` (table `REPONSES_MOCK`,
+  clé « `MÉTHODE /route` »). Jamais de données fictives dans un composant, un service d'API ou
+  un template : pas de `of([...])` « en attendant le back », pas de `if (environment.mock)`.
+  Les composants et services ne savent pas que le mock existe.
+- **Fidèle au back** : données typées avec `core/models/api.models.ts`, routes qui existent
+  vraiment dans le back (même méthode, même chemin). Pas de réponse mock pour une route absente :
+  elle garde son `@todo back` (§ 4). Pas de règle métier simulée (les écritures `POST`/`PUT`
+  n'ont pas à modifier les données mock).
+- **Réaliste** : dates relatives à aujourd'hui, textes plausibles, assez de cas pour voir les
+  états de l'écran (plusieurs éléments, un élément terminé ou annulé…). Pas de lorem ipsum.
+- **Jamais en production** : le mock n'est importé que par `src/environments/environment.mock.ts`
+  (configuration `mock` d'`angular.json`). N'importe jamais `core/mock/` ailleurs : le build de
+  prod ne doit pas le contenir.
+- **Ne remplace ni les tests ni le vrai back** : les tests gardent leurs propres données
+  (`provideHttpClientTesting()` ou services remplacés dans le `TestBed`), et un écran se vérifie
+  aussi contre le back (`npm start` ou `npm run start:render`) dès que ses routes existent.
+- **Facile à retirer** : supprimer `src/app/core/mock/`, `src/environments/environment.mock.ts`,
+  la configuration `mock` d'`angular.json`, le script `start:mock` et `intercepteursMock` dans
+  les environnements et `app.config.ts`.
+
 ## 6. Nommage et style
 
 - Langue : **français** pour les noms métier, les méthodes, les commentaires, les textes
@@ -161,7 +186,8 @@ npm run build
 npm test -- --watch=false
 ```
 
-Vérifie aussi l'écran dans le navigateur (`npm start` ou `npm run start:render`).
+Vérifie aussi l'écran dans le navigateur (`npm start`, `npm run start:render`, ou
+`npm run start:mock` pour le seul rendu, voir § 5.6).
 
 ## 9. Git
 
