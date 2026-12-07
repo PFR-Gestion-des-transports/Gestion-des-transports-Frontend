@@ -29,6 +29,10 @@ Sans back local, `npm run start:render` envoie les appels vers le back déployé
 (https://gestion-des-transports-backend.onrender.com, via `proxy.render.conf.mjs`). Le premier
 appel peut prendre une minute si le service Render est en veille.
 
+Pour voir le rendu d'un écran sans aucun back, `npm run start:mock` (même port) répond à la place
+du back avec les données fictives de `src/app/core/mock/donnees-mock.ts`. N'importe quel email et
+mot de passe permettent de se connecter. Règles d'usage : [AGENTS.md § 5.6](AGENTS.md).
+
 Le build de production (`npm run build`) appelle directement le back Render (URL dans
 `src/environments/environment.ts`) : il faudra que le CORS du back autorise l'URL du front déployé.
 
