@@ -33,7 +33,7 @@ import { NotificationService } from '../../../core/notification/notification.ser
       padding: 0.75rem 1rem;
       border-radius: var(--rayon);
       color: #fff;
-      box-shadow: 0 2px 8px rgb(0 0 0 / 0.2);
+      box-shadow: var(--ombre-flottante);
     }
     .succes {
       background: var(--succes);

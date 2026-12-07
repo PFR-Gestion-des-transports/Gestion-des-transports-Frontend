@@ -35,6 +35,8 @@ Le build de production (`npm run build`) appelle directement le back Render (URL
 ## Règles de développement
 
 Toutes les règles (architecture, conventions, Git, tests) sont dans [AGENTS.md](AGENTS.md).
+La charte graphique (couleurs, typographie, composants visuels) est dans
+[docs/direction-artistique.md](docs/direction-artistique.md).
 Elles s'appliquent aux développeurs comme aux agents IA (Claude Code via `CLAUDE.md`, Copilot via
 `.github/copilot-instructions.md`, Codex et Cursor lisent `AGENTS.md` directement).
 

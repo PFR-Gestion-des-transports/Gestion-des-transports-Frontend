@@ -133,6 +133,9 @@ src/app/
   `auth.guard.ts`. Classes en PascalCase avec suffixe : `MesAnnoncesComponent`,
   `VehiculeApiService`. Sélecteurs préfixés `app-`.
 - Template et style dans des fichiers séparés dès qu'ils dépassent quelques lignes.
+- Direction artistique : tout écran suit [`docs/direction-artistique.md`](docs/direction-artistique.md)
+  (couleurs, typographie, rayons, classes globales). Aucune couleur, police ou rayon en dur :
+  uniquement les variables de `src/styles.css`.
 - CSS : styles de composant dans son `.css` ; réutilise les variables et classes globales de
   `src/styles.css` (`--primaire`, `.page`, `.alerte`…) au lieu de recréer des couleurs. Un style
   utilisé par plusieurs composants va dans `src/styles.css`, pas en copie. Pas de `style="..."`
