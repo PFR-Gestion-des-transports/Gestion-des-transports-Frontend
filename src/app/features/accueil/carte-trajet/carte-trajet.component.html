@@ -1,0 +1,29 @@
+@let t = trajet();
+<a class="carte" [routerLink]="t.lien">
+  <span class="entete">
+    <span
+      class="pastille"
+      [class.bleu]="t.type === 'conducteur'"
+      [class.jaune]="t.type === 'vehicule-service'"
+      >{{ libelleType() }}</span
+    >
+    <span class="texte-doux quand">{{ t.debut | date: formatDate }}</span>
+  </span>
+
+  <span class="itineraire">
+    <span>{{ t.depart }}</span>
+    @if (t.arrivee) {
+      <svg aria-label="vers" role="img" width="28" height="12" viewBox="0 0 28 12" fill="none">
+        <path d="M1 6h24M20 1l5 5-5 5" />
+      </svg>
+      <span>{{ t.arrivee }}</span>
+    }
+  </span>
+
+  <span class="detail texte-doux">
+    {{ t.detail }}
+    @if (t.fin) {
+      · retour le {{ t.fin | date: formatDate }}
+    }
+  </span>
+</a>

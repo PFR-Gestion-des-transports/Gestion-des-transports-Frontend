@@ -1,0 +1,57 @@
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1);
+  padding: var(--espace-2);
+  background: var(--surface);
+  border-radius: var(--rayon-bandeau);
+}
+
+/* Le formulaire est blanc : on remet le contour de focus vert du reste de l'application. */
+form :focus-visible {
+  outline-color: var(--focus);
+}
+
+label {
+  flex: 1 1 11rem;
+  padding: var(--espace-1) var(--espace-5);
+}
+
+label + label {
+  border-left: 1px solid var(--bordure);
+}
+
+label.quand {
+  flex-basis: 8rem;
+}
+
+input {
+  min-height: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+button {
+  flex: 0 0 auto;
+  min-height: 3.25rem;
+  padding-inline: var(--espace-8);
+}
+
+@media (max-width: 40rem) {
+  label + label {
+    border-left: 0;
+    border-top: 1px solid var(--bordure);
+  }
+
+  label,
+  button {
+    flex-basis: 100%;
+  }
+
+  label {
+    padding-block: var(--espace-2);
+  }
+}

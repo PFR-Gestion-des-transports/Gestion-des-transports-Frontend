@@ -1,0 +1,10 @@
+@if (chargement()) {
+  <p class="texte-doux" role="status">Chargement…</p>
+} @else if (erreur()) {
+  <div class="alerte erreur" role="alert">
+    <span>{{ erreur() }}</span>
+    <button type="button" class="secondaire" (click)="reessayer.emit()">Réessayer</button>
+  </div>
+} @else {
+  <ng-content />
+}

@@ -52,3 +52,15 @@ export function options<T extends string>(
 ): { valeur: T; libelle: string }[] {
   return (Object.keys(libelles) as T[]).map((valeur) => ({ valeur, libelle: libelles[valeur] }));
 }
+
+/**
+ * Rôle de l'utilisateur dans un trajet. Convention des pastilles (docs/direction-artistique.md) :
+ * passager = `.pastille`, conducteur = `.pastille.bleu`, véhicule de service = `.pastille.jaune`.
+ */
+export type TypeTrajet = 'passager' | 'conducteur' | 'vehicule-service';
+
+export const LIBELLES_TYPE_TRAJET: Record<TypeTrajet, string> = {
+  passager: 'Passager',
+  conducteur: 'Conducteur',
+  'vehicule-service': 'Véhicule de service',
+};

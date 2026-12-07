@@ -1,0 +1,168 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-10);
+}
+
+/* Bandeau : accroche, recherche rapide et cercles décoratifs (docs/direction-artistique.md § 6) */
+.bandeau {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.decor {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.decor.vert {
+  top: -5rem;
+  right: -5rem;
+  width: 20rem;
+  height: 20rem;
+  background: var(--vert-600);
+}
+
+.decor.jaune {
+  right: 9rem;
+  bottom: -7rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: var(--accent);
+}
+
+.accroche,
+app-recherche-rapide {
+  position: relative;
+  max-width: 54rem;
+}
+
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  max-width: 40rem;
+}
+
+.accroche p,
+.accroche h1 {
+  margin: 0;
+}
+
+.bonjour {
+  font-weight: 600;
+  color: var(--primaire-clair);
+}
+
+h1 {
+  font-size: var(--taille-titre-accueil);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sous-titre {
+  font-size: 1.0625rem;
+}
+
+/* Raccourcis */
+.raccourcis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-5);
+}
+
+.raccourci {
+  flex: 1 1 18rem;
+  display: flex;
+  align-items: center;
+  gap: var(--espace-4);
+  color: var(--texte-doux);
+  font-weight: 400;
+}
+
+.raccourci strong {
+  display: block;
+  color: var(--texte);
+  font-size: var(--taille-titre-3);
+  font-weight: 800;
+}
+
+.raccourci:hover,
+.vehicule:hover {
+  background: var(--primaire-clair);
+  text-decoration: none;
+}
+
+.icone {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--primaire);
+  color: var(--texte-sur-primaire);
+}
+
+.icone.accent {
+  background: var(--accent);
+  color: var(--texte);
+}
+
+.icone svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Sections */
+.titre-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-5);
+}
+
+.titre-section h2 {
+  margin: 0;
+}
+
+.vide {
+  margin: 0;
+}
+
+.vehicules > .vehicule {
+  flex-basis: 12rem;
+}
+
+.vehicule {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-1);
+  color: var(--texte);
+  font-weight: 400;
+}
+
+.vehicule span {
+  font-size: var(--taille-petit);
+}
+
+@media (max-width: 40rem) {
+  .bandeau {
+    padding: var(--espace-8) var(--espace-5);
+  }
+
+  h1 {
+    font-size: var(--taille-titre-1);
+  }
+}
