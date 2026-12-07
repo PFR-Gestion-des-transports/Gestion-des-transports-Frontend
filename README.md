@@ -26,7 +26,7 @@ npx prettier --write "src/**/*.{ts,html,css}"
 ```
 
 Sans back local, `npm run start:render` envoie les appels vers le back déployé
-(https://gestion-des-transports-backend.onrender.com, via `proxy.render.conf.json`). Le premier
+(https://gestion-des-transports-backend.onrender.com, via `proxy.render.conf.mjs`). Le premier
 appel peut prendre une minute si le service Render est en veille.
 
 Le build de production (`npm run build`) appelle directement le back Render (URL dans
