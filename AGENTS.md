@@ -56,18 +56,73 @@ src/app/
   est connecté, utilise les signaux de `AuthService` (`estConnecte`, `email`, `estAdmin`).
   Les règles de droits restent côté back ; masquer un bouton côté front n'est pas une sécurité.
 
-## 5. Code Angular
+## 5. Code Angular : rigueur attendue
 
+### 5.1 Pas de duplication
+
+- **Cherche avant de créer.** Avant tout nouveau composant, service, pipe ou classe CSS, regarde
+  dans `shared/`, `core/` et `src/styles.css` si l'équivalent existe. Si oui, réutilise-le ou
+  étends-le (nouvel `input()`, nouvelle variante), ne le recopie pas.
+- **Un concept = un composant.** Une seule modale générique (`shared/components/`, basée sur
+  `<dialog>` et `<ng-content>`), pas une modale par écran ; un seul composant de confirmation ;
+  un seul formulaire pour créer et modifier une même entité (l'`id` de route décide du mode,
+  comme `annonce-covoiturage-form` et `vehicule-form`). Les variations passent par des
+  `input()` et la projection de contenu, pas par des copies.
+- **Deuxième usage = factorisation.** Dès qu'un bloc (template, logique, style) sert à deux
+  endroits, il part dans `shared/` (affichage) ou `core/` (logique), dans la même PR.
+- Pas de code mort : ni code commenté, ni import, méthode, fichier ou style inutilisé.
+- Pas de valeurs magiques répétées : constantes nommées, libellés dans `shared/libelles/`.
+
+### 5.2 Composants
+
+- Composants **standalone** uniquement, jamais de `NgModule`. Génère-les avec la CLI
+  (`npx ng g c features/<domaine>/<nom>`), qui applique la configuration du projet.
+- Détection de changements **OnPush** : c'est le comportement par défaut d'Angular 22, ne
+  mets jamais `ChangeDetectionStrategy.Eager`. Tout état affiché est donc un signal ou passe
+  par un `input()`.
+- **Une responsabilité par composant.** Repère : moins de ~200 lignes de TypeScript et ~100
+  lignes de template ; au-delà, découpe.
+- **Page / présentation** : le composant routé (la page) charge les données via les services
+  et gère l'état ; les sous-composants d'affichage ne reçoivent que des `input()`, émettent des
+  `output()` et n'injectent aucun service d'API.
 - `inject()` plutôt que l'injection par constructeur ; `input()` / `output()` / `model()`
-  plutôt que `@Input` / `@Output` ; état local en `signal()` / `computed()`.
-- Templates : nouveau control flow (`@if`, `@for` avec `track`, `@switch`), pas de `*ngIf` /
-  `*ngFor`. Pas d'appel de méthode coûteuse dans un template : passe par un `computed()`.
-- Formulaires : Reactive Forms typés (`NonNullableFormBuilder`). Reprends dans les validateurs
-  les contraintes du back (longueurs max, min/max, champs obligatoires) pour éviter les 400/500.
-- Observables : un `subscribe()` dans un composant se termine seul (requête HTTP) ou utilise
-  `takeUntilDestroyed()`. Préfère `toSignal()` pour afficher des données.
-- Pas de `any`, pas de `// @ts-ignore`, pas de `!` non justifié. Pas de `console.log` laissé.
-- Aucun secret, mot de passe ou token dans le code. L'URL du back est dans `src/environments/`.
+  plutôt que `@Input` / `@Output` ; `viewChild()` plutôt que `@ViewChild` ;
+  `host: { ... }` plutôt que `@HostBinding` / `@HostListener`.
+- Membres utilisés seulement par le template en `protected`, champs injectés et signaux en
+  `readonly`.
+- Pas d'accès direct au DOM (`document.querySelector`, `innerHTML`) : bindings, `viewChild()`.
+- Images : `NgOptimizedImage` (`ngSrc`) avec `alt`.
+
+### 5.3 Templates
+
+- Nouveau control flow (`@if`, `@for` avec `track` sur un identifiant, `@switch`, `@let`), pas
+  de `*ngIf` / `*ngFor` / `ngClass` / `ngStyle` : utilise `[class.x]` et `[style.x]`.
+- Aucune logique dans le template : pas d'appel de méthode qui calcule, pas d'expression
+  longue. Passe par un `computed()` ou un pipe pur (`DatePipe`, `CurrencyPipe`… déjà en `fr-FR`).
+- Tout écran qui charge des données gère ses trois états : **chargement**, **vide**,
+  **erreur**.
+- `@defer` pour les blocs lourds qui ne sont pas visibles au premier affichage.
+
+### 5.4 État, RxJS et signaux
+
+- État local en `signal()` / `computed()`, mis à jour de façon **immuable** (`set`, `update`
+  avec un nouvel objet ou tableau), jamais de mutation en place. `effect()` seulement pour
+  synchroniser avec l'extérieur (stockage, DOM), jamais pour recalculer un état.
+- Pas de `subscribe()` imbriqué : enchaîne avec les opérateurs (`switchMap`, `forkJoin`…).
+  Un `subscribe()` dans un composant se termine seul (requête HTTP) ou utilise
+  `takeUntilDestroyed()`. Pour afficher des données, préfère `toSignal()` ou `resource()`.
+- Services `providedIn: 'root'` pour ce qui est global ; un état propre à un écran reste dans
+  le composant de la page.
+
+### 5.5 Formulaires et typage
+
+- Reactive Forms typés (`NonNullableFormBuilder`). Reprends dans les validateurs les
+  contraintes du back (longueurs max, min/max, champs obligatoires) pour éviter les 400/500.
+  Bouton désactivé pendant l'envoi, message d'erreur près du champ.
+- TypeScript strict : pas de `any`, pas de `// @ts-ignore`, pas de `!` non justifié, pas de
+  `as` pour faire taire le compilateur. Types de retour explicites sur les méthodes publiques.
+- Pas de `console.log` laissé. Aucun secret, mot de passe ou token dans le code ; l'URL du
+  back est dans `src/environments/`.
 
 ## 6. Nommage et style
 
@@ -79,7 +134,9 @@ src/app/
   `VehiculeApiService`. Sélecteurs préfixés `app-`.
 - Template et style dans des fichiers séparés dès qu'ils dépassent quelques lignes.
 - CSS : styles de composant dans son `.css` ; réutilise les variables et classes globales de
-  `src/styles.css` (`--primaire`, `.page`, `.alerte`…) au lieu de recréer des couleurs.
+  `src/styles.css` (`--primaire`, `.page`, `.alerte`…) au lieu de recréer des couleurs. Un style
+  utilisé par plusieurs composants va dans `src/styles.css`, pas en copie. Pas de `style="..."`
+  dans les templates, pas de `!important`, pas de `::ng-deep`.
 - Formatage : **Prettier** (`.prettierrc`). Lance `npm run format` avant de committer.
 - Libellés des enums : `shared/libelles/libelles.ts`, jamais de valeur d'enum brute à l'écran.
 - Accessibilité : un `<label>` par champ, `alt` sur les images, boutons en `<button>`,
@@ -118,6 +175,8 @@ Vérifie aussi l'écran dans le navigateur (`npm start` ou `npm run start:render
 ## 10. Spécifique aux agents IA
 
 - Fais le plus petit changement qui répond à la demande ; ne refactore pas ce qu'on ne t'a pas demandé.
+- Avant d'écrire un composant ou un service, liste ce qui existe déjà (§ 5.1) et dis dans la PR
+  ce que tu as réutilisé ou factorisé.
 - Ne supprime pas et ne désactive pas un test pour faire passer la CI.
 - N'invente pas de route, de champ ou de règle métier : vérifie dans le back
   (contrôleurs et DTO) ou demande.
