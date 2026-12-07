@@ -1,0 +1,11 @@
+<dialog #dialog class="modale" [attr.aria-labelledby]="idTitre" (cancel)="annuler($event)">
+  <div class="entete">
+    <h2 [id]="idTitre">{{ titre() }}</h2>
+    <button type="button" class="fermer" aria-label="Fermer" (click)="fermer.emit()">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+  <ng-content />
+</dialog>

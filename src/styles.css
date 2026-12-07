@@ -36,6 +36,7 @@
   --focus: var(--vert-600);
   --succes: #1e7b45;
   --erreur: #b42318;
+  --erreur-survol: #8e1b13;
   --erreur-clair: #fdecea;
   --info: var(--bleu-fonce);
   --info-clair: var(--bleu-clair);
@@ -149,6 +150,13 @@ textarea {
   color: var(--texte);
 }
 
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--fond);
+  color: var(--texte-doux);
+}
+
 input.ng-touched.ng-invalid,
 select.ng-touched.ng-invalid,
 textarea.ng-touched.ng-invalid {
@@ -208,6 +216,17 @@ button.accent:hover:not(:disabled) {
   border-color: var(--accent-survol);
 }
 
+button.danger {
+  background: var(--erreur);
+  border-color: var(--erreur);
+  color: var(--texte-sur-primaire);
+}
+
+button.danger:hover:not(:disabled) {
+  background: var(--erreur-survol);
+  border-color: var(--erreur-survol);
+}
+
 button.secondaire {
   background: transparent;
   color: inherit;
@@ -217,6 +236,49 @@ button.secondaire {
 button.secondaire:hover:not(:disabled) {
   background: var(--primaire-clair);
   border-color: currentColor;
+}
+
+/* Lien de navigation qui a l'apparence d'un bouton : a.bouton, avec .accent ou .secondaire */
+a.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--espace-2) var(--espace-6);
+  border: 1.5px solid var(--primaire);
+  border-radius: var(--rayon-pilule);
+  background: var(--primaire);
+  color: var(--texte-sur-primaire);
+  font-weight: 700;
+}
+
+a.bouton:hover {
+  background: var(--primaire-survol);
+  border-color: var(--primaire-survol);
+  color: var(--texte-sur-primaire);
+  text-decoration: none;
+}
+
+a.bouton.accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--texte);
+}
+
+a.bouton.accent:hover {
+  background: var(--accent-survol);
+  border-color: var(--accent-survol);
+}
+
+a.bouton.secondaire {
+  background: transparent;
+  border-color: var(--bordure-champ);
+  color: var(--texte);
+  font-weight: 600;
+}
+
+a.bouton.secondaire:hover {
+  background: var(--primaire-clair);
 }
 
 /* Blocs */
@@ -250,7 +312,7 @@ button.secondaire:hover:not(:disabled) {
   flex: 1 1 18rem;
 }
 
-/* Étiquette de statut ou de type : .pastille.vert | .jaune | .bleu */
+/* Étiquette de statut ou de type : .pastille (vert) | .jaune | .bleu | .rouge */
 .pastille {
   display: inline-block;
   padding: var(--espace-1) var(--espace-3);
@@ -267,6 +329,10 @@ button.secondaire:hover:not(:disabled) {
 
 .pastille.bleu {
   background: var(--info-clair);
+}
+
+.pastille.rouge {
+  background: var(--erreur-clair);
 }
 
 .texte-doux {
