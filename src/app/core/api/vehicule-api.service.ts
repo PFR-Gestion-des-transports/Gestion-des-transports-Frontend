@@ -7,6 +7,7 @@ import {
   ModifierVehiculeRequest,
   StatutVehicule,
   Vehicule,
+  VehiculeFlotte,
 } from '../models/api.models';
 import { versIsoLocal } from '../utils/date-iso';
 
@@ -50,6 +51,14 @@ export class VehiculeApiService {
     return this.http.get<Vehicule[]>(`${this.url}/service`, { params });
   }
 
+  /**
+   * GET /vehicules/service/flotte (admin) : toute la flotte de service, quel que soit le statut,
+   * avec le nombre de réservations en cours ou à venir de chaque véhicule.
+   */
+  flotteService(): Observable<VehiculeFlotte[]> {
+    return this.http.get<VehiculeFlotte[]>(`${this.url}/service/flotte`);
+  }
+
   /** GET /vehicules/{id} : véhicule de service pour tous, véhicule personnel pour l'admin ou le propriétaire (403 sinon). */
   recuperer(id: number): Observable<Vehicule> {
     return this.http.get<Vehicule>(`${this.url}/${id}`);
@@ -60,7 +69,7 @@ export class VehiculeApiService {
     return this.http.post<Vehicule>(this.url, vehicule);
   }
 
-  /** POST /vehicules/service (admin). */
+  /** POST /vehicules/service (admin). 409 si immatriculation déjà prise. */
   creerVehiculeService(vehicule: CreerVehiculeRequest): Observable<Vehicule> {
     return this.http.post<Vehicule>(`${this.url}/service`, vehicule);
   }

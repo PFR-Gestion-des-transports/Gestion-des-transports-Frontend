@@ -333,6 +333,112 @@ a.bouton.secondaire:hover {
   .bandeau {
     padding: var(--espace-8) var(--espace-5);
   }
+
+  /* Les cercles se rangent dans les coins pour ne pas passer sous le texte. */
+  .bandeau .decor.vert {
+    top: -4rem;
+    right: -4rem;
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .bandeau .decor.jaune {
+    right: -3rem;
+    bottom: -4rem;
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
+/* Boutons d'une modale (Annuler, Valider), alignés à droite */
+.modale .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espace-3);
+  padding-top: var(--espace-1);
+}
+
+/* Empile ses enfants avec l'espacement standard (ex. contenu projeté dans <app-etat-chargement>) */
+.pile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+}
+
+/* Grille de cartes de même largeur (<ul class="grille">), 21 rem minimum chacune */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: var(--espace-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Barre au-dessus d'une liste : .filtres à gauche, .recherche à droite */
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--espace-3) var(--espace-5);
+}
+
+/* Pilules à choix unique ; le choix courant porte .actif et aria-pressed="true" */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+.filtres button.actif {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--texte-sur-primaire);
+}
+
+.recherche {
+  flex: 0 1 20rem;
+  min-width: 14rem;
+}
+
+/* État vide d'une page : <section class="carte etat-vide"> avec .illustration, titre, texte, action */
+.etat-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-4);
+  padding-block: var(--espace-12);
+  text-align: center;
+}
+
+.etat-vide h2,
+.etat-vide p {
+  margin: 0;
+}
+
+.etat-vide p {
+  max-width: 29rem;
+}
+
+.etat-vide .illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8.25rem;
+  height: 8.25rem;
+  border-radius: 50%;
+  background: var(--primaire-clair);
+  color: var(--primaire);
+}
+
+.etat-vide svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Liste de cartes qui passent à la ligne */
@@ -346,7 +452,7 @@ a.bouton.secondaire:hover {
   flex: 1 1 18rem;
 }
 
-/* Étiquette de statut ou de type : .pastille (vert) | .jaune | .bleu | .rouge */
+/* Étiquette de statut ou de type : .pastille (vert) | .jaune | .bleu | .rouge | .grise */
 .pastille {
   display: inline-block;
   padding: var(--espace-1) var(--espace-3);
@@ -367,6 +473,10 @@ a.bouton.secondaire:hover {
 
 .pastille.rouge {
   background: var(--erreur-clair);
+}
+
+.pastille.grise {
+  background: var(--gris-bordure);
 }
 
 .texte-doux {

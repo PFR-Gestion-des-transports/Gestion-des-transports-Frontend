@@ -19,6 +19,9 @@
       </svg>
     }
     <span class="pastille statut" [class]="classeStatut()">{{ statut() }}</span>
+    @if (v.estVehiculeService) {
+      <span class="pastille jaune service">Véhicule de service</span>
+    }
   </div>
 
   <div class="titre">
@@ -46,11 +49,7 @@
   </dl>
 
   <div class="pied">
-    @if (enService()) {
-      <a routerLink="/covoiturages/nouveau">Proposer un trajet →</a>
-    } @else {
-      <span class="texte-doux indisponible">Indisponible pour un covoiturage</span>
-    }
+    <ng-content />
     <span class="actions">
       <a class="bouton secondaire" [routerLink]="[v.id, 'modifier']">Modifier</a>
       <button

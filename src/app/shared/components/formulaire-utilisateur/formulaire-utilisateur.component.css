@@ -1,0 +1,13 @@
+.alerte {
+  margin: 0;
+}
+
+/* Un message d'erreur sous un champ ne doit pas étirer ses voisins de ligne. */
+.ligne {
+  align-items: flex-start;
+}
+
+input[readonly] {
+  background: var(--fond);
+  color: var(--texte-doux);
+}

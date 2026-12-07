@@ -62,14 +62,6 @@ legend {
   outline-offset: 2px;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: var(--espace-3);
-  padding-top: var(--espace-1);
-}
-
 /* Un message d'erreur sous un champ ne doit pas étirer ses voisins de ligne. */
 .ligne {
   align-items: flex-start;

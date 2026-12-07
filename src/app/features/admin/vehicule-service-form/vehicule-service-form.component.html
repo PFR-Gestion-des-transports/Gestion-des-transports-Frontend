@@ -1,0 +1,19 @@
+<app-modale [titre]="titre()" (fermer)="fermer()">
+  <app-etat-chargement
+    [chargement]="vehicule.isLoading()"
+    [erreur]="erreurChargement()"
+    (reessayer)="vehicule.reload()"
+  >
+    @if (pret()) {
+      <app-formulaire-vehicule
+        [vehicule]="vehiculeCharge()"
+        [libelleValider]="libelleValider()"
+        [enCours]="enCours()"
+        [erreur]="erreur()"
+        messageHorsService="Ses réservations en cours ou à venir seront annulées, ainsi que les covoiturages qui l'utilisent."
+        (valider)="enregistrer($event)"
+        (annuler)="fermer()"
+      />
+    }
+  </app-etat-chargement>
+</app-modale>

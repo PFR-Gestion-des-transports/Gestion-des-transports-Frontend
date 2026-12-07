@@ -2,7 +2,11 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiUrl } from '../http/api-url';
-import { ModifierUtilisateurRequest, Utilisateur } from '../models/api.models';
+import {
+  ModifierRolesRequest,
+  ModifierUtilisateurRequest,
+  Utilisateur,
+} from '../models/api.models';
 
 @Injectable({ providedIn: 'root' })
 export class UtilisateurApiService {
@@ -27,6 +31,14 @@ export class UtilisateurApiService {
   /** PUT /utilisateurs/{id} (admin ou soi-même). */
   modifier(id: number, modification: ModifierUtilisateurRequest): Observable<Utilisateur> {
     return this.http.put<Utilisateur>(`${this.url}/${id}`, modification);
+  }
+
+  /**
+   * PATCH /utilisateurs/{id}/roles (admin) : nomme ou retire un administrateur (COLLABORATEUR est
+   * toujours conservé). 409 si l'administrateur connecté retire ses propres droits.
+   */
+  modifierRoles(id: number, roles: ModifierRolesRequest): Observable<Utilisateur> {
+    return this.http.patch<Utilisateur>(`${this.url}/${id}/roles`, roles);
   }
 
   /**

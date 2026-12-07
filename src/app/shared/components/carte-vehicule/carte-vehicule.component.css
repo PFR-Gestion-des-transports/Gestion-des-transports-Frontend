@@ -35,10 +35,16 @@
   stroke-linejoin: round;
 }
 
-.statut {
+.statut,
+.service {
   position: absolute;
   top: var(--espace-3);
   left: var(--espace-3);
+}
+
+.service {
+  right: var(--espace-3);
+  left: auto;
 }
 
 /* La pastille verte se confondrait avec le fond vert clair de l'illustration. */
@@ -101,10 +107,6 @@
   margin-top: auto;
   padding-top: var(--espace-4);
   border-top: 1px dashed var(--bordure);
-}
-
-.indisponible {
-  font-size: var(--taille-petit);
 }
 
 .actions {

@@ -1,0 +1,77 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-6);
+}
+
+/* Bandeau : titre, explication et onglets (cercles : styles globaux) */
+.bandeau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-6);
+  padding-block: var(--espace-10);
+}
+
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  max-width: 38rem;
+}
+
+.accroche h1,
+.accroche p {
+  margin: 0;
+}
+
+.accroche p {
+  font-size: 1.0625rem;
+}
+
+.accroche .surtitre {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  font-size: var(--taille-petit);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--primaire-clair);
+}
+
+.surtitre svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+/* Onglets pilules sur le vert : actif = blanc plein, inactif = contour clair */
+.onglets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+.onglets a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 var(--espace-5);
+  border: 1.5px solid var(--primaire-clair);
+  border-radius: var(--rayon-pilule);
+  color: var(--texte-sur-primaire);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.onglets a:hover {
+  background: var(--primaire-survol);
+  color: var(--texte-sur-primaire);
+}
+
+.onglets a.actif {
+  border-color: var(--surface);
+  background: var(--surface);
+  color: var(--texte);
+}

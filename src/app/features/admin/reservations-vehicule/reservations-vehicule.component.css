@@ -1,0 +1,39 @@
+.filtres {
+  margin-bottom: var(--espace-4);
+}
+
+.reservations {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reservations li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2) var(--espace-4);
+  padding: var(--espace-3) 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.reservations li:last-child {
+  border-bottom: none;
+}
+
+.qui {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  gap: var(--espace-1);
+}
+
+.qui .texte-doux {
+  font-size: var(--taille-petit);
+}
+
+.aucune {
+  margin: 0;
+}

@@ -7,11 +7,12 @@ import {
   LIBELLES_CATEGORIE,
   LIBELLES_MOTORISATION,
   LIBELLES_STATUT_VEHICULE,
-} from '../../../shared/libelles/libelles';
+} from '../../libelles/libelles';
 
 /**
- * Carte d'un véhicule personnel : photo, statut, plaque, caractéristiques et actions
- * (proposer un trajet s'il est en service, modifier, supprimer).
+ * Carte d'un véhicule (personnel ou de service) : photo, statut, plaque, caractéristiques et
+ * actions « Modifier » (route relative `:id/modifier`) et « Supprimer » (`supprimer`). Le début du
+ * pied de carte est projeté par la page (lien « Proposer un trajet », réservations…).
  */
 @Component({
   selector: 'app-carte-vehicule',
@@ -30,7 +31,6 @@ export class CarteVehiculeComponent {
   protected readonly afficherPhoto = computed(
     () => !!this.vehicule().urlPhoto && !this.photoEnErreur(),
   );
-  protected readonly enService = computed(() => this.vehicule().statutVehicule === 'EN_SERVICE');
   protected readonly statut = computed(
     () => LIBELLES_STATUT_VEHICULE[this.vehicule().statutVehicule],
   );

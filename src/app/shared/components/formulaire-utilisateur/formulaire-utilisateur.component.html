@@ -1,0 +1,63 @@
+@let c = form.controls;
+<form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+  @if (erreur(); as message) {
+    <p class="alerte erreur" role="alert">{{ message }}</p>
+  }
+
+  <label>
+    Email
+    <input type="email" [value]="utilisateur().email" readonly aria-describedby="email-fixe" />
+    <small id="email-fixe" class="texte-doux"
+      >L'email sert d'identifiant : il ne se modifie pas.</small
+    >
+  </label>
+
+  <div class="ligne">
+    <label>
+      Prénom
+      <input formControlName="prenom" autocomplete="off" />
+      @if (c.prenom.touched && c.prenom.invalid) {
+        <small class="erreur-champ">Obligatoire, {{ limites.nom }} caractères au plus.</small>
+      }
+    </label>
+    <label>
+      Nom
+      <input formControlName="nom" autocomplete="off" />
+      @if (c.nom.touched && c.nom.invalid) {
+        <small class="erreur-champ">Obligatoire, {{ limites.nom }} caractères au plus.</small>
+      }
+    </label>
+  </div>
+
+  <div class="ligne">
+    <label class="court">
+      Numéro
+      <input formControlName="numeroRue" autocomplete="off" />
+      @if (c.numeroRue.touched && c.numeroRue.invalid) {
+        <small class="erreur-champ">Obligatoire, {{ limites.numeroRue }} caractères au plus.</small>
+      }
+    </label>
+    <label>
+      Rue
+      <input formControlName="rue" autocomplete="off" />
+      @if (c.rue.touched && c.rue.invalid) {
+        <small class="erreur-champ">Obligatoire, {{ limites.rue }} caractères au plus.</small>
+      }
+    </label>
+  </div>
+
+  <label>
+    Ville
+    <input formControlName="ville" autocomplete="off" />
+    @if (c.ville.touched && c.ville.invalid) {
+      <small class="erreur-champ">Obligatoire, {{ limites.ville }} caractères au plus.</small>
+    }
+  </label>
+
+  <div class="actions">
+    <button type="button" class="secondaire" (click)="annuler.emit()">Annuler</button>
+    <button type="submit" [disabled]="enCours()">
+      {{ libelleValider() }}
+    </button>
+  </div>
+</form>
