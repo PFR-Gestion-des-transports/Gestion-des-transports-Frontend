@@ -1,0 +1,205 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-10);
+}
+
+/* Bandeau : accroche, recherche rapide et cercles décoratifs (docs/direction-artistique.md § 6) */
+.bandeau {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+}
+
+.decor {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.decor.vert {
+  top: -5rem;
+  right: -5rem;
+  width: 20rem;
+  height: 20rem;
+  background: var(--vert-600);
+}
+
+.decor.jaune {
+  right: 9rem;
+  bottom: -7rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: var(--accent);
+}
+
+.accroche,
+app-recherche-rapide {
+  position: relative;
+  max-width: 54rem;
+}
+
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  max-width: 40rem;
+}
+
+.accroche p,
+.accroche h1 {
+  margin: 0;
+}
+
+.bonjour {
+  font-weight: 600;
+  color: var(--primaire-clair);
+}
+
+h1 {
+  font-size: var(--taille-titre-accueil);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sous-titre {
+  font-size: 1.0625rem;
+}
+
+/* Sections */
+.titre-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-5);
+}
+
+.titre-section h2 {
+  margin: 0;
+}
+
+.vide {
+  margin: 0;
+}
+
+/* Rangée « Proposer un trajet » + véhicules de service libres */
+.rangee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-5);
+}
+
+/* Carte d'appel à l'action jaune (docs/direction-artistique.md § 1) */
+.proposer {
+  flex: 1 1 21rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--espace-4);
+  min-height: 9rem;
+  padding: var(--espace-6) var(--espace-8);
+  border-radius: var(--rayon-carte);
+  background: var(--accent);
+  color: var(--texte);
+  font-weight: 400;
+}
+
+.proposer:hover {
+  background: var(--accent-survol);
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.proposer strong {
+  display: block;
+  margin-bottom: var(--espace-1);
+  font-size: 1.375rem;
+  font-weight: 800;
+}
+
+.plus {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background: var(--texte);
+  color: var(--accent);
+}
+
+.plus svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.vehicules {
+  flex: 2 1 30rem;
+  padding-inline: var(--espace-8);
+}
+
+.vehicules .titre-section {
+  margin-bottom: var(--espace-3);
+}
+
+.vehicules h2 {
+  font-size: var(--taille-titre-3);
+}
+
+.vehicules .titre-section a {
+  font-size: var(--taille-petit);
+}
+
+.liste-vehicules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
+}
+
+.vehicule {
+  flex: 1 1 9.5rem;
+  display: flex;
+  flex-direction: column;
+  padding: var(--espace-3) var(--espace-4);
+  border: 1.5px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  color: var(--texte);
+  font-weight: 400;
+}
+
+.vehicule:hover {
+  border-color: var(--primaire);
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.vehicule span {
+  font-size: var(--taille-petit);
+}
+
+@media (max-width: 40rem) {
+  .bandeau {
+    padding: var(--espace-8) var(--espace-5);
+  }
+
+  h1 {
+    font-size: var(--taille-titre-1);
+  }
+
+  .proposer,
+  .vehicules {
+    padding-inline: var(--espace-5);
+  }
+
+  .vehicule {
+    flex-basis: 100%;
+  }
+}

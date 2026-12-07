@@ -1,17 +1,81 @@
-<section class="page">
-  <h1>Accueil</h1>
+<section class="bandeau">
+  <span class="decor vert" aria-hidden="true"></span>
+  <span class="decor jaune" aria-hidden="true"></span>
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>
-        Tableau de bord : prochains covoiturages réservés, prochaines réservations de véhicule, mes
-        annonces.
-      </li>
-      <li>
-        Raccourcis vers « Rechercher un covoiturage », « Proposer un covoiturage », « Réserver un
-        véhicule de service ».
-      </li>
-    </ul>
+  <div class="accroche">
+    <p class="bonjour">
+      @if (prenom(); as prenom) {
+        Bonjour {{ prenom }}
+      } @else {
+        Bonjour
+      }
+    </p>
+    <h1>On fait la route ensemble&#160;?</h1>
+    <p class="sous-titre">
+      Partagez vos trajets avec vos collègues, ou empruntez une voiture de l'entreprise en deux
+      clics.
+    </p>
   </div>
+
+  <app-recherche-rapide (rechercher)="rechercher($event)" />
 </section>
+
+<section aria-labelledby="titre-trajets">
+  <div class="titre-section">
+    <h2 id="titre-trajets">Vos prochains trajets</h2>
+    <a routerLink="/reservations">Voir mes réservations →</a>
+  </div>
+  <app-etat-chargement
+    [chargement]="trajets.isLoading()"
+    [erreur]="erreurTrajets()"
+    (reessayer)="trajets.reload()"
+  >
+    <div class="grille-cartes">
+      @for (trajet of listeTrajets(); track trajet.cle) {
+        <app-carte-trajet [trajet]="trajet" />
+      } @empty {
+        <p class="carte vide texte-doux">
+          Aucun trajet à venir. <a routerLink="/covoiturages">Trouvez un covoiturage</a> ou
+          <a routerLink="/covoiturages/nouveau">proposez le vôtre</a>.
+        </p>
+      }
+    </div>
+  </app-etat-chargement>
+</section>
+
+<div class="rangee">
+  <a class="proposer" routerLink="/covoiturages/nouveau">
+    <span>
+      <strong>Proposer un trajet</strong>
+      Vous partez en déplacement&#160;? Emmenez quelqu'un.
+    </span>
+    <span class="plus" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg>
+    </span>
+  </a>
+
+  <section class="carte vehicules" aria-labelledby="titre-vehicules">
+    <div class="titre-section">
+      <h2 id="titre-vehicules">Véhicules de service libres aujourd'hui</h2>
+      <a routerLink="/vehicules-service">Tout voir</a>
+    </div>
+    <app-etat-chargement
+      [chargement]="vehicules.isLoading()"
+      [erreur]="erreurVehicules()"
+      (reessayer)="vehicules.reload()"
+    >
+      <div class="liste-vehicules">
+        @for (vehicule of listeVehicules(); track vehicule.id) {
+          <a class="vehicule" [routerLink]="['/vehicules-service', vehicule.id, 'reserver']">
+            <strong>{{ vehicule.marque }} {{ vehicule.modele }}</strong>
+            <span class="texte-doux">
+              {{ vehicule.nombreDePlace }} places · {{ vehicule.immatriculation }}
+            </span>
+          </a>
+        } @empty {
+          <p class="vide texte-doux">Aucun véhicule de service libre aujourd'hui.</p>
+        }
+      </div>
+    </app-etat-chargement>
+  </section>
+</div>

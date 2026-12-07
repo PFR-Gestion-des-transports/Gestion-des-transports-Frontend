@@ -1,0 +1,25 @@
+<form [formGroup]="formulaire" (ngSubmit)="valider()" aria-label="Rechercher un covoiturage">
+  <label>
+    Départ
+    <input
+      type="text"
+      formControlName="villeDepart"
+      placeholder="Ville de départ"
+      [maxlength]="villeMax"
+    />
+  </label>
+  <label>
+    Arrivée
+    <input
+      type="text"
+      formControlName="villeArrivee"
+      placeholder="Où allez-vous ?"
+      [maxlength]="villeMax"
+    />
+  </label>
+  <label class="quand">
+    Quand
+    <input type="date" formControlName="date" />
+  </label>
+  <button type="submit" class="accent">Rechercher</button>
+</form>

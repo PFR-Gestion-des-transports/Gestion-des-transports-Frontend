@@ -1,0 +1,69 @@
+:host {
+  display: block;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+  height: 100%;
+  color: var(--texte);
+  font-weight: 400;
+}
+
+.carte:hover {
+  color: var(--texte);
+  text-decoration: none;
+  background: var(--primaire-clair);
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.quand {
+  font-size: var(--taille-petit);
+  font-weight: 600;
+}
+
+.itineraire {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.itineraire svg {
+  stroke: var(--primaire);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pied {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  padding-top: var(--espace-4);
+  border-top: 1px dashed var(--bordure);
+  font-size: var(--taille-petit);
+}
+
+.avatar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--primaire-clair);
+  color: var(--primaire);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
