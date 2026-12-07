@@ -1,0 +1,140 @@
+/* Styles globaux. Les styles propres à un écran vont dans le .css du composant. */
+:root {
+  --primaire: #1f4e79;
+  --primaire-clair: #e8f0f8;
+  --succes: #2e7d32;
+  --erreur: #c62828;
+  --texte: #1d2733;
+  --bordure: #c8d1db;
+  --rayon: 6px;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f6f8fa;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+
+a {
+  color: var(--primaire);
+}
+
+/* Formulaires */
+form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+  font-weight: 500;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  background: #fff;
+}
+
+input.ng-touched.ng-invalid,
+select.ng-touched.ng-invalid {
+  border-color: var(--erreur);
+}
+
+.ligne {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.ligne > label {
+  flex: 1;
+}
+
+.ligne > label.court {
+  flex: 0 0 6rem;
+}
+
+.erreur-champ {
+  color: var(--erreur);
+}
+
+/* Boutons */
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--primaire);
+  border-radius: var(--rayon);
+  background: var(--primaire);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button.secondaire {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+
+/* Blocs */
+.page,
+.carte {
+  background: #fff;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1.5rem;
+}
+
+.centre {
+  text-align: center;
+}
+
+.alerte {
+  padding: 0.75rem 1rem;
+  border-radius: var(--rayon);
+}
+
+.alerte.erreur {
+  background: #fdecea;
+  color: var(--erreur);
+}
+
+.alerte.info {
+  background: var(--primaire-clair);
+  color: var(--primaire);
+}
+
+/* Écran pas encore développé (à supprimer au fur et à mesure) */
+.todo {
+  padding: 1rem;
+  border: 1px dashed var(--bordure);
+  border-radius: var(--rayon);
+  background: var(--primaire-clair);
+}

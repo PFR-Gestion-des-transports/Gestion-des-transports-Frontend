@@ -1,0 +1,10 @@
+{
+  "/api": {
+    "target": "https://gestion-des-transports-backend.onrender.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}

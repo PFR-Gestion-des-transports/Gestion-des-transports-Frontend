@@ -1,0 +1,28 @@
+<header class="entete">
+  <a routerLink="/accueil" class="logo">Gestion des transports</a>
+
+  <nav aria-label="Navigation principale">
+    <a
+      routerLink="/covoiturages"
+      routerLinkActive="actif"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >Covoiturages</a
+    >
+    <a routerLink="/covoiturages/mes-annonces" routerLinkActive="actif">Mes annonces</a>
+    <a routerLink="/reservations" routerLinkActive="actif">Mes réservations</a>
+    <a routerLink="/vehicules-service" routerLinkActive="actif">Véhicules de service</a>
+    <a routerLink="/mes-vehicules" routerLinkActive="actif">Mes véhicules</a>
+    @if (auth.estAdmin()) {
+      <a routerLink="/admin" routerLinkActive="actif">Administration</a>
+    }
+  </nav>
+
+  <div class="utilisateur">
+    <a routerLink="/profil" routerLinkActive="actif">{{ auth.email() }}</a>
+    <button type="button" class="secondaire" (click)="seDeconnecter()">Se déconnecter</button>
+  </div>
+</header>
+
+<main class="contenu">
+  <router-outlet />
+</main>
