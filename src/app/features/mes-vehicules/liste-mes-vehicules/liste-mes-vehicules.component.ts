@@ -6,9 +6,9 @@ import { VehiculeApiService } from '../../../core/api/vehicule-api.service';
 import { ApiError } from '../../../core/http/api-error';
 import { Vehicule } from '../../../core/models/api.models';
 import { NotificationService } from '../../../core/notification/notification.service';
+import { CarteVehiculeComponent } from '../../../shared/components/carte-vehicule/carte-vehicule.component';
 import { ConfirmationComponent } from '../../../shared/components/confirmation/confirmation.component';
 import { EtatChargementComponent } from '../../../shared/components/etat-chargement/etat-chargement.component';
-import { CarteVehiculeComponent } from '../carte-vehicule/carte-vehicule.component';
 import { ListeVehicules } from '../liste-vehicules';
 
 /**

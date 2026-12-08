@@ -1,0 +1,66 @@
+<app-modale [titre]="titre()" (fermer)="fermer()">
+  <div class="filtres" role="group" aria-label="Réservations affichées">
+    @for (v of vues; track v.valeur) {
+      <button
+        type="button"
+        class="secondaire"
+        [class.actif]="vue() === v.valeur"
+        [attr.aria-pressed]="vue() === v.valeur"
+        (click)="vue.set(v.valeur)"
+      >
+        {{ v.libelle }}
+      </button>
+    }
+  </div>
+
+  <app-etat-chargement
+    [chargement]="reservations.isLoading()"
+    [erreur]="erreur()"
+    (reessayer)="reservations.reload()"
+  >
+    @if (liste().length > 0) {
+      <ul class="reservations">
+        @for (r of liste(); track r.id) {
+          <li>
+            <div class="qui">
+              <strong>{{ r.utilisateur.prenom }} {{ r.utilisateur.nom }}</strong>
+              <span class="texte-doux">
+                du {{ r.dateHeureDebut | date: formatDate }} au
+                {{ r.dateHeureFin | date: formatDate }}
+              </span>
+            </div>
+            <span class="pastille" [class]="pastilles[r.statutReservation]">
+              {{ libelles[r.statutReservation] }}
+            </span>
+            @if (r.statutReservation === 'PAS_COMMENCEE') {
+              <button type="button" class="secondaire" (click)="demanderAnnulation(r)">
+                Annuler
+              </button>
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="texte-doux aucune">
+        {{
+          vue() === 'actives'
+            ? 'Aucune réservation en cours ou à venir pour ce véhicule.'
+            : "Ce véhicule n'a jamais été réservé."
+        }}
+      </p>
+    }
+  </app-etat-chargement>
+</app-modale>
+
+@if (aAnnuler()) {
+  <app-confirmation
+    [titre]="titreAnnulation()"
+    message="Le collaborateur perd sa réservation ; les covoiturages qu'il proposait avec ce véhicule sur cette période sont annulés aussi."
+    libelleConfirmer="Annuler la réservation"
+    [danger]="true"
+    [enCours]="annulationEnCours()"
+    [erreur]="erreurAnnulation()"
+    (confirmer)="confirmerAnnulation()"
+    (annuler)="abandonnerAnnulation()"
+  />
+}

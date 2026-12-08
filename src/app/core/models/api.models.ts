@@ -1,5 +1,5 @@
-// Modèles de l'API Gestion des transports (backend Spring Boot, branche main au 07/12/2026,
-// après les corrections des PR #29 à #32 du back).
+// Modèles de l'API Gestion des transports (backend Spring Boot, branche develop au 07/12/2026,
+// après les corrections des PR #29 à #32 et les routes d'administration de la PR #36 du back).
 // Dates : chaînes ISO locales sans fuseau, ex. "2026-12-15T08:30:00" (LocalDateTime côté Java).
 
 // ---------- Enums ----------
@@ -79,6 +79,19 @@ export interface Utilisateur {
   adresse: Adresse;
   roles: Role[];
 }
+/**
+ * Collaborateur vu par les autres (UtilisateurResumeDTO) : conducteur d'un covoiturage, auteur
+ * d'une réservation de véhicule de service. Ni email, ni adresse, ni rôle.
+ */
+export interface UtilisateurResume {
+  id: number;
+  prenom: string;
+  nom: string;
+}
+/** PATCH /utilisateurs/{id}/roles (admin) : COLLABORATEUR est toujours conservé. */
+export interface ModifierRolesRequest {
+  estAdministrateur: boolean;
+}
 export interface ModifierUtilisateurRequest {
   prenom: string;
   nom: string;
@@ -99,6 +112,11 @@ export interface Vehicule {
   estVehiculeService: boolean;
   statutVehicule: StatutVehicule;
   utilisateurId: number;
+}
+/** Véhicule de service vu par l'admin (VehiculeFlotteDTO, GET /vehicules/service/flotte). */
+export interface VehiculeFlotte extends Vehicule {
+  /** Réservations au statut PAS_COMMENCEE ou COMMENCEE. */
+  nombreReservationsActives: number;
 }
 export interface CreerVehiculeRequest {
   immatriculation: string;
@@ -122,7 +140,7 @@ export interface ReservationVehicule {
   dateHeureDebut: IsoLocalDateTime;
   dateHeureFin: IsoLocalDateTime;
   statutReservation: StatutReservation;
-  utilisateur: Utilisateur;
+  utilisateur: UtilisateurResume;
   vehicule: Vehicule;
 }
 export interface ReserverVehiculeServiceRequest {
@@ -136,12 +154,6 @@ export interface ModifierReservationVehiculeRequest {
 }
 
 // ---------- Covoiturage ----------
-/** Conducteur d'un covoiturage (ConducteurDTO), sans email ni adresse. */
-export interface Conducteur {
-  id: number;
-  prenom: string;
-  nom: string;
-}
 export interface Covoiturage {
   id: number;
   nbrPlaceInitial: number;
@@ -153,7 +165,7 @@ export interface Covoiturage {
   adresseArrivee: Adresse;
   statut: StatutCovoiturage;
   vehiculeId: number;
-  conducteur: Conducteur;
+  conducteur: UtilisateurResume;
 }
 export interface CreerCovoiturageRequest {
   nbrPlaceInitial: number; // >= 1 et <= places du véhicule moins le conducteur

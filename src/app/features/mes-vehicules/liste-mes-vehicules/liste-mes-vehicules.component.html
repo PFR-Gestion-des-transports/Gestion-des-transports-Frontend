@@ -27,12 +27,18 @@
     <ul class="grille">
       @for (vehicule of liste(); track vehicule.id) {
         <li>
-          <app-carte-vehicule [vehicule]="vehicule" (supprimer)="demanderSuppression($event)" />
+          <app-carte-vehicule [vehicule]="vehicule" (supprimer)="demanderSuppression($event)">
+            @if (vehicule.statutVehicule === 'EN_SERVICE') {
+              <a routerLink="/covoiturages/nouveau">Proposer un trajet →</a>
+            } @else {
+              <span class="texte-doux indisponible">Indisponible pour un covoiturage</span>
+            }
+          </app-carte-vehicule>
         </li>
       }
     </ul>
   } @else {
-    <section class="carte vide">
+    <section class="carte etat-vide">
       <span class="illustration" aria-hidden="true">
         <svg width="92" height="38" viewBox="0 0 120 48">
           <path d="M6 36v-8l10-4 16-12h38l18 12 18 4c4 1 6 4 6 8" />

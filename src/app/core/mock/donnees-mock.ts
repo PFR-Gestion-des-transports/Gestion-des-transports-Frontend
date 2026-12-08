@@ -3,8 +3,11 @@ import {
   Covoiturage,
   ReservationCovoiturage,
   ReservationVehicule,
+  StatutReservation,
   Utilisateur,
+  UtilisateurResume,
   Vehicule,
+  VehiculeFlotte,
 } from '../models/api.models';
 import { versIsoLocal } from '../utils/date-iso';
 
@@ -38,14 +41,50 @@ function jetonMock(utilisateur: Utilisateur): string {
   return `${base64Url({ alg: 'none', typ: 'JWT' })}.${base64Url(payload)}.mock`;
 }
 
+/** Compte connecté en mode mock : administrateur, pour voir aussi la section Administration. */
 const moi: Utilisateur = {
   id: 1,
   prenom: 'Camille',
   nom: 'Martin',
   email: 'camille.martin@exemple.fr',
   adresse: { id: 1, ville: 'Montpellier', rue: 'rue de la Loge', numeroRue: '12' },
-  roles: ['COLLABORATEUR'],
+  roles: ['ADMINISTRATEUR', 'COLLABORATEUR'],
 };
+
+function collegue(
+  id: number,
+  prenom: string,
+  nom: string,
+  ville: string,
+  admin = false,
+): Utilisateur {
+  return {
+    id,
+    prenom,
+    nom,
+    email: `${prenom}.${nom}@exemple.fr`
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase(),
+    adresse: { id, ville, rue: 'avenue de la Liberté', numeroRue: String(id * 3) },
+    roles: admin ? ['ADMINISTRATEUR', 'COLLABORATEUR'] : ['COLLABORATEUR'],
+  };
+}
+
+/** Comptes actifs vus par l'administration (GET /utilisateurs). */
+const utilisateurs: Utilisateur[] = [
+  moi,
+  collegue(2, 'Julien', 'Roux', 'Nîmes'),
+  collegue(3, 'Sophie', 'Bernard', 'Montpellier', true),
+  collegue(4, 'Karim', 'Benali', 'Sète'),
+  collegue(5, 'Léa', 'Fontaine', 'Lunel'),
+  collegue(6, 'Thomas', 'Girard', 'Béziers'),
+];
+
+/** Collaborateur vu par les autres (UtilisateurResumeDTO). */
+function resume({ id, prenom, nom }: Utilisateur): UtilisateurResume {
+  return { id, prenom, nom };
+}
 
 function vehiculeService(
   id: number,
@@ -80,6 +119,17 @@ const vehiculesService: Vehicule[] = [
     co2Km: 0,
   }),
   vehiculeService(103, 'Peugeot', '208', 'HB-512-QS', { categorie: 'CITADINES_POLYVALENTES' }),
+  vehiculeService(104, 'Toyota', 'Yaris', 'FS-388-NL', {
+    categorie: 'CITADINES_POLYVALENTES',
+    motorisation: 'HYBRIDE',
+    co2Km: 92,
+    statutVehicule: 'EN_REPARATION',
+  }),
+  vehiculeService(105, 'Dacia', 'Duster', 'DM-641-VC', {
+    categorie: 'SUV',
+    co2Km: 135,
+    statutVehicule: 'HORS_SERVICE',
+  }),
 ];
 
 /** Véhicules personnels de l'utilisateur connecté (le 200 sert à ses annonces de covoiturage). */
@@ -170,21 +220,90 @@ const mesReservationsCovoiturage: ReservationCovoiturage[] = [
     statut: 'PAS_COMMENCEE',
     utilisateur: moi,
     covoiturage: covoiturage(3, 'Montpellier', 'Nîmes', dansJours(2, 8, 15), {
-      conducteur: { id: 2, prenom: 'Julien', nom: 'Roux' },
+      conducteur: resume(utilisateurs[1]),
     }),
   },
 ];
 
-const mesReservationsVehicule: ReservationVehicule[] = [
-  {
-    id: 1,
-    dateHeureDebut: dansJours(3, 7, 30),
-    dateHeureFin: dansJours(4, 18, 0),
-    statutReservation: 'PAS_COMMENCEE',
-    utilisateur: moi,
-    vehicule: vehiculesService[3],
-  },
+function reservationService(
+  id: number,
+  utilisateur: Utilisateur,
+  vehicule: Vehicule,
+  debut: [jours: number, heure: number],
+  fin: [jours: number, heure: number],
+  statutReservation: StatutReservation,
+): ReservationVehicule {
+  return {
+    id,
+    dateHeureDebut: dansJours(debut[0], debut[1]),
+    dateHeureFin: dansJours(fin[0], fin[1]),
+    statutReservation,
+    utilisateur: resume(utilisateur),
+    vehicule,
+  };
+}
+
+/** Toutes les réservations de véhicules de service, de la plus récente à la plus ancienne. */
+const reservationsService: ReservationVehicule[] = [
+  reservationService(6, utilisateurs[3], vehiculesService[0], [9, 8], [11, 18], 'PAS_COMMENCEE'),
+  reservationService(1, moi, vehiculesService[3], [3, 7], [4, 18], 'PAS_COMMENCEE'),
+  reservationService(5, utilisateurs[1], vehiculesService[0], [2, 9], [3, 17], 'PAS_COMMENCEE'),
+  reservationService(4, utilisateurs[4], vehiculesService[1], [-1, 8], [1, 18], 'COMMENCEE'),
+  reservationService(3, utilisateurs[2], vehiculesService[0], [-6, 8], [-5, 18], 'ANNULEE'),
+  reservationService(2, utilisateurs[5], vehiculesService[0], [-12, 8], [-10, 18], 'TERMINEE'),
 ];
+
+const estActive = (r: ReservationVehicule): boolean =>
+  r.statutReservation === 'PAS_COMMENCEE' || r.statutReservation === 'COMMENCEE';
+
+const mesReservationsVehicule = reservationsService.filter((r) => r.utilisateur.id === moi.id);
+
+/** Flotte vue par l'administration, avec le nombre de réservations en cours ou à venir. */
+const flotte: VehiculeFlotte[] = vehiculesService.map((v) => ({
+  ...v,
+  nombreReservationsActives: reservationsService.filter(
+    (r) => r.vehicule.id === v.id && estActive(r),
+  ).length,
+}));
+
+/** Routes d'un véhicule de service : fiche, modification, suppression, planning, historique. */
+const reponsesVehiculesService: Record<string, () => unknown> = Object.fromEntries(
+  vehiculesService.flatMap((v) => {
+    const historique = reservationsService.filter((r) => r.vehicule.id === v.id);
+    return [
+      [`GET /vehicules/${v.id}`, () => v],
+      [`PUT /vehicules/${v.id}`, () => v],
+      [`DELETE /vehicules/${v.id}`, () => null],
+      [`GET /reservations-vehicules/vehicule/${v.id}`, () => historique.filter(estActive)],
+      [`GET /reservations-vehicules/vehicule/${v.id}/historique`, () => historique],
+    ];
+  }),
+);
+
+/** Annulation des réservations encore annulables. */
+const reponsesReservationsService: Record<string, () => unknown> = Object.fromEntries(
+  reservationsService
+    .filter((r) => r.statutReservation === 'PAS_COMMENCEE')
+    .map((r) => [`PATCH /reservations-vehicules/${r.id}/annuler`, () => null]),
+);
+
+/** Routes d'administration d'un compte. Le PATCH des rôles inverse le rôle administrateur. */
+const reponsesUtilisateurs: Record<string, () => unknown> = Object.fromEntries(
+  utilisateurs.flatMap((u) => [
+    [`GET /utilisateurs/${u.id}`, () => u],
+    [`PUT /utilisateurs/${u.id}`, () => u],
+    [`DELETE /utilisateurs/${u.id}`, () => null],
+    [
+      `PATCH /utilisateurs/${u.id}/roles`,
+      () => ({
+        ...u,
+        roles: u.roles.includes('ADMINISTRATEUR')
+          ? ['COLLABORATEUR']
+          : ['ADMINISTRATEUR', 'COLLABORATEUR'],
+      }),
+    ],
+  ]),
+);
 
 const connexion = (): ConnexionResponse => ({ token: jetonMock(moi) });
 
@@ -207,9 +326,15 @@ export const REPONSES_MOCK: Record<string, () => unknown> = {
   'GET /covoiturages/mes-annonces': () => mesAnnonces,
   'GET /reservations-covoiturage/mes-reservations': () => mesReservationsCovoiturage,
   'GET /reservations-vehicules/mes-reservations': () => mesReservationsVehicule,
-  'GET /vehicules/service': () => vehiculesService,
+  'GET /vehicules/service': () => vehiculesService.filter((v) => v.statutVehicule === 'EN_SERVICE'),
+  'GET /vehicules/service/flotte': () => flotte,
+  'POST /vehicules/service': () => vehiculesService[0],
+  'GET /utilisateurs': () => utilisateurs,
   'GET /vehicules/mes-vehicules': () => mesVehicules,
   'GET /vehicules/disponibles': () => mesVehicules.filter((v) => v.statutVehicule === 'EN_SERVICE'),
   'POST /vehicules': () => mesVehicules[0],
   ...reponsesMesVehicules,
+  ...reponsesVehiculesService,
+  ...reponsesReservationsService,
+  ...reponsesUtilisateurs,
 };

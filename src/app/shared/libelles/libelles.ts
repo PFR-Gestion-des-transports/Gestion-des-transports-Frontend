@@ -74,3 +74,14 @@ export const CLASSE_PASTILLE_STATUT_VEHICULE: Record<StatutVehicule, string> = {
   EN_REPARATION: 'jaune',
   HORS_SERVICE: 'rouge',
 };
+
+/**
+ * Couleur de la pastille d'un statut de réservation : à venir = `.pastille.bleu`, en cours =
+ * `.pastille`, terminée = `.pastille.grise`, annulée = `.pastille.rouge`.
+ */
+export const CLASSE_PASTILLE_STATUT_RESERVATION: Record<StatutReservation, string> = {
+  PAS_COMMENCEE: 'bleu',
+  COMMENCEE: '',
+  TERMINEE: 'grise',
+  ANNULEE: 'rouge',
+};

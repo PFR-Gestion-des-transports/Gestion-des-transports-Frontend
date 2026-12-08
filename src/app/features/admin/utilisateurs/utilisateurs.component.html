@@ -1,0 +1,95 @@
+<app-etat-chargement
+  class="pile"
+  [chargement]="utilisateurs.isLoading()"
+  [erreur]="erreur()"
+  (reessayer)="utilisateurs.reload()"
+>
+  <p class="resume">{{ resume() }}</p>
+
+  <div class="outils">
+    <div class="filtres" role="group" aria-label="Filtrer par rôle">
+      @for (f of filtres(); track f.valeur) {
+        <button
+          type="button"
+          class="secondaire"
+          [class.actif]="filtre() === f.valeur"
+          [attr.aria-pressed]="filtre() === f.valeur"
+          (click)="filtre.set(f.valeur)"
+        >
+          {{ f.libelle }} · {{ f.nombre }}
+        </button>
+      }
+    </div>
+    <label class="recherche">
+      Rechercher
+      <input
+        #champ
+        type="search"
+        placeholder="Nom, prénom ou email"
+        [value]="recherche()"
+        (input)="rechercher(champ.value)"
+      />
+    </label>
+  </div>
+
+  @if (visibles().length > 0) {
+    <ul class="utilisateurs">
+      @for (item of visibles(); track item.utilisateur.id) {
+        <li class="carte">
+          <span class="initiales" aria-hidden="true">{{ item.initiales }}</span>
+          <div class="identite">
+            <p class="nom">
+              <strong>{{ item.utilisateur.prenom }} {{ item.utilisateur.nom }}</strong>
+              @if (item.moi) {
+                <span class="pastille bleu">Vous</span>
+              }
+            </p>
+            <p class="texte-doux">{{ item.utilisateur.email }}</p>
+            <p class="texte-doux">{{ item.utilisateur.adresse.ville }}</p>
+          </div>
+          <span class="pastille" [class.jaune]="item.admin">
+            {{ item.admin ? 'Administrateur' : 'Collaborateur' }}
+          </span>
+          <div class="actions">
+            <a class="bouton secondaire" [routerLink]="[item.utilisateur.id, 'modifier']">
+              Modifier
+            </a>
+            @if (!item.moi) {
+              <button
+                type="button"
+                class="secondaire"
+                (click)="demander(item.admin ? 'retirer' : 'nommer', item.utilisateur)"
+              >
+                {{ item.admin ? 'Retirer les droits' : 'Nommer administrateur' }}
+              </button>
+              <button
+                type="button"
+                class="secondaire supprimer"
+                (click)="demander('supprimer', item.utilisateur)"
+              >
+                Supprimer
+              </button>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+  } @else {
+    <p class="carte aucun texte-doux">Aucun utilisateur ne correspond à ces critères.</p>
+  }
+</app-etat-chargement>
+
+@if (confirmation(); as c) {
+  <app-confirmation
+    [titre]="c.titre"
+    [message]="c.message"
+    [libelleConfirmer]="c.libelle"
+    [danger]="c.danger"
+    [enCours]="actionEnCours()"
+    [erreur]="erreurAction()"
+    (confirmer)="confirmer()"
+    (annuler)="abandonner()"
+  />
+}
+
+<router-outlet />
