@@ -67,7 +67,7 @@
 }
 @if (aModifier()?.dates; as dates) {
   <app-modale [titre]="titreModification()" (fermer)="fermer()">
-    <app-reservation-vehicule-form
+    <app-formulaire-reservation-vehicule
       [datesInitiales]="dates"
       [enCours]="enCours()"
       [erreur]="erreurAction()"

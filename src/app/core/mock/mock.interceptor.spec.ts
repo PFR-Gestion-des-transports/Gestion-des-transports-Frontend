@@ -3,7 +3,8 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { firstValueFrom } from 'rxjs';
 import { decoderJwt } from '../auth/jwt';
-import { ConnexionResponse, Utilisateur } from '../models/api.models';
+import { ConnexionResponse, Utilisateur, Vehicule } from '../models/api.models';
+import { versIsoLocal } from '../utils/date-iso';
 import { creerMockInterceptor } from './mock.interceptor';
 
 describe('creerMockInterceptor', () => {
@@ -28,11 +29,18 @@ describe('creerMockInterceptor', () => {
     expect(moi.prenom).toBe('Camille');
   });
 
-  it('ignore les paramètres de requête', async () => {
-    const vehicules = await firstValueFrom(
-      http.get<unknown[]>('/api/vehicules/service', { params: { dateDebut: 'x' } }),
+  it('ne renvoie que les véhicules de service libres sur la période demandée', async () => {
+    const tous = await firstValueFrom(http.get<Vehicule[]>('/api/vehicules/service'));
+    const maintenant = new Date();
+    const demain = new Date(maintenant);
+    demain.setDate(demain.getDate() + 1);
+    const libres = await firstValueFrom(
+      http.get<Vehicule[]>('/api/vehicules/service', {
+        params: { dateDebut: versIsoLocal(maintenant), dateFin: versIsoLocal(demain) },
+      }),
     );
-    expect(vehicules.length).toBeGreaterThan(0);
+    expect(libres.length).toBeGreaterThan(0);
+    expect(libres.length).toBeLessThan(tous.length);
   });
 
   it('renvoie un token lisible par decoderJwt à la connexion', async () => {

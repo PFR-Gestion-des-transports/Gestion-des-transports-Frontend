@@ -19,27 +19,11 @@
     (reessayer)="reservations.reload()"
   >
     @if (liste().length > 0) {
-      <ul class="reservations">
-        @for (r of liste(); track r.id) {
-          <li>
-            <div class="qui">
-              <strong>{{ r.utilisateur.prenom }} {{ r.utilisateur.nom }}</strong>
-              <span class="texte-doux">
-                du {{ r.dateHeureDebut | date: formatDate }} au
-                {{ r.dateHeureFin | date: formatDate }}
-              </span>
-            </div>
-            <span class="pastille" [class]="pastilles[r.statutReservation]">
-              {{ libelles[r.statutReservation] }}
-            </span>
-            @if (r.statutReservation === 'PAS_COMMENCEE') {
-              <button type="button" class="secondaire" (click)="demanderAnnulation(r)">
-                Annuler
-              </button>
-            }
-          </li>
-        }
-      </ul>
+      <app-planning-vehicule
+        [reservations]="liste()"
+        [annulable]="true"
+        (annuler)="demanderAnnulation($event)"
+      />
     } @else {
       <p class="texte-doux aucune">
         {{

@@ -23,7 +23,7 @@ import {
   presenterVehicule,
   ReservationAffichee,
 } from '../reservation-affichee';
-import { ReservationVehiculeFormComponent } from '../reservation-vehicule-form/reservation-vehicule-form.component';
+import { FormulaireReservationVehiculeComponent } from '../../../shared/components/formulaire-reservation-vehicule/formulaire-reservation-vehicule.component';
 
 type Onglet = 'covoiturages' | 'vehicules';
 
@@ -34,7 +34,7 @@ type Onglet = 'covoiturages' | 'vehicules';
     EtatChargementComponent,
     ModaleComponent,
     ListeReservationsComponent,
-    ReservationVehiculeFormComponent,
+    FormulaireReservationVehiculeComponent,
   ],
   templateUrl: './mes-reservations.component.html',
   styleUrl: './mes-reservations.component.css',

@@ -1,0 +1,88 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-6);
+}
+
+/* Bandeau : titre, explication, choix de la période et résumé (cercles : styles globaux) */
+.bandeau {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-6);
+  padding-block: var(--espace-10);
+}
+
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  max-width: 40rem;
+}
+
+.accroche h1,
+.accroche p,
+.resume,
+h2,
+h2 + p {
+  margin: 0;
+}
+
+.accroche p {
+  font-size: 1.0625rem;
+}
+
+.resume {
+  font-weight: 600;
+  color: var(--primaire-clair);
+}
+
+.compte {
+  font-size: var(--taille-texte);
+}
+
+.libre {
+  font-size: var(--taille-petit);
+  font-weight: 600;
+  color: var(--succes);
+}
+
+.pris {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3) var(--espace-4);
+  padding: var(--espace-4);
+}
+
+.icone {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--fond);
+  color: var(--texte-doux);
+}
+
+.icone svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.infos {
+  display: flex;
+  flex: 1 1 9rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-1);
+  min-width: 0;
+}
+
+.infos .texte-doux {
+  font-size: var(--taille-petit);
+}

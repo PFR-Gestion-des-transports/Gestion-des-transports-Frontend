@@ -1,0 +1,55 @@
+<form [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+  <p class="texte-doux">Choisissez un début dans le futur et une durée de 1 à 7 jours.</p>
+  <div class="ligne">
+    <label>
+      Début de la réservation
+      <input
+        type="datetime-local"
+        step="900"
+        formControlName="dateHeureDebut"
+        [readOnly]="enCours()"
+      />
+      @if (form.controls.dateHeureDebut.touched && form.controls.dateHeureDebut.invalid) {
+        <small class="erreur-champ">La date et l’heure de début sont obligatoires.</small>
+      }
+    </label>
+    <label>
+      Fin de la réservation
+      <input
+        type="datetime-local"
+        step="900"
+        formControlName="dateHeureFin"
+        [readOnly]="enCours()"
+      />
+      @if (form.controls.dateHeureFin.touched && form.controls.dateHeureFin.invalid) {
+        <small class="erreur-champ">La date et l’heure de fin sont obligatoires.</small>
+      }
+    </label>
+  </div>
+  @if (form.errors?.['debutPasse']) {
+    <p class="erreur-champ" role="alert">Le début doit être dans le futur.</p>
+  }
+  @if (form.errors?.['dureeInvalide']) {
+    <p class="erreur-champ" role="alert">La durée doit être comprise entre 1 et 7 jours.</p>
+  }
+  @if (form.errors?.['datesInvalides']) {
+    <p class="erreur-champ" role="alert">Saisissez des dates valides.</p>
+  }
+  @if (duree()) {
+    <p class="duree">
+      Durée : <strong>{{ duree() }}</strong>
+    </p>
+  }
+  @if (erreur(); as message) {
+    <p class="alerte erreur" role="alert">{{ message }}</p>
+  }
+  <ng-content />
+  <div class="actions">
+    <button type="button" class="secondaire" [disabled]="enCours()" (click)="abandonner.emit()">
+      Annuler
+    </button>
+    <button type="submit" [disabled]="enCours() || bloque()">
+      {{ enCours() ? 'Enregistrement…' : libelleValider() }}
+    </button>
+  </div>
+</form>
