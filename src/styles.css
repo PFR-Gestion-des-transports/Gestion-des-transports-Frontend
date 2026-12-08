@@ -284,6 +284,8 @@ a.bouton.secondaire:hover {
 /* Blocs */
 .page,
 .carte {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--surface);
   border-radius: var(--rayon-carte);
   padding: var(--espace-6);
