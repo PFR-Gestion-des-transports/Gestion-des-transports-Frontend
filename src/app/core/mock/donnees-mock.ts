@@ -188,6 +188,11 @@ const mesReservationsVehicule: ReservationVehicule[] = [
 
 const connexion = (): ConnexionResponse => ({ token: jetonMock(moi) });
 
+const covoiturages = [...mesAnnonces, ...mesReservationsCovoiturage.map((r) => r.covoiturage)];
+const reponsesCovoiturages: Record<string, () => Covoiturage> = Object.fromEntries(
+  covoiturages.map((trajet) => [`GET /covoiturages/${trajet.id}`, () => trajet]),
+);
+
 /**
  * Réponses du mode mock, par « MÉTHODE /route » telle qu'appelée par les services de core/api
  * (paramètres de requête ignorés). Une route absente répond 404.
@@ -197,10 +202,8 @@ export const REPONSES_MOCK: Record<string, () => unknown> = {
   'POST /auth/creer-compte': connexion,
   'POST /auth/se-deconnecter': () => ({}),
   'GET /utilisateurs/me': () => moi,
-  'GET /covoiturages/findall': () => [
-    ...mesAnnonces,
-    ...mesReservationsCovoiturage.map((r) => r.covoiturage),
-  ],
+  'GET /covoiturages/findall': () => covoiturages,
+  ...reponsesCovoiturages,
   'GET /covoiturages/mes-annonces': () => mesAnnonces,
   'GET /reservations-covoiturage/mes-reservations': () => mesReservationsCovoiturage,
   'GET /reservations-vehicules/mes-reservations': () => mesReservationsVehicule,
