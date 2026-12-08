@@ -1,14 +1,40 @@
-<section class="page">
-  <h1>Réserver un véhicule de service</h1>
-
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>Planning : <code>ReservationVehiculeApiService.listerActivesParVehicule(id)</code>.</li>
-      <li>
-        Formulaire début et fin (début dans le futur, durée entre 1 et 7 jours), puis
-        <code>reserver()</code>.
-      </li>
-    </ul>
-  </div>
-</section>
+<app-modale [titre]="titre()" (fermer)="fermer()">
+  <app-etat-chargement
+    [chargement]="vehicule.isLoading()"
+    [erreur]="erreurVehicule()"
+    (reessayer)="vehicule.reload()"
+  >
+    <p class="texte-doux description">{{ description() }}</p>
+    <app-formulaire-reservation-vehicule
+      [datesInitiales]="datesInitiales()"
+      [enCours]="enCours()"
+      [erreur]="erreur()"
+      [bloque]="idsEnConflit().length > 0"
+      libelleValider="Confirmer la réservation"
+      (datesSaisies)="datesSaisies($event)"
+      (enregistrer)="reserver($event)"
+      (abandonner)="fermer()"
+    >
+      <section class="planning" aria-labelledby="titre-planning">
+        <h3 id="titre-planning">Planning du véhicule</h3>
+        <app-etat-chargement
+          [chargement]="planning.isLoading()"
+          [erreur]="erreurPlanning()"
+          (reessayer)="planning.reload()"
+        >
+          @if (reservations().length > 0) {
+            <app-planning-vehicule [reservations]="reservations()" [enConflit]="idsEnConflit()" />
+          } @else {
+            <p class="texte-doux libre">
+              Aucune réservation en cours ou à venir : le véhicule est libre.
+            </p>
+          }
+        </app-etat-chargement>
+      </section>
+      <p class="texte-doux note">
+        Vous pourrez modifier ou annuler cette réservation depuis « Réservations » tant qu’elle n’a
+        pas commencé.
+      </p>
+    </app-formulaire-reservation-vehicule>
+  </app-etat-chargement>
+</app-modale>

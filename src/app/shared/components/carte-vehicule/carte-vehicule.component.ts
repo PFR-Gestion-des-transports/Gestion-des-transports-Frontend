@@ -10,9 +10,9 @@ import {
 } from '../../libelles/libelles';
 
 /**
- * Carte d'un véhicule (personnel ou de service) : photo, statut, plaque, caractéristiques et
- * actions « Modifier » (route relative `:id/modifier`) et « Supprimer » (`supprimer`). Le début du
- * pied de carte est projeté par la page (lien « Proposer un trajet », réservations…).
+ * Carte d'un véhicule (personnel ou de service) : photo, statut, plaque, caractéristiques et,
+ * si `gestion`, actions « Modifier » (route relative `:id/modifier`) et « Supprimer » (`supprimer`).
+ * Le début du pied de carte est projeté par la page (« Proposer un trajet », « Réserver »…).
  */
 @Component({
   selector: 'app-carte-vehicule',
@@ -22,6 +22,8 @@ import {
 })
 export class CarteVehiculeComponent {
   readonly vehicule = input.required<Vehicule>();
+  /** Affiche « Modifier » et « Supprimer » (propriétaire ou administrateur). */
+  readonly gestion = input(true);
   readonly supprimer = output<Vehicule>();
 
   /** La photo n'a pas pu être chargée : on affiche l'illustration à la place. */

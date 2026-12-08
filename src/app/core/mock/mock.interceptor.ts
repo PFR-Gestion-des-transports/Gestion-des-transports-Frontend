@@ -19,7 +19,7 @@ export function creerMockInterceptor(prefixeApi: string): HttpInterceptorFn {
     const cle = `${req.method} ${chemin}`;
     const reponse = REPONSES_MOCK[cle];
     const resultat: Observable<HttpResponse<unknown>> = reponse
-      ? of(new HttpResponse({ status: 200, body: reponse() }))
+      ? of(new HttpResponse({ status: 200, body: reponse(req) }))
       : throwError(
           () =>
             new HttpErrorResponse({

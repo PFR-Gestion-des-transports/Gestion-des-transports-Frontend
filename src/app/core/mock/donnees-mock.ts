@@ -1,15 +1,17 @@
+import { HttpRequest } from '@angular/common/http';
 import {
   ConnexionResponse,
   Covoiturage,
   ReservationCovoiturage,
   ReservationVehicule,
+  ReserverVehiculeServiceRequest,
   StatutReservation,
   Utilisateur,
   UtilisateurResume,
   Vehicule,
   VehiculeFlotte,
 } from '../models/api.models';
-import { versIsoLocal } from '../utils/date-iso';
+import { depuisIsoLocal, versIsoLocal } from '../utils/date-iso';
 
 /*
  * Données fictives du mode mock (AGENTS.md § 5.6), seul endroit où elles ont le droit d'exister.
@@ -258,6 +260,61 @@ const estActive = (r: ReservationVehicule): boolean =>
 
 const mesReservationsVehicule = reservationsService.filter((r) => r.utilisateur.id === moi.id);
 
+/** Réponse du mock : reçoit la requête pour lire ses paramètres ou son corps. */
+type ReponseMock = (requete: HttpRequest<unknown>) => unknown;
+
+/** Réservations actives qui chevauchent ?dateDebut&dateFin (toutes si la période manque). */
+function reservationsActivesSurPeriode(requete: HttpRequest<unknown>): ReservationVehicule[] {
+  const debut = requete.params.get('dateDebut');
+  const fin = requete.params.get('dateFin');
+  return reservationsService.filter(
+    (r) =>
+      estActive(r) &&
+      (!debut ||
+        !fin ||
+        (depuisIsoLocal(r.dateHeureDebut) < depuisIsoLocal(fin) &&
+          depuisIsoLocal(r.dateHeureFin) > depuisIsoLocal(debut))),
+  );
+}
+
+/** GET /vehicules/service : en service, et sans réservation active sur la période demandée. */
+const vehiculesServiceLibres: ReponseMock = (requete) => {
+  const enService = vehiculesService.filter((v) => v.statutVehicule === 'EN_SERVICE');
+  if (!requete.params.has('dateDebut')) {
+    return enService;
+  }
+  const pris = reservationsActivesSurPeriode(requete).map((r) => r.vehicule.id);
+  return enService.filter((v) => !pris.includes(v.id));
+};
+
+/** GET /vehicules/service/mes-reservations : mes véhicules réservés sur la période. */
+const vehiculesServiceReservesParMoi: ReponseMock = (requete) =>
+  reservationsActivesSurPeriode(requete)
+    .filter((r) => r.utilisateur.id === moi.id)
+    .map((r) => r.vehicule);
+
+function estDemandeReservation(corps: unknown): corps is ReserverVehiculeServiceRequest {
+  return typeof corps === 'object' && corps !== null && 'vehiculeId' in corps;
+}
+
+/** POST /reservations-vehicules : renvoie la réservation demandée, sans l'ajouter aux données. */
+const nouvelleReservation: ReponseMock = (requete) => {
+  const demande = requete.body;
+  if (!estDemandeReservation(demande)) {
+    return null;
+  }
+  const vehicule = vehiculesService.find((v) => v.id === demande.vehiculeId) ?? vehiculesService[0];
+  const reservation: ReservationVehicule = {
+    id: 100,
+    dateHeureDebut: demande.dateHeureDebut,
+    dateHeureFin: demande.dateHeureFin,
+    statutReservation: 'PAS_COMMENCEE',
+    utilisateur: resume(moi),
+    vehicule,
+  };
+  return reservation;
+};
+
 /** Flotte vue par l'administration, avec le nombre de réservations en cours ou à venir. */
 const flotte: VehiculeFlotte[] = vehiculesService.map((v) => ({
   ...v,
@@ -316,7 +373,7 @@ const reponsesCovoiturages: Record<string, () => Covoiturage> = Object.fromEntri
  * Réponses du mode mock, par « MÉTHODE /route » telle qu'appelée par les services de core/api
  * (paramètres de requête ignorés). Une route absente répond 404.
  */
-export const REPONSES_MOCK: Record<string, () => unknown> = {
+export const REPONSES_MOCK: Record<string, ReponseMock> = {
   'POST /auth/se-connecter': connexion,
   'POST /auth/creer-compte': connexion,
   'POST /auth/se-deconnecter': () => ({}),
@@ -326,7 +383,9 @@ export const REPONSES_MOCK: Record<string, () => unknown> = {
   'GET /covoiturages/mes-annonces': () => mesAnnonces,
   'GET /reservations-covoiturage/mes-reservations': () => mesReservationsCovoiturage,
   'GET /reservations-vehicules/mes-reservations': () => mesReservationsVehicule,
-  'GET /vehicules/service': () => vehiculesService.filter((v) => v.statutVehicule === 'EN_SERVICE'),
+  'GET /vehicules/service': vehiculesServiceLibres,
+  'GET /vehicules/service/mes-reservations': vehiculesServiceReservesParMoi,
+  'POST /reservations-vehicules': nouvelleReservation,
   'GET /vehicules/service/flotte': () => flotte,
   'POST /vehicules/service': () => vehiculesService[0],
   'GET /utilisateurs': () => utilisateurs,

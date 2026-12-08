@@ -1,14 +1,159 @@
-<section class="page">
-  <h1>Véhicules de service</h1>
+<section class="bandeau">
+  <span class="decor vert" aria-hidden="true"></span>
+  <span class="decor jaune" aria-hidden="true"></span>
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>
-        Choix d'une période, puis
-        <code>VehiculeApiService.listerVehiculesService()</code> (véhicules libres sur la période).
-      </li>
-      <li>Lien « Réserver » vers <code>/vehicules-service/:id/reserver</code>.</li>
-    </ul>
+  <div class="accroche">
+    <h1>Véhicules de service</h1>
+    <p>
+      Réservez une voiture de l’entreprise pour vos déplacements professionnels, de 1 à 7 jours.
+    </p>
   </div>
+
+  <app-recherche-periode [periode]="periode()" (rechercher)="rechercher($event)" />
+
+  @if (disponibilites.hasValue()) {
+    <p class="resume">
+      {{ resume() }} du {{ periode().debut | date: formatDate }} au
+      {{ periode().fin | date: formatDate }}
+    </p>
+  }
 </section>
+
+<app-etat-chargement
+  class="pile"
+  [chargement]="disponibilites.isLoading()"
+  [erreur]="erreur()"
+  (reessayer)="disponibilites.reload()"
+>
+  <div class="outils">
+    <div class="filtres" role="group" aria-label="Filtrer par motorisation">
+      @for (f of filtres(); track f.valeur) {
+        <button
+          type="button"
+          class="secondaire"
+          [class.actif]="filtre() === f.valeur"
+          [attr.aria-pressed]="filtre() === f.valeur"
+          (click)="filtre.set(f.valeur)"
+        >
+          {{ f.libelle }} · {{ f.nombre }}
+        </button>
+      }
+    </div>
+    <label class="recherche">
+      Rechercher
+      <input
+        #champ
+        type="search"
+        placeholder="Marque, modèle, immatriculation"
+        [value]="recherche()"
+        (input)="recherche.set(champ.value)"
+      />
+    </label>
+  </div>
+
+  <section class="pile" aria-labelledby="titre-libres">
+    <h2 id="titre-libres">
+      Libres sur ces dates <span class="compte texte-doux">· {{ libres().length }}</span>
+    </h2>
+    @if (libres().length > 0) {
+      <ul class="grille">
+        @for (vehicule of libres(); track vehicule.id) {
+          <li>
+            <app-carte-vehicule [vehicule]="vehicule" [gestion]="false">
+              <span class="libre">Libre sur toute la période</span>
+              <a
+                class="bouton"
+                [routerLink]="[vehicule.id, 'reserver']"
+                queryParamsHandling="preserve"
+                [attr.aria-label]="'Réserver la ' + vehicule.marque + ' ' + vehicule.modele"
+              >
+                Réserver
+              </a>
+            </app-carte-vehicule>
+          </li>
+        }
+      </ul>
+    } @else {
+      <section class="carte etat-vide">
+        <span class="illustration" aria-hidden="true">
+          <svg width="92" height="38" viewBox="0 0 120 48">
+            <path d="M6 36v-8l10-4 16-12h38l18 12 18 4c4 1 6 4 6 8" />
+            <path d="M6 36h13M41 36h38M101 36h13" />
+            <circle cx="30" cy="36" r="9" />
+            <circle cx="90" cy="36" r="9" />
+            <path d="M36 24l10-8h20l12 8z" />
+          </svg>
+        </span>
+        @if (filtresActifs()) {
+          <h3>Aucun véhicule ne correspond à ces filtres</h3>
+          <p class="texte-doux">D’autres véhicules sont libres sur ces dates.</p>
+          <button type="button" class="secondaire" (click)="effacerFiltres()">
+            Effacer les filtres
+          </button>
+        } @else if (flotteVide()) {
+          <h3>Aucun véhicule de service disponible</h3>
+          <p class="texte-doux">
+            L’entreprise n’a pour l’instant aucun véhicule de service en état de rouler.
+          </p>
+        } @else {
+          <h3>Aucun véhicule libre sur ces dates</h3>
+          <p class="texte-doux">
+            Tous les véhicules de service sont déjà réservés. Essayez une autre période, ou ouvrez
+            le planning d’un véhicule ci-dessous pour voir quand il se libère.
+          </p>
+        }
+      </section>
+    }
+  </section>
+
+  @if (pris().length > 0) {
+    <section class="pile" aria-labelledby="titre-pris">
+      <div>
+        <h2 id="titre-pris">
+          Déjà réservés sur ces dates <span class="compte texte-doux">· {{ pris().length }}</span>
+        </h2>
+        <p class="texte-doux">Ouvrez le planning pour trouver un autre créneau.</p>
+      </div>
+      <ul class="grille">
+        @for (item of pris(); track item.vehicule.id) {
+          <li class="carte pris">
+            <span class="icone" aria-hidden="true">
+              <svg width="36" height="15" viewBox="0 0 120 48">
+                <path d="M6 36v-8l10-4 16-12h38l18 12 18 4c4 1 6 4 6 8" />
+                <circle cx="30" cy="36" r="9" />
+                <circle cx="90" cy="36" r="9" />
+              </svg>
+            </span>
+            <span class="infos">
+              <strong>{{ item.vehicule.marque }} {{ item.vehicule.modele }}</strong>
+              <span class="texte-doux">
+                {{ item.vehicule.immatriculation }} · {{ item.vehicule.nombreDePlace }} places
+              </span>
+              @if (item.estAMoi) {
+                <span class="pastille bleu">Votre réservation</span>
+              } @else {
+                <span class="pastille grise">Indisponible</span>
+              }
+            </span>
+            @if (item.estAMoi) {
+              <a class="bouton secondaire" routerLink="/reservations">Mes réservations</a>
+            } @else {
+              <a
+                class="bouton secondaire"
+                [routerLink]="[item.vehicule.id, 'reserver']"
+                queryParamsHandling="preserve"
+                [attr.aria-label]="
+                  'Voir le planning de la ' + item.vehicule.marque + ' ' + item.vehicule.modele
+                "
+              >
+                Voir le planning
+              </a>
+            }
+          </li>
+        }
+      </ul>
+    </section>
+  }
+</app-etat-chargement>
+
+<router-outlet />

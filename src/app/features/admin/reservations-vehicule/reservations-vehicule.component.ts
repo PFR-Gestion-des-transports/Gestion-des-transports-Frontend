@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -10,10 +9,7 @@ import { NotificationService } from '../../../core/notification/notification.ser
 import { ConfirmationComponent } from '../../../shared/components/confirmation/confirmation.component';
 import { EtatChargementComponent } from '../../../shared/components/etat-chargement/etat-chargement.component';
 import { ModaleComponent } from '../../../shared/components/modale/modale.component';
-import {
-  CLASSE_PASTILLE_STATUT_RESERVATION,
-  LIBELLES_STATUT_RESERVATION,
-} from '../../../shared/libelles/libelles';
+import { PlanningVehiculeComponent } from '../../../shared/components/planning-vehicule/planning-vehicule.component';
 import { Flotte } from '../flotte';
 
 type Vue = 'actives' | 'historique';
@@ -24,7 +20,12 @@ type Vue = 'actives' | 'historique';
  */
 @Component({
   selector: 'app-reservations-vehicule',
-  imports: [DatePipe, ConfirmationComponent, EtatChargementComponent, ModaleComponent],
+  imports: [
+    ConfirmationComponent,
+    EtatChargementComponent,
+    ModaleComponent,
+    PlanningVehiculeComponent,
+  ],
   templateUrl: './reservations-vehicule.component.html',
   styleUrl: './reservations-vehicule.component.css',
 })
@@ -43,9 +44,6 @@ export class ReservationsVehiculeComponent {
     { valeur: 'actives', libelle: 'En cours et à venir' },
     { valeur: 'historique', libelle: 'Historique complet' },
   ];
-  protected readonly libelles = LIBELLES_STATUT_RESERVATION;
-  protected readonly pastilles = CLASSE_PASTILLE_STATUT_RESERVATION;
-  protected readonly formatDate = 'EEE d MMM y · HH:mm';
 
   protected readonly reservations = rxResource({
     params: () => ({ id: Number(this.id()), vue: this.vue() }),

@@ -1,0 +1,28 @@
+.description {
+  margin: 0 0 var(--espace-4);
+  font-size: var(--taille-petit);
+}
+
+.planning {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+}
+
+.planning h3 {
+  margin: 0;
+  font-size: var(--taille-texte);
+}
+
+.libre {
+  margin: 0;
+  padding: var(--espace-4);
+  border-radius: var(--rayon);
+  background: var(--fond);
+  text-align: center;
+}
+
+.note {
+  margin: 0;
+  font-size: var(--taille-petit);
+}
