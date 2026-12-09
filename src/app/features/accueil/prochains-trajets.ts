@@ -5,6 +5,7 @@ import {
 } from '../../core/models/api.models';
 import { depuisIsoLocal } from '../../core/utils/date-iso';
 import { initiales } from '../../core/utils/initiales';
+import { estCovoiturageActif, estReservationActive } from '../../core/utils/statuts';
 import { TypeTrajet } from '../../shared/libelles/libelles';
 
 /** Longueur maximale d'un modèle affiché tel quel dans la pastille ronde ("208"). */
@@ -40,24 +41,16 @@ export function prochainsTrajets(
   limite: number,
 ): TrajetAVenir[] {
   const commePassager = reservationsCovoiturage
-    .filter((r) => estActive(r.statut) && estCovoiturageActif(r.covoiturage))
+    .filter((r) => estReservationActive(r.statut) && estCovoiturageActif(r.covoiturage))
     .map((r) => depuisReservationCovoiturage(r));
   const commeConducteur = annonces.filter(estCovoiturageActif).map(depuisAnnonce);
   const vehicules = reservationsVehicule
-    .filter((r) => estActive(r.statutReservation))
+    .filter((r) => estReservationActive(r.statutReservation))
     .map(depuisReservationVehicule);
 
   return [...commePassager, ...commeConducteur, ...vehicules]
     .sort((a, b) => a.debut.getTime() - b.debut.getTime())
     .slice(0, limite);
-}
-
-function estActive(statut: ReservationCovoiturage['statut']): boolean {
-  return statut === 'PAS_COMMENCEE' || statut === 'COMMENCEE';
-}
-
-function estCovoiturageActif(covoiturage: Covoiturage): boolean {
-  return covoiturage.statut === 'PAS_COMMENCER' || covoiturage.statut === 'EN_COURS';
 }
 
 function depuisReservationCovoiturage(reservation: ReservationCovoiturage): TrajetAVenir {

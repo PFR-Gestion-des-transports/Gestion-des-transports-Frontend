@@ -378,6 +378,7 @@ export const REPONSES_MOCK: Record<string, ReponseMock> = {
   'POST /auth/creer-compte': connexion,
   'POST /auth/se-deconnecter': () => ({}),
   'GET /utilisateurs/me': () => moi,
+  'PATCH /utilisateurs/me/mot-de-passe': () => null,
   'GET /covoiturages/findall': () => covoiturages,
   ...reponsesCovoiturages,
   'GET /covoiturages/mes-annonces': () => mesAnnonces,

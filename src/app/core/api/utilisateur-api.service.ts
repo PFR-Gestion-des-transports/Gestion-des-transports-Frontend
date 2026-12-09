@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiUrl } from '../http/api-url';
 import {
+  ModifierMotDePasseRequest,
   ModifierRolesRequest,
   ModifierUtilisateurRequest,
   Utilisateur,
@@ -21,6 +22,14 @@ export class UtilisateurApiService {
   /** GET /utilisateurs/me : profil de l'utilisateur connecté, avec son id et ses rôles. */
   moi(): Observable<Utilisateur> {
     return this.http.get<Utilisateur>(`${this.url}/me`);
+  }
+
+  /**
+   * PATCH /utilisateurs/me/mot-de-passe : change le mot de passe de l'utilisateur connecté, qui
+   * reste connecté. 400 si le mot de passe actuel est incorrect ou le nouveau hors 8 à 72 caractères.
+   */
+  changerMotDePasse(modification: ModifierMotDePasseRequest): Observable<void> {
+    return this.http.patch<void>(`${this.url}/me/mot-de-passe`, modification);
   }
 
   /** GET /utilisateurs/{id} (admin ou soi-même). */
