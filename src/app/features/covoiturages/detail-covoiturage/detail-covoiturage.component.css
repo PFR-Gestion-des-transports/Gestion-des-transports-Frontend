@@ -1,0 +1,16 @@
+:host {
+  display: grid;
+  gap: var(--espace-6);
+}
+
+.adresses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--espace-5);
+  margin-block: var(--espace-6);
+}
+
+.adresses h3,
+.adresses p {
+  margin: 0 0 var(--espace-2);
+}

@@ -1,0 +1,26 @@
+<section class="bandeau">
+  <span class="decor vert" aria-hidden="true"></span>
+  <span class="decor jaune" aria-hidden="true"></span>
+
+  <div class="accroche">
+    <p class="surtitre">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24">
+        <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+      </svg>
+      Espace administrateur
+    </p>
+    <h1>Administration</h1>
+    <p>Gérez la flotte de véhicules de service et les comptes des collaborateurs.</p>
+  </div>
+
+  <nav class="onglets" aria-label="Sections d'administration">
+    <a routerLink="vehicules-service" routerLinkActive="actif" ariaCurrentWhenActive="page"
+      >Véhicules de service</a
+    >
+    <a routerLink="utilisateurs" routerLinkActive="actif" ariaCurrentWhenActive="page"
+      >Utilisateurs</a
+    >
+  </nav>
+</section>
+
+<router-outlet />

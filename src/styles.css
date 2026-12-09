@@ -36,6 +36,7 @@
   --focus: var(--vert-600);
   --succes: #1e7b45;
   --erreur: #b42318;
+  --erreur-survol: #8e1b13;
   --erreur-clair: #fdecea;
   --info: var(--bleu-fonce);
   --info-clair: var(--bleu-clair);
@@ -149,6 +150,13 @@ textarea {
   color: var(--texte);
 }
 
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: var(--fond);
+  color: var(--texte-doux);
+}
+
 input.ng-touched.ng-invalid,
 select.ng-touched.ng-invalid,
 textarea.ng-touched.ng-invalid {
@@ -208,6 +216,17 @@ button.accent:hover:not(:disabled) {
   border-color: var(--accent-survol);
 }
 
+button.danger {
+  background: var(--erreur);
+  border-color: var(--erreur);
+  color: var(--texte-sur-primaire);
+}
+
+button.danger:hover:not(:disabled) {
+  background: var(--erreur-survol);
+  border-color: var(--erreur-survol);
+}
+
 button.secondaire {
   background: transparent;
   color: inherit;
@@ -219,16 +238,63 @@ button.secondaire:hover:not(:disabled) {
   border-color: currentColor;
 }
 
+/* Lien de navigation qui a l'apparence d'un bouton : a.bouton, avec .accent ou .secondaire */
+a.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--espace-2) var(--espace-6);
+  border: 1.5px solid var(--primaire);
+  border-radius: var(--rayon-pilule);
+  background: var(--primaire);
+  color: var(--texte-sur-primaire);
+  font-weight: 700;
+}
+
+a.bouton:hover {
+  background: var(--primaire-survol);
+  border-color: var(--primaire-survol);
+  color: var(--texte-sur-primaire);
+  text-decoration: none;
+}
+
+a.bouton.accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--texte);
+}
+
+a.bouton.accent:hover {
+  background: var(--accent-survol);
+  border-color: var(--accent-survol);
+}
+
+a.bouton.secondaire {
+  background: transparent;
+  border-color: var(--bordure-champ);
+  color: var(--texte);
+  font-weight: 600;
+}
+
+a.bouton.secondaire:hover {
+  background: var(--primaire-clair);
+}
+
 /* Blocs */
 .page,
 .carte {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--surface);
   border-radius: var(--rayon-carte);
   padding: var(--espace-6);
 }
 
-/* Grand bloc vert d'en-tête de page (accueil, recherche) */
+/* Grand bloc vert d'en-tête de page, avec ses cercles décoratifs <span class="decor vert|jaune"> */
 .bandeau {
+  position: relative;
+  overflow: hidden;
   background: var(--primaire);
   color: var(--texte-sur-primaire);
   border-radius: var(--rayon-bandeau);
@@ -237,6 +303,144 @@ button.secondaire:hover:not(:disabled) {
 
 .bandeau :focus-visible {
   outline-color: var(--accent);
+}
+
+/* Contenu du bandeau au-dessus des cercles */
+.bandeau > :not(.decor) {
+  position: relative;
+}
+
+.bandeau .decor {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.bandeau .decor.vert {
+  top: -5rem;
+  right: -5rem;
+  width: 20rem;
+  height: 20rem;
+  background: var(--vert-600);
+}
+
+.bandeau .decor.jaune {
+  right: 9rem;
+  bottom: -7rem;
+  width: 12.5rem;
+  height: 12.5rem;
+  background: var(--accent);
+}
+
+@media (max-width: 40rem) {
+  .bandeau {
+    padding: var(--espace-8) var(--espace-5);
+  }
+
+  /* Les cercles se rangent dans les coins pour ne pas passer sous le texte. */
+  .bandeau .decor.vert {
+    top: -4rem;
+    right: -4rem;
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .bandeau .decor.jaune {
+    right: -3rem;
+    bottom: -4rem;
+    width: 7rem;
+    height: 7rem;
+  }
+}
+
+/* Boutons d'une modale (Annuler, Valider), alignés à droite */
+.modale .actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espace-3);
+  padding-top: var(--espace-1);
+}
+
+/* Empile ses enfants avec l'espacement standard (ex. contenu projeté dans <app-etat-chargement>) */
+.pile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+}
+
+/* Grille de cartes de même largeur (<ul class="grille">), 21 rem minimum chacune */
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: var(--espace-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Barre au-dessus d'une liste : .filtres à gauche, .recherche à droite */
+.outils {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--espace-3) var(--espace-5);
+}
+
+/* Pilules à choix unique ; le choix courant porte .actif et aria-pressed="true" */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+.filtres button.actif {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--texte-sur-primaire);
+}
+
+.recherche {
+  flex: 0 1 20rem;
+  min-width: 14rem;
+}
+
+/* État vide d'une page : <section class="carte etat-vide"> avec .illustration, titre, texte, action */
+.etat-vide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espace-4);
+  padding-block: var(--espace-12);
+  text-align: center;
+}
+
+.etat-vide h2,
+.etat-vide p {
+  margin: 0;
+}
+
+.etat-vide p {
+  max-width: 29rem;
+}
+
+.etat-vide .illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8.25rem;
+  height: 8.25rem;
+  border-radius: 50%;
+  background: var(--primaire-clair);
+  color: var(--primaire);
+}
+
+.etat-vide svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* Liste de cartes qui passent à la ligne */
@@ -250,7 +454,7 @@ button.secondaire:hover:not(:disabled) {
   flex: 1 1 18rem;
 }
 
-/* Étiquette de statut ou de type : .pastille.vert | .jaune | .bleu */
+/* Étiquette de statut ou de type : .pastille (vert) | .jaune | .bleu | .rouge | .grise */
 .pastille {
   display: inline-block;
   padding: var(--espace-1) var(--espace-3);
@@ -267,6 +471,14 @@ button.secondaire:hover:not(:disabled) {
 
 .pastille.bleu {
   background: var(--info-clair);
+}
+
+.pastille.rouge {
+  background: var(--erreur-clair);
+}
+
+.pastille.grise {
+  background: var(--gris-bordure);
 }
 
 .texte-doux {

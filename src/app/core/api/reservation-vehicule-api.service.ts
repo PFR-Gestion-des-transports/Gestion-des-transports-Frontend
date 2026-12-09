@@ -18,9 +18,20 @@ export class ReservationVehiculeApiService {
   private readonly http = inject(HttpClient);
   private readonly url = apiUrl('/reservations-vehicules');
 
-  /** GET /reservations-vehicules/vehicule/{vehiculeId} : réservations actives (planning du véhicule). */
+  /**
+   * GET /reservations-vehicules/vehicule/{vehiculeId} : réservations actives (planning du véhicule),
+   * ouvert à tous ; l'auteur de chaque réservation n'y figure que par son prénom et son nom.
+   */
   listerActivesParVehicule(vehiculeId: number): Observable<ReservationVehicule[]> {
     return this.http.get<ReservationVehicule[]>(`${this.url}/vehicule/${vehiculeId}`);
+  }
+
+  /**
+   * GET /reservations-vehicules/vehicule/{vehiculeId}/historique (admin) : toutes les réservations du
+   * véhicule, terminées et annulées comprises, de la plus récente à la plus ancienne.
+   */
+  historiqueParVehicule(vehiculeId: number): Observable<ReservationVehicule[]> {
+    return this.http.get<ReservationVehicule[]>(`${this.url}/vehicule/${vehiculeId}/historique`);
   }
 
   /** GET /reservations-vehicules/mes-reservations : toutes mes réservations, de la plus récente à la plus ancienne. */

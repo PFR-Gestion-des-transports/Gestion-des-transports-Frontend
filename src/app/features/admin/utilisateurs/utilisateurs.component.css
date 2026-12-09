@@ -1,0 +1,77 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-5);
+}
+
+.resume {
+  margin: 0;
+  font-weight: 600;
+}
+
+.utilisateurs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.utilisateurs li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3) var(--espace-5);
+}
+
+/* Initiales sur fond vert clair (le jaune plein reste réservé à l'avatar du compte connecté) */
+.initiales {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--primaire-clair);
+  color: var(--primaire);
+  font-weight: 700;
+}
+
+.identite {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.identite p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.nom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+}
+
+.identite .texte-doux {
+  font-size: var(--taille-petit);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+  margin-left: auto;
+}
+
+.supprimer {
+  color: var(--erreur);
+}
+
+.aucun {
+  margin: 0;
+  text-align: center;
+}

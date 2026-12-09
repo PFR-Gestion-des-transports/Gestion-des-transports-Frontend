@@ -1,17 +1,78 @@
-<section class="page">
+<section class="bandeau">
   <h1>Mes réservations</h1>
-
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>
-        Onglet covoiturages : <code>ReservationCovoiturageApiService.mesReservations()</code>,
-        annulation via <code>annuler()</code>.
-      </li>
-      <li>
-        Onglet véhicules de service :
-        <code>ReservationVehiculeApiService.mesReservations()</code>, modification et annulation.
-      </li>
-    </ul>
-  </div>
+  <p>Retrouvez vos places en covoiturage et vos réservations de véhicules de service.</p>
 </section>
+
+<div
+  class="ligne"
+  role="tablist"
+  aria-label="Type de réservation"
+  (keydown)="naviguerOnglets($event)"
+>
+  <button
+    #tabCovoiturages
+    id="onglet-covoiturages"
+    type="button"
+    role="tab"
+    aria-controls="panneau-reservations"
+    [attr.aria-selected]="onglet() === 'covoiturages'"
+    [tabIndex]="onglet() === 'covoiturages' ? 0 : -1"
+    [class.secondaire]="onglet() !== 'covoiturages'"
+    (click)="changerOnglet('covoiturages')"
+  >
+    Covoiturages
+  </button>
+  <button
+    #tabVehicules
+    id="onglet-vehicules"
+    type="button"
+    role="tab"
+    aria-controls="panneau-reservations"
+    [attr.aria-selected]="onglet() === 'vehicules'"
+    [tabIndex]="onglet() === 'vehicules' ? 0 : -1"
+    [class.secondaire]="onglet() !== 'vehicules'"
+    (click)="changerOnglet('vehicules')"
+  >
+    Véhicules de service
+  </button>
+</div>
+
+<section id="panneau-reservations" role="tabpanel" [attr.aria-labelledby]="idOnglet()" tabindex="0">
+  <h2>{{ titreListe() }}</h2>
+  <app-etat-chargement
+    [chargement]="ressource().isLoading()"
+    [erreur]="erreurChargement()"
+    (reessayer)="ressource().reload()"
+  >
+    <app-liste-reservations
+      [reservations]="liste()"
+      [lienRecherche]="lienRecherche()"
+      (annuler)="demanderAnnulation($event)"
+      (modifier)="demanderModification($event)"
+    />
+  </app-etat-chargement>
+</section>
+
+@if (aAnnuler()) {
+  <app-confirmation
+    titre="Annuler cette réservation ?"
+    [message]="messageAnnulation()"
+    libelleConfirmer="Confirmer l’annulation"
+    [danger]="true"
+    [enCours]="enCours()"
+    [erreur]="erreurAction()"
+    (confirmer)="confirmerAnnulation()"
+    (annuler)="fermer()"
+  />
+}
+@if (aModifier()?.dates; as dates) {
+  <app-modale [titre]="titreModification()" (fermer)="fermer()">
+    <app-formulaire-reservation-vehicule
+      [datesInitiales]="dates"
+      [enCours]="enCours()"
+      [erreur]="erreurAction()"
+      (enregistrer)="enregistrer($event)"
+      (abandonner)="fermer()"
+    />
+  </app-modale>
+}

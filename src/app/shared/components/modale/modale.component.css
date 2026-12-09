@@ -1,0 +1,46 @@
+.modale {
+  width: min(40rem, calc(100% - 2 * var(--espace-4)));
+  max-height: calc(100% - 2 * var(--espace-8));
+  padding: var(--espace-6);
+  border: 0;
+  border-radius: var(--rayon-bandeau);
+  background: var(--surface);
+  color: var(--texte);
+  box-shadow: var(--ombre-flottante);
+}
+
+.modale::backdrop {
+  background: rgb(20 38 28 / 0.45);
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-4);
+}
+
+.entete h2 {
+  margin: 0;
+}
+
+.fermer {
+  flex: none;
+  width: 2.75rem;
+  padding: 0;
+  border-color: var(--fond);
+  background: var(--fond);
+  color: var(--texte);
+}
+
+.fermer:hover:not(:disabled) {
+  border-color: var(--primaire-clair);
+  background: var(--primaire-clair);
+}
+
+.fermer svg {
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}

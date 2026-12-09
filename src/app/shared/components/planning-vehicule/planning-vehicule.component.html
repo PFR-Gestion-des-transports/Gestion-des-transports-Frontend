@@ -1,0 +1,23 @@
+<ul class="reservations">
+  @for (r of reservations(); track r.id) {
+    @let conflit = enConflit().includes(r.id);
+    <li [class.conflit]="conflit">
+      <div class="qui">
+        <strong>{{ r.utilisateur.prenom }} {{ r.utilisateur.nom }}</strong>
+        <span class="texte-doux">
+          du {{ r.dateHeureDebut | date: formatDate }} au {{ r.dateHeureFin | date: formatDate }}
+        </span>
+      </div>
+      @if (conflit) {
+        <span class="pastille rouge">Chevauche vos dates</span>
+      } @else {
+        <span class="pastille" [class]="pastilles[r.statutReservation]">
+          {{ libelles[r.statutReservation] }}
+        </span>
+      }
+      @if (annulable() && r.statutReservation === 'PAS_COMMENCEE') {
+        <button type="button" class="secondaire" (click)="annuler.emit(r)">Annuler</button>
+      }
+    </li>
+  }
+</ul>

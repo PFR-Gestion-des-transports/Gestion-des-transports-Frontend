@@ -4,39 +4,14 @@
   gap: var(--espace-10);
 }
 
-/* Bandeau : accroche, recherche rapide et cercles décoratifs (docs/direction-artistique.md § 6) */
+/* Bandeau : accroche et recherche rapide (cercles décoratifs : styles globaux) */
 .bandeau {
-  position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: var(--espace-8);
 }
 
-.decor {
-  position: absolute;
-  border-radius: 50%;
-}
-
-.decor.vert {
-  top: -5rem;
-  right: -5rem;
-  width: 20rem;
-  height: 20rem;
-  background: var(--vert-600);
-}
-
-.decor.jaune {
-  right: 9rem;
-  bottom: -7rem;
-  width: 12.5rem;
-  height: 12.5rem;
-  background: var(--accent);
-}
-
-.accroche,
 app-recherche-rapide {
-  position: relative;
   max-width: 54rem;
 }
 
@@ -186,10 +161,6 @@ h1 {
 }
 
 @media (max-width: 40rem) {
-  .bandeau {
-    padding: var(--espace-8) var(--espace-5);
-  }
-
   h1 {
     font-size: var(--taille-titre-1);
   }

@@ -1,0 +1,18 @@
+<app-modale [titre]="titre()" (fermer)="fermer()">
+  <app-etat-chargement
+    [chargement]="utilisateur.isLoading()"
+    [erreur]="erreurChargement()"
+    (reessayer)="utilisateur.reload()"
+  >
+    @if (utilisateurCharge(); as u) {
+      <app-formulaire-utilisateur
+        [utilisateur]="u"
+        [libelleValider]="libelleValider()"
+        [enCours]="enCours()"
+        [erreur]="erreur()"
+        (valider)="enregistrer($event)"
+        (annuler)="fermer()"
+      />
+    }
+  </app-etat-chargement>
+</app-modale>

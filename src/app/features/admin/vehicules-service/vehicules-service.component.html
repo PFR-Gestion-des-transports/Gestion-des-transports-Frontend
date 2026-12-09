@@ -1,0 +1,91 @@
+<app-etat-chargement
+  class="pile"
+  [chargement]="flotte.isLoading()"
+  [erreur]="erreur()"
+  (reessayer)="flotte.reload()"
+>
+  @if (liste().length > 0) {
+    <div class="entete">
+      <a class="bouton accent" routerLink="nouveau">Ajouter un véhicule de service</a>
+      <p class="resume">{{ resume() }}</p>
+    </div>
+
+    <div class="outils">
+      <div class="filtres" role="group" aria-label="Filtrer par statut">
+        @for (f of filtres(); track f.valeur) {
+          <button
+            type="button"
+            class="secondaire"
+            [class.actif]="filtre() === f.valeur"
+            [attr.aria-pressed]="filtre() === f.valeur"
+            (click)="filtre.set(f.valeur)"
+          >
+            {{ f.libelle }} · {{ f.nombre }}
+          </button>
+        }
+      </div>
+      <label class="recherche">
+        Rechercher
+        <input
+          #champ
+          type="search"
+          placeholder="Immatriculation, marque, modèle"
+          [value]="recherche()"
+          (input)="rechercher(champ.value)"
+        />
+      </label>
+    </div>
+
+    @if (visibles().length > 0) {
+      <ul class="grille">
+        @for (item of visibles(); track item.vehicule.id) {
+          <li>
+            <app-carte-vehicule
+              [vehicule]="item.vehicule"
+              (supprimer)="demanderSuppression($event)"
+            >
+              <a class="lien-reservations" [routerLink]="[item.vehicule.id, 'reservations']">
+                {{ item.reservations }}
+              </a>
+            </app-carte-vehicule>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="carte aucun texte-doux">Aucun véhicule ne correspond à ces critères.</p>
+    }
+  } @else {
+    <section class="carte etat-vide">
+      <span class="illustration" aria-hidden="true">
+        <svg width="92" height="38" viewBox="0 0 120 48">
+          <path d="M6 36v-8l10-4 16-12h38l18 12 18 4c4 1 6 4 6 8" />
+          <path d="M6 36h13M41 36h38M101 36h13" />
+          <circle cx="30" cy="36" r="9" />
+          <circle cx="90" cy="36" r="9" />
+          <path d="M36 24l10-8h20l12 8z" />
+        </svg>
+      </span>
+      <h2>Aucun véhicule de service</h2>
+      <p class="texte-doux">
+        La flotte est vide : les collaborateurs ne peuvent rien réserver. Ajoutez le premier
+        véhicule de l'entreprise pour ouvrir les réservations.
+      </p>
+      <a class="bouton accent" routerLink="nouveau">Ajouter le premier véhicule de service</a>
+    </section>
+  }
+</app-etat-chargement>
+
+@if (aSupprimer()) {
+  <app-confirmation
+    [titre]="titreSuppression()"
+    message="Il ne sera plus proposé à la réservation ; son historique est conservé. Impossible tant qu'il a des réservations ou des covoiturages en cours ou à venir : passez-le d'abord hors service pour les annuler."
+    libelleConfirmer="Supprimer"
+    [danger]="true"
+    [enCours]="suppressionEnCours()"
+    [erreur]="erreurSuppression()"
+    (confirmer)="confirmerSuppression()"
+    (annuler)="annulerSuppression()"
+  />
+}
+
+<router-outlet />

@@ -1,0 +1,20 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-4);
+}
+
+form p {
+  margin: 0;
+}
+
+input {
+  min-width: 0;
+  width: 100%;
+}
+
+.duree {
+  padding: var(--espace-3) var(--espace-4);
+  border-radius: var(--rayon);
+  background: var(--primaire-clair);
+}

@@ -1,0 +1,19 @@
+<app-modale [titre]="titre()" (fermer)="annuler.emit()">
+  <p class="texte-doux">{{ message() }}</p>
+  @if (erreur(); as erreur) {
+    <p class="alerte erreur" role="alert">{{ erreur }}</p>
+  }
+  <div class="actions">
+    <button type="button" class="secondaire" [disabled]="enCours()" (click)="annuler.emit()">
+      Annuler
+    </button>
+    <button
+      type="button"
+      [class.danger]="danger()"
+      [disabled]="enCours()"
+      (click)="confirmer.emit()"
+    >
+      {{ libelleConfirmer() }}
+    </button>
+  </div>
+</app-modale>

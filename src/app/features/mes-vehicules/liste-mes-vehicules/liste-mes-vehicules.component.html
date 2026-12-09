@@ -1,14 +1,74 @@
-<section class="page">
-  <h1>Mes véhicules</h1>
+<section class="bandeau">
+  <span class="decor vert" aria-hidden="true"></span>
+  <span class="decor jaune" aria-hidden="true"></span>
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>
-        <code>VehiculeApiService.mesVehiculesDisponibles()</code> ne renvoie que les véhicules
-        EN_SERVICE : à compléter côté back si besoin de tous.
-      </li>
-      <li>Actions : ajouter, modifier, changer le statut, supprimer.</li>
-    </ul>
+  <div class="accroche">
+    <h1>Mes véhicules</h1>
+    <p>
+      Vos voitures personnelles, à choisir quand vous proposez un covoiturage. Seules celles en
+      service vous sont proposées au moment de publier un trajet.
+    </p>
   </div>
+
+  @if (liste().length > 0) {
+    <div class="actions">
+      <a class="bouton accent" routerLink="nouveau">Ajouter un véhicule</a>
+      <p class="resume">{{ resume() }}</p>
+    </div>
+  }
 </section>
+
+<app-etat-chargement
+  [chargement]="vehicules.isLoading()"
+  [erreur]="erreur()"
+  (reessayer)="vehicules.reload()"
+>
+  @if (liste().length > 0) {
+    <ul class="grille">
+      @for (vehicule of liste(); track vehicule.id) {
+        <li>
+          <app-carte-vehicule [vehicule]="vehicule" (supprimer)="demanderSuppression($event)">
+            @if (vehicule.statutVehicule === 'EN_SERVICE') {
+              <a routerLink="/covoiturages/nouveau">Proposer un trajet →</a>
+            } @else {
+              <span class="texte-doux indisponible">Indisponible pour un covoiturage</span>
+            }
+          </app-carte-vehicule>
+        </li>
+      }
+    </ul>
+  } @else {
+    <section class="carte etat-vide">
+      <span class="illustration" aria-hidden="true">
+        <svg width="92" height="38" viewBox="0 0 120 48">
+          <path d="M6 36v-8l10-4 16-12h38l18 12 18 4c4 1 6 4 6 8" />
+          <path d="M6 36h13M41 36h38M101 36h13" />
+          <circle cx="30" cy="36" r="9" />
+          <circle cx="90" cy="36" r="9" />
+          <path d="M36 24l10-8h20l12 8z" />
+        </svg>
+      </span>
+      <h2>Aucun véhicule pour l'instant</h2>
+      <p class="texte-doux">
+        Ajoutez votre voiture pour pouvoir proposer des trajets à vos collègues. Il vous faut au
+        moins un véhicule en service pour publier une annonce de covoiturage.
+      </p>
+      <a class="bouton accent" routerLink="nouveau">Ajouter mon premier véhicule</a>
+    </section>
+  }
+</app-etat-chargement>
+
+@if (aSupprimer()) {
+  <app-confirmation
+    [titre]="titreSuppression()"
+    message="Il disparaîtra de votre liste. Impossible s'il sert à un covoiturage à venir ou en cours : passez-le d'abord hors service pour annuler ces trajets."
+    libelleConfirmer="Supprimer"
+    [danger]="true"
+    [enCours]="suppressionEnCours()"
+    [erreur]="erreurSuppression()"
+    (confirmer)="confirmerSuppression()"
+    (annuler)="annulerSuppression()"
+  />
+}
+
+<router-outlet />

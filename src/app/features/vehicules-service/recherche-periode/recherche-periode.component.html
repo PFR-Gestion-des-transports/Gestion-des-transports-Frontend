@@ -1,0 +1,25 @@
+<form class="carte" [formGroup]="form" (ngSubmit)="soumettre()" novalidate>
+  <label>
+    Début
+    <input type="datetime-local" step="900" formControlName="dateHeureDebut" />
+  </label>
+  <label>
+    Fin
+    <input type="datetime-local" step="900" formControlName="dateHeureFin" />
+  </label>
+  <button type="submit" class="accent" [disabled]="form.invalid">Voir les disponibilités</button>
+
+  @if (form.errors?.['debutPasse']) {
+    <p class="alerte erreur" role="alert">Le début doit être dans le futur.</p>
+  } @else if (form.errors?.['dureeInvalide']) {
+    <p class="alerte erreur" role="alert">
+      Une réservation dure de 1 à 7 jours : choisissez une fin entre 1 et 7 jours après le début.
+    </p>
+  } @else if (form.errors?.['datesInvalides'] || form.invalid) {
+    <p class="alerte erreur" role="alert">Indiquez la date et l’heure de début et de fin.</p>
+  } @else if (duree()) {
+    <p class="duree texte-doux">
+      Durée : <strong>{{ duree() }}</strong> · entre 1 et 7 jours
+    </p>
+  }
+</form>

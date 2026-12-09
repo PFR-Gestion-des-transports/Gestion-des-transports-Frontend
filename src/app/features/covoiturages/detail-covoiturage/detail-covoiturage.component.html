@@ -1,13 +1,59 @@
-<section class="page">
+<header class="bandeau">
   <h1>Détail du covoiturage</h1>
+  <p>Les informations de votre trajet et la réservation de votre place.</p>
+</header>
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li><code>CovoiturageApiService.recuperer(id)</code>.</li>
-      <li>
-        Bouton « Réserver une place » : <code>ReservationCovoiturageApiService.reserver(id)</code>.
-      </li>
-    </ul>
-  </div>
-</section>
+<a routerLink="/covoiturages">Retour aux covoiturages</a>
+
+@if (!identifiant()) {
+  <p class="alerte erreur" role="alert">L’identifiant du covoiturage est invalide.</p>
+} @else {
+  <app-etat-chargement
+    [chargement]="covoiturage.isLoading()"
+    [erreur]="erreurChargement()"
+    (reessayer)="covoiturage.reload()"
+  >
+    @if (trajet(); as detail) {
+      <article class="carte">
+        <h2>{{ detail.adresseDepart.ville }} → {{ detail.adresseArrivee.ville }}</h2>
+        <span class="pastille">{{ libellesStatut[detail.statut] }}</span>
+        <p>
+          Départ le
+          <time [attr.datetime]="detail.dateHeureDebut">{{
+            detail.depart | date: 'dd/MM/yyyy à HH:mm'
+          }}</time>
+        </p>
+        <p>Durée estimée : {{ detail.dureeMinutes }} min</p>
+        <div class="adresses">
+          @for (etape of detail.etapes; track etape.libelle) {
+            <section>
+              <h3>{{ etape.libelle }}</h3>
+              <p>
+                {{ etape.adresse.numeroRue }} {{ etape.adresse.rue }}<br />{{ etape.adresse.ville }}
+              </p>
+            </section>
+          }
+        </div>
+        <p>Conducteur : {{ detail.conducteur.prenom }} {{ detail.conducteur.nom }}</p>
+        <p>Places restantes : {{ detail.nbrPlaceRestante }}</p>
+        @if (reservee()) {
+          <p class="alerte info" role="status">Votre place est réservée.</p>
+          <a class="bouton" routerLink="/reservations">Voir mes réservations</a>
+        } @else {
+          @if (erreurReservation(); as message) {
+            <p class="alerte erreur" role="alert">{{ message }}</p>
+          }
+          @if (indisponibilite(); as message) {
+            <p class="alerte info">{{ message }}</p>
+          } @else {
+            <button type="button" class="accent" [disabled]="enCours()" (click)="reserver()">
+              {{ enCours() ? 'Réservation en cours…' : 'Réserver une place' }}
+            </button>
+          }
+        }
+      </article>
+    } @else {
+      <p class="alerte info" role="status">Ce covoiturage n’est pas disponible.</p>
+    }
+  </app-etat-chargement>
+}
