@@ -92,6 +92,11 @@ export interface UtilisateurResume {
 export interface ModifierRolesRequest {
   estAdministrateur: boolean;
 }
+/** PATCH /utilisateurs/me/mot-de-passe : nouveau mot de passe de 8 à 72 caractères. */
+export interface ModifierMotDePasseRequest {
+  motDePasseActuel: string;
+  nouveauMotDePasse: string;
+}
 export interface ModifierUtilisateurRequest {
   prenom: string;
   nom: string;

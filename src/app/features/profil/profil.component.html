@@ -1,13 +1,124 @@
-<section class="page">
-  <h1>Mon profil</h1>
+<app-etat-chargement
+  class="pile"
+  [chargement]="profil.isLoading()"
+  [erreur]="erreur()"
+  (reessayer)="profil.reload()"
+>
+  @if (utilisateur(); as u) {
+    <section class="bandeau">
+      <span class="decor vert" aria-hidden="true"></span>
+      <span class="decor jaune" aria-hidden="true"></span>
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>
-        Chargement du profil (id, nom, adresse, rôles) via <code>UtilisateurApiService.moi()</code>.
-      </li>
-      <li>Modification du nom, prénom et adresse : <code>modifier(id, ...)</code>.</li>
-    </ul>
-  </div>
-</section>
+      <span class="avatar" aria-hidden="true">{{ initiales() }}</span>
+      <div class="identite">
+        <h1>{{ u.prenom }} {{ u.nom }}</h1>
+        <p>{{ u.email }}</p>
+        <ul class="roles" aria-label="Rôles">
+          @for (r of roles(); track r.role) {
+            <li class="pastille" [class.jaune]="r.admin">{{ r.libelle }}</li>
+          }
+        </ul>
+      </div>
+      <button type="button" class="accent" (click)="ouvrir('informations')">
+        Modifier mes informations
+      </button>
+    </section>
+
+    <div class="colonnes">
+      <section class="carte" aria-labelledby="titre-informations">
+        <h2 id="titre-informations">Mes informations</h2>
+        <dl>
+          <div class="ligne-infos">
+            <div>
+              <dt>Prénom</dt>
+              <dd>{{ u.prenom }}</dd>
+            </div>
+            <div>
+              <dt>Nom</dt>
+              <dd>{{ u.nom }}</dd>
+            </div>
+          </div>
+          <div>
+            <dt>Email</dt>
+            <dd>{{ u.email }}</dd>
+            <dd class="texte-doux note">Sert d'identifiant de connexion, il ne se modifie pas.</dd>
+          </div>
+          <div>
+            <dt>Adresse</dt>
+            <dd>{{ u.adresse.numeroRue }} {{ u.adresse.rue }}</dd>
+            <dd>{{ u.adresse.ville }}</dd>
+          </div>
+        </dl>
+        <p class="encart texte-doux">
+          Vos collègues ne voient que votre prénom et votre nom. L'adresse et l'email ne sont
+          visibles que par vous et l'administration.
+        </p>
+      </section>
+
+      <div class="pile">
+        <section class="carte" aria-labelledby="titre-activite">
+          <h2 id="titre-activite">Mon activité</h2>
+          <app-etat-chargement [chargement]="activite.isLoading()">
+            <ul class="compteurs">
+              @for (c of compteurs(); track c.cle) {
+                <li>
+                  <a class="compteur" [class]="c.teinte" [routerLink]="c.lien">
+                    <strong>{{ c.nombre ?? '—' }}</strong>
+                    <span>{{ c.libelle }}</span>
+                  </a>
+                </li>
+              }
+            </ul>
+          </app-etat-chargement>
+        </section>
+
+        <section class="carte compte" aria-labelledby="titre-compte">
+          <h2 id="titre-compte">Sécurité et compte</h2>
+          <div class="reglage">
+            <p>
+              <strong>Mot de passe</strong>
+              <span class="texte-doux">8 caractères au moins.</span>
+            </p>
+            <button type="button" class="secondaire" (click)="ouvrir('mot-de-passe')">
+              Changer le mot de passe
+            </button>
+          </div>
+          <div class="reglage">
+            <p>
+              <strong>Session</strong>
+              <span class="texte-doux">Connecté sur ce navigateur.</span>
+            </p>
+            <button type="button" class="secondaire" (click)="seDeconnecter()">
+              Se déconnecter
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    @switch (modale()) {
+      @case ('informations') {
+        <app-modale titre="Modifier mes informations" (fermer)="fermer()">
+          <app-formulaire-utilisateur
+            [utilisateur]="u"
+            [libelleValider]="libelleEnregistrer()"
+            [enCours]="enCours()"
+            [erreur]="erreurModale()"
+            (valider)="enregistrer($event)"
+            (annuler)="fermer()"
+          />
+        </app-modale>
+      }
+      @case ('mot-de-passe') {
+        <app-modale titre="Changer le mot de passe" (fermer)="fermer()">
+          <app-formulaire-mot-de-passe
+            [enCours]="enCours()"
+            [erreur]="erreurModale()"
+            (valider)="changerMotDePasse($event)"
+            (annuler)="fermer()"
+          />
+        </app-modale>
+      }
+    }
+  }
+</app-etat-chargement>

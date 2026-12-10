@@ -1,6 +1,7 @@
 import {
   Categorie,
   Motorisation,
+  Role,
   StatutCovoiturage,
   StatutReservation,
   StatutVehicule,
@@ -18,6 +19,11 @@ export const LIBELLES_CATEGORIE: Record<Categorie, string> = {
   SUV: 'SUV',
   TOUT_TERRAINS: 'Tout-terrain',
   PICK_UP: 'Pick-up',
+};
+
+export const LIBELLES_ROLE: Record<Role, string> = {
+  COLLABORATEUR: 'Collaborateur',
+  ADMINISTRATEUR: 'Administrateur',
 };
 
 export const LIBELLES_MOTORISATION: Record<Motorisation, string> = {

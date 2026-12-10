@@ -1,0 +1,46 @@
+@let c = form.controls;
+<form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+  @if (erreur(); as message) {
+    <p class="alerte erreur" role="alert">{{ message }}</p>
+  }
+
+  <label>
+    Mot de passe actuel
+    <input type="password" formControlName="actuel" autocomplete="current-password" />
+    @if (c.actuel.touched && c.actuel.invalid) {
+      <small class="erreur-champ">Obligatoire.</small>
+    }
+  </label>
+
+  <label>
+    Nouveau mot de passe
+    <input
+      type="password"
+      formControlName="nouveau"
+      autocomplete="new-password"
+      aria-describedby="aide-mot-de-passe"
+    />
+    @if (c.nouveau.touched && c.nouveau.invalid) {
+      <small class="erreur-champ">Entre {{ limites.min }} et {{ limites.max }} caractères.</small>
+    } @else {
+      <small id="aide-mot-de-passe" class="texte-doux"
+        >{{ limites.min }} caractères au moins.</small
+      >
+    }
+  </label>
+
+  <label>
+    Confirmation
+    <input type="password" formControlName="confirmation" autocomplete="new-password" />
+    @if (c.confirmation.touched && form.hasError('differents')) {
+      <small class="erreur-champ">Les deux mots de passe ne sont pas identiques.</small>
+    }
+  </label>
+
+  <div class="actions">
+    <button type="button" class="secondaire" (click)="annuler.emit()">Annuler</button>
+    <button type="submit" [disabled]="bloque()">
+      {{ libelleValider() }}
+    </button>
+  </div>
+</form>
