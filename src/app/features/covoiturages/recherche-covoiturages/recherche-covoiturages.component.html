@@ -1,17 +1,74 @@
-<section class="page">
-  <h1>Rechercher un covoiturage</h1>
+<section class="page" aria-labelledby="titre-recherche">
+  <h1 id="titre-recherche">Rechercher un covoiturage</h1>
+  <p class="texte-doux">
+    Renseignez vos critères ou laissez les champs vides pour voir tous les trajets.
+  </p>
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>
-        Formulaire ville de départ, ville d'arrivée, date :
-        <code>CovoiturageApiService.rechercher()</code> (filtrage côté front, D6).
-      </li>
-      <li>
-        Liste des résultats avec lien vers le détail : places restantes
-        (<code>nbrPlaceRestante</code>) et conducteur (<code>conducteur</code>).
-      </li>
-    </ul>
+  <form [formGroup]="form" (ngSubmit)="rechercher()" novalidate>
+    <div class="ligne">
+      <label>
+        Ville de départ
+        <input type="text" formControlName="villeDepart" [attr.maxlength]="longueurVilleMax" />
+        @if (form.controls.villeDepart.touched && form.controls.villeDepart.invalid) {
+          <small class="erreur-champ"
+            >La ville ne doit pas dépasser {{ longueurVilleMax }} caractères.</small
+          >
+        }
+      </label>
+      <label>
+        Ville d’arrivée
+        <input type="text" formControlName="villeArrivee" [attr.maxlength]="longueurVilleMax" />
+        @if (form.controls.villeArrivee.touched && form.controls.villeArrivee.invalid) {
+          <small class="erreur-champ"
+            >La ville ne doit pas dépasser {{ longueurVilleMax }} caractères.</small
+          >
+        }
+      </label>
+      <label>
+        Date de départ
+        <input type="date" formControlName="date" />
+      </label>
+    </div>
+    <button class="accent" type="submit" [disabled]="chargement()">
+      {{ chargement() ? 'Recherche en cours…' : 'Rechercher' }}
+    </button>
+    @let recherche = etat();
+    @if (recherche.statut === 'erreur') {
+      <p class="alerte erreur" role="alert">{{ recherche.message }}</p>
+    }
+  </form>
+</section>
+
+<section aria-labelledby="titre-resultats" [attr.aria-busy]="chargement()">
+  <h2 id="titre-resultats">Résultats</h2>
+  <div role="status" aria-live="polite">
+    @if (chargement()) {
+      <p>Chargement des covoiturages…</p>
+    } @else if (etat().statut === 'succes') {
+      @if (resultats().length === 0) {
+        <p class="alerte info">
+          Aucun covoiturage ne correspond à votre recherche. Essayez d’autres critères.
+        </p>
+      } @else {
+        <p>{{ resultats().length }} trajet(s) trouvé(s).</p>
+      }
+    }
+  </div>
+  <div class="grille-cartes">
+    @for (covoiturage of resultats(); track covoiturage.id) {
+      <article class="carte">
+        <h3>{{ covoiturage.adresseDepart.ville }} → {{ covoiturage.adresseArrivee.ville }}</h3>
+        <p>
+          Départ le
+          <time [attr.datetime]="covoiturage.dateHeureDebut">{{
+            covoiturage.depart | date: 'dd/MM/yyyy à HH:mm'
+          }}</time>
+        </p>
+        <p class="pastille">{{ libellesStatut[covoiturage.statut] }}</p>
+        <p>Conducteur : {{ covoiturage.conducteur.prenom }} {{ covoiturage.conducteur.nom }}</p>
+        <p>Places restantes : {{ covoiturage.nbrPlaceRestante }}</p>
+        <a [routerLink]="['/covoiturages', covoiturage.id]">Voir le détail du trajet</a>
+      </article>
+    }
   </div>
 </section>
