@@ -24,7 +24,7 @@ describe('libelleMinutes', () => {
   it.each([
     [45, '45 min'],
     [60, '1 h'],
-    [90, '1 h 30'],
+    [70, '1 h 10'],
     [125, '2 h 05'],
   ])('%i min donnent « %s »', (minutes, attendu) => {
     expect(libelleMinutes(minutes)).toBe(attendu);

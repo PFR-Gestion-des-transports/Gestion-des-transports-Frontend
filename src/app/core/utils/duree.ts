@@ -16,11 +16,12 @@ export function libelleDuree(debut: Date, fin: Date): string {
   return [partieJours, partieHeures].filter(Boolean).join(' et ');
 }
 
-/** Durée d'un trajet en minutes, lisible : « 45 min », « 1 h », « 1 h 30 ». */
+/** Durée d'un trajet en minutes, lisible : « 45 min », « 1 h », « 1 h 10 ». */
 export function libelleMinutes(minutes: number): string {
-  if (minutes < 60) {
-    return `${minutes} min`;
-  }
+  const heures = Math.floor(minutes / 60);
   const reste = minutes % 60;
-  return `${Math.floor(minutes / 60)} h${reste ? ` ${String(reste).padStart(2, '0')}` : ''}`;
+  if (heures === 0) {
+    return `${reste} min`;
+  }
+  return reste === 0 ? `${heures} h` : `${heures} h ${String(reste).padStart(2, '0')}`;
 }

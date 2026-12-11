@@ -457,6 +457,12 @@ a.bouton.secondaire:hover {
   color: var(--texte-sur-primaire);
 }
 
+/* Le survol d'un bouton .secondaire ne doit pas éclaircir le choix courant (texte blanc illisible). */
+.filtres button.actif:hover:not(:disabled) {
+  border-color: var(--primaire-survol);
+  background: var(--primaire-survol);
+}
+
 .recherche {
   flex: 0 1 20rem;
   min-width: 14rem;
