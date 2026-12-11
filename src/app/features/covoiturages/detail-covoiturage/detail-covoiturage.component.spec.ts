@@ -28,14 +28,7 @@ const reservation: ReservationCovoiturage = {
   id: 42,
   statut: 'PAS_COMMENCEE',
   covoiturage: { ...trajet, nbrPlaceRestante: 0 },
-  utilisateur: {
-    id: 1,
-    prenom: 'Camille',
-    nom: 'Martin',
-    email: 'camille@example.invalid',
-    roles: ['COLLABORATEUR'],
-    adresse: trajet.adresseDepart,
-  },
+  utilisateur: { id: 1, prenom: 'Camille', nom: 'Martin' },
 };
 
 describe('DetailCovoiturageComponent', () => {

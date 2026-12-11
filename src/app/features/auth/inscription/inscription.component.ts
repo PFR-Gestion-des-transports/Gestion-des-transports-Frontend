@@ -23,7 +23,7 @@ export class InscriptionComponent {
     prenom: ['', [Validators.required, Validators.maxLength(50)]],
     nom: ['', [Validators.required, Validators.maxLength(50)]],
     email: ['', [Validators.required, Validators.email]],
-    motDePasse: ['', [Validators.required, Validators.minLength(8)]],
+    motDePasse: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(72)]],
     numeroRue: ['', [Validators.required, Validators.maxLength(10)]],
     rue: ['', [Validators.required, Validators.maxLength(150)]],
     ville: ['', [Validators.required, Validators.maxLength(100)]],

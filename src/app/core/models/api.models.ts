@@ -190,7 +190,8 @@ export interface ModifierPlacesCovoiturageRequest {
 export interface ReservationCovoiturage {
   id: number;
   covoiturage: Covoiturage;
-  utilisateur: Utilisateur;
+  /** Passager : résumé seulement, le conducteur ne voit ni son email, ni son adresse, ni ses rôles. */
+  utilisateur: UtilisateurResume;
   statut: StatutReservation;
 }
 export interface CreerReservationCovoiturageRequest {
