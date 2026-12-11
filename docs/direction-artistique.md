@@ -96,6 +96,8 @@ Réutilise-les avant d'écrire du CSS (voir `AGENTS.md` § 5.1) :
 | `.outils`, `.filtres`, `.recherche`                 | Barre au-dessus d'une liste : pilules de filtre (choix courant `.actif`, plein vert) et champ de recherche |
 | `.etat-vide`                                        | Sur une `.carte` : état vide centré (illustration ronde, titre, texte, action)                             |
 | `.modale .actions`                                  | Boutons d'une modale, alignés à droite                                                                     |
+| `.pilules`, `.pilule`                               | Choix unique en pilules (bouton radio dans un `label.pilule`) : choix courant en vert plein                |
+| `.point-trajet` (`.depart`, `.arrivee`)             | Point d'étape d'un trajet : départ vert, arrivée jaune cerclée                                             |
 | `.texte-doux`                                       | Texte secondaire                                                                                           |
 
 Convention des pastilles de trajet : **passager** = `.pastille` (vert),

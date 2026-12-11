@@ -1,12 +1,11 @@
 import { Component, inject, input, OnInit, output } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ModifierUtilisateurRequest, Utilisateur } from '../../../core/models/api.models';
+import { groupeAdresse } from '../../../core/utils/adresse';
+import { ChampsAdresseComponent } from '../champs-adresse/champs-adresse.component';
 
-/** Contraintes du back (ModifierUtilisateurRequestDTO et colonnes Utilisateur et Adresse). */
+/** Contrainte du back (colonnes de la table Utilisateur) ; celles de l'adresse sont dans groupeAdresse(). */
 const MAX_NOM = 50;
-const MAX_NUMERO_RUE = 10;
-const MAX_RUE = 150;
-const MAX_VILLE = 100;
 
 /**
  * Formulaire d'identité et d'adresse d'un utilisateur (l'email ne se modifie pas). Il ne fait
@@ -15,7 +14,7 @@ const MAX_VILLE = 100;
  */
 @Component({
   selector: 'app-formulaire-utilisateur',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ChampsAdresseComponent],
   templateUrl: './formulaire-utilisateur.component.html',
   styleUrl: './formulaire-utilisateur.component.css',
 })
@@ -30,19 +29,13 @@ export class FormulaireUtilisateurComponent implements OnInit {
   readonly valider = output<ModifierUtilisateurRequest>();
   readonly annuler = output<void>();
 
-  protected readonly limites = {
-    nom: MAX_NOM,
-    numeroRue: MAX_NUMERO_RUE,
-    rue: MAX_RUE,
-    ville: MAX_VILLE,
-  };
+  protected readonly limites = { nom: MAX_NOM };
 
-  protected readonly form = inject(NonNullableFormBuilder).group({
+  private readonly fb = inject(NonNullableFormBuilder);
+  protected readonly form = this.fb.group({
     prenom: ['', [Validators.required, Validators.maxLength(MAX_NOM)]],
     nom: ['', [Validators.required, Validators.maxLength(MAX_NOM)]],
-    numeroRue: ['', [Validators.required, Validators.maxLength(MAX_NUMERO_RUE)]],
-    rue: ['', [Validators.required, Validators.maxLength(MAX_RUE)]],
-    ville: ['', [Validators.required, Validators.maxLength(MAX_VILLE)]],
+    adresse: groupeAdresse(this.fb),
   });
 
   ngOnInit(): void {
@@ -50,9 +43,7 @@ export class FormulaireUtilisateurComponent implements OnInit {
     this.form.setValue({
       prenom,
       nom,
-      numeroRue: adresse.numeroRue,
-      rue: adresse.rue,
-      ville: adresse.ville,
+      adresse: { numeroRue: adresse.numeroRue, rue: adresse.rue, ville: adresse.ville },
     });
   }
 
@@ -61,7 +52,6 @@ export class FormulaireUtilisateurComponent implements OnInit {
       this.form.markAllAsTouched();
       return;
     }
-    const { prenom, nom, numeroRue, rue, ville } = this.form.getRawValue();
-    this.valider.emit({ prenom, nom, adresse: { numeroRue, rue, ville } });
+    this.valider.emit(this.form.getRawValue());
   }
 }

@@ -1,0 +1,87 @@
+/* Étapes à gauche, récapitulatif à droite ; le récapitulatif passe dessous sur mobile. */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--espace-6);
+}
+
+.etapes {
+  display: grid;
+  flex: 999 1 35rem;
+  gap: var(--espace-5);
+  min-width: 0;
+}
+
+app-recap-covoiturage {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.carte {
+  display: grid;
+  gap: var(--espace-4);
+}
+
+h2,
+.aide,
+.alerte {
+  margin: 0;
+}
+
+.aide {
+  font-size: var(--taille-petit);
+}
+
+fieldset {
+  display: grid;
+  gap: var(--espace-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-bottom: var(--espace-2);
+  padding: 0;
+  font-weight: 700;
+}
+
+.inverser {
+  justify-self: start;
+}
+
+.champ {
+  display: grid;
+  gap: var(--espace-2);
+}
+
+.libelle {
+  font-size: var(--taille-petit);
+  font-weight: 700;
+  color: var(--texte-doux);
+}
+
+/* Compteur de places : − valeur + dans une pilule à contour. */
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-3);
+}
+
+.places button {
+  width: 2.75rem;
+  padding: 0;
+  font-size: var(--taille-titre-3);
+}
+
+.places output {
+  min-width: 2.5rem;
+  font-size: var(--taille-titre-2);
+  font-weight: 800;
+  text-align: center;
+}

@@ -1,0 +1,38 @@
+<h2>Récapitulatif</h2>
+
+<ol class="trajet">
+  <li>
+    <span class="point-trajet depart" aria-hidden="true"></span>
+    <strong>{{ debut() | date: 'HH:mm' }} {{ depart().ville || 'Départ' }}</strong>
+    <span class="texte-doux">{{ depart().numeroRue }} {{ depart().rue }}</span>
+  </li>
+  <li class="duree texte-doux">{{ duree() }} de route</li>
+  <li>
+    <span class="point-trajet arrivee" aria-hidden="true"></span>
+    <strong>{{ fin() | date: 'HH:mm' }} {{ arrivee().ville || 'Arrivée' }}</strong>
+    <span class="texte-doux">{{ arrivee().numeroRue }} {{ arrivee().rue }}</span>
+  </li>
+</ol>
+
+<dl>
+  <dt>Date</dt>
+  <dd>{{ (debut() | date: 'EEEE d MMMM') ?? 'À choisir' }}</dd>
+  <dt>Véhicule</dt>
+  <dd>
+    @if (vehicule(); as v) {
+      {{ v.marque }} {{ v.modele }}
+    } @else {
+      À choisir
+    }
+  </dd>
+  <dt>Places</dt>
+  <dd>{{ libellePlaces() }}</dd>
+</dl>
+
+@if (limiteModification(); as limite) {
+  <p class="alerte info">
+    Modifiable jusqu'au {{ limite | date: "EEEE d MMMM 'à' HH:mm" }}, 24 h avant le départ.
+  </p>
+}
+
+<ng-content />

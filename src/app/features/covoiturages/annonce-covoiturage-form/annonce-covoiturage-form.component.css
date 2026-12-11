@@ -1,0 +1,35 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-6);
+}
+
+/* Bandeau : lien de retour, titre et explication (cercles : styles globaux) */
+.accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  max-width: 40rem;
+}
+
+.accroche h1,
+.accroche p {
+  margin: 0;
+}
+
+.accroche a {
+  color: var(--texte-sur-primaire);
+  font-weight: 600;
+}
+
+.verrou {
+  display: grid;
+  justify-items: start;
+  gap: var(--espace-4);
+  max-width: 40rem;
+}
+
+.verrou h2,
+.verrou p {
+  margin: 0;
+}

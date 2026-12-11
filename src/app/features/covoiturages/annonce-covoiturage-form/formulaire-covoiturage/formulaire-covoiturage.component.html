@@ -1,0 +1,102 @@
+@let c = form.controls;
+<form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
+  <div class="etapes">
+    <section class="carte">
+      <h2>1. Le trajet</h2>
+      <fieldset>
+        <legend><span class="point-trajet depart" aria-hidden="true"></span>Départ</legend>
+        <app-champs-adresse [groupe]="c.adresseDepart" />
+      </fieldset>
+      <button type="button" class="secondaire inverser" (click)="inverser()">
+        Inverser départ et arrivée
+      </button>
+      <fieldset>
+        <legend><span class="point-trajet arrivee" aria-hidden="true"></span>Arrivée</legend>
+        <app-champs-adresse [groupe]="c.adresseArrivee" />
+      </fieldset>
+    </section>
+
+    <section class="carte">
+      <h2>2. Quand</h2>
+      <label>
+        Date et heure de départ
+        <input type="datetime-local" formControlName="dateHeureDebut" />
+        @if (c.dateHeureDebut.touched && c.dateHeureDebut.errors; as e) {
+          <small class="erreur-champ">
+            @if (e['required']) {
+              Indiquez la date et l'heure de départ.
+            } @else if (delaiDepart() > 0) {
+              Le nouveau départ doit être au moins {{ delaiDepart() }} h après maintenant.
+            } @else {
+              Le départ doit être dans le futur.
+            }
+          </small>
+        }
+      </label>
+      <div class="champ">
+        <span class="libelle">Durée estimée du trajet</span>
+        <app-choix-duree [minutes]="valeur().dureeMinutes" (choisir)="choisirDuree($event)" />
+        @if (c.dureeMinutes.touched && c.dureeMinutes.invalid) {
+          <small class="erreur-champ">La durée va de 1 minute à 24 heures.</small>
+        }
+      </div>
+    </section>
+
+    <section class="carte">
+      <h2>3. Le véhicule</h2>
+      <p class="texte-doux aide">
+        Une de vos voitures en service, ou un véhicule de service que vous avez réservé sur tout le
+        trajet.
+      </p>
+      <app-choix-vehicule
+        [options]="options()"
+        [vehiculeId]="valeur().vehiculeId"
+        [periodeRecherche]="periodeRecherche()"
+        (choisir)="choisirVehicule($event)"
+      />
+      @if (vehiculeIndisponible()) {
+        <small class="erreur-champ">
+          Ce véhicule n'est pas disponible sur tout le trajet : choisissez-en un autre.
+        </small>
+      } @else if (c.vehiculeId.touched && c.vehiculeId.invalid) {
+        <small class="erreur-champ">Choisissez un véhicule.</small>
+      }
+    </section>
+
+    <section class="carte">
+      <h2 id="titre-places">4. Places proposées</h2>
+      <div class="places" role="group" aria-labelledby="titre-places">
+        <button type="button" (click)="changerPlaces(-1)" aria-label="Une place de moins">−</button>
+        <output aria-live="polite">{{ valeur().nbrPlaceInitial }}</output>
+        <button type="button" (click)="changerPlaces(1)" aria-label="Une place de plus">+</button>
+        <span class="texte-doux"
+          >sur {{ placesMax() }} possibles (le conducteur occupe une place)</span
+        >
+      </div>
+      @if (placesPrises() > 0) {
+        <p class="texte-doux aide">
+          {{ placesPrises() }} place(s) déjà prise(s) : le total ne peut pas descendre en dessous
+          des réservations.
+        </p>
+      }
+    </section>
+  </div>
+
+  <app-recap-covoiturage
+    class="carte"
+    [depart]="valeur().adresseDepart"
+    [arrivee]="valeur().adresseArrivee"
+    [debut]="debut()"
+    [fin]="fin()"
+    [dureeMinutes]="valeur().dureeMinutes"
+    [vehicule]="vehicule()"
+    [places]="valeur().nbrPlaceInitial"
+    [limiteModification]="limiteModification()"
+  >
+    @if (erreur(); as message) {
+      <p class="alerte erreur" role="alert">{{ message }}</p>
+    }
+    <button type="submit" class="accent" [disabled]="enCours()">{{ libelleValider() }}</button>
+    <button type="button" class="secondaire" (click)="annuler.emit()">Annuler</button>
+  </app-recap-covoiturage>
+</form>

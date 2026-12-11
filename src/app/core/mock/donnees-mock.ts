@@ -403,8 +403,12 @@ const reponsesUtilisateurs: Record<string, () => unknown> = Object.fromEntries(
 const connexion = (): ConnexionResponse => ({ token: jetonMock(moi) });
 
 const covoiturages = [...mesAnnonces, ...mesReservationsCovoiturage.map((r) => r.covoiturage)];
+/** GET et PUT /covoiturages/{id} ; le PUT renvoie l'annonce sans la modifier. */
 const reponsesCovoiturages: Record<string, () => Covoiturage> = Object.fromEntries(
-  covoiturages.map((trajet) => [`GET /covoiturages/${trajet.id}`, () => trajet]),
+  covoiturages.flatMap((trajet) => [
+    [`GET /covoiturages/${trajet.id}`, () => trajet],
+    [`PUT /covoiturages/${trajet.id}`, () => trajet],
+  ]),
 );
 
 /**
@@ -420,6 +424,7 @@ export const REPONSES_MOCK: Record<string, ReponseMock> = {
   'GET /covoiturages/findall': () => covoiturages,
   ...reponsesCovoiturages,
   'GET /covoiturages/mes-annonces': () => mesAnnonces,
+  'POST /covoiturages/create': () => mesAnnonces[0],
   ...reponsesMesAnnonces,
   'GET /reservations-covoiturage/mes-reservations': () => mesReservationsCovoiturage,
   'GET /reservations-vehicules/mes-reservations': () => mesReservationsVehicule,
