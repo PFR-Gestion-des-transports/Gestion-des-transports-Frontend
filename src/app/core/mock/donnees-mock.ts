@@ -258,7 +258,7 @@ const mesReservationsCovoiturage: ReservationCovoiturage[] = [
   {
     id: 1,
     statut: 'PAS_COMMENCEE',
-    utilisateur: moi,
+    utilisateur: resume(moi),
     covoiturage: covoiturage(3, 'Montpellier', 'Nîmes', dansJours(2, 8, 15), {
       conducteur: resume(utilisateurs[1]),
     }),
