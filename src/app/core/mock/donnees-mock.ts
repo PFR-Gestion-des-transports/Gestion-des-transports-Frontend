@@ -20,7 +20,6 @@ import { depuisIsoLocal, versIsoLocal } from '../utils/date-iso';
  * les trajets restent « à venir ».
  */
 
-/** Date-heure ISO locale dans `jours` jours, à `heure`:`minute`. */
 /** Dans quelques heures, à la minute près : pour un trajet à moins de 24 h du départ. */
 function dansHeures(heures: number): string {
   const date = new Date(Date.now() + heures * 3_600_000);
@@ -28,6 +27,7 @@ function dansHeures(heures: number): string {
   return versIsoLocal(date);
 }
 
+/** Date-heure ISO locale dans `jours` jours, à `heure`:`minute`. */
 function dansJours(jours: number, heure: number, minute = 0): string {
   const date = new Date();
   date.setDate(date.getDate() + jours);

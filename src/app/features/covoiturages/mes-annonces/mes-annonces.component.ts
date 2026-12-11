@@ -13,6 +13,7 @@ import {
   annoncesDeCategorie,
   CATEGORIES_ANNONCE,
   CategorieAnnonce,
+  libellePlacesPrises,
   presenterAnnonce,
 } from './annonces';
 import { CarteAnnonceComponent } from './carte-annonce/carte-annonce.component';
@@ -68,9 +69,7 @@ export class MesAnnoncesComponent {
       return 'Aucun trajet à venir pour le moment.';
     }
     const places = aVenir.reduce((total, a) => total + a.placesPrises, 0);
-    return `${aVenir.length} ${aVenir.length > 1 ? 'trajets' : 'trajet'} à venir · ${places} ${
-      places > 1 ? 'places prises' : 'place prise'
-    }`;
+    return `${aVenir.length} ${aVenir.length > 1 ? 'trajets' : 'trajet'} à venir · ${libellePlacesPrises(places)}`;
   });
 
   protected readonly enAttente = signal<ActionEnAttente | null>(null);
@@ -88,7 +87,7 @@ export class MesAnnoncesComponent {
           titre: `Annuler le trajet ${trajet} ?`,
           message:
             (prises > 0
-              ? `Les réservations de vos passagers seront annulées (${prises} ${prises > 1 ? 'places prises' : 'place prise'}). `
+              ? `Les réservations de vos passagers seront annulées (${libellePlacesPrises(prises)}). `
               : '') + 'L’annonce restera visible dans « Annulées ».',
           libelle: 'Annuler le trajet',
           renoncer: 'Garder le trajet',
@@ -146,7 +145,7 @@ export class MesAnnoncesComponent {
           this.covoiturages.update((liste = []) => majListe(liste, reponse));
         },
         error: (erreur: unknown) => {
-          if (erreur instanceof ApiError && [400, 404, 409].includes(erreur.status)) {
+          if (erreur instanceof ApiError && [400, 403, 404, 409].includes(erreur.status)) {
             this.erreurAction.set(erreur.message);
           }
         },

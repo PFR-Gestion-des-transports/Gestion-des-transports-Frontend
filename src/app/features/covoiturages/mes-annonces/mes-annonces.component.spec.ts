@@ -58,7 +58,7 @@ describe('MesAnnoncesComponent', () => {
     const cartes = element.querySelectorAll('app-carte-annonce');
     expect(cartes.length).toBe(2);
     expect(cartes[0].textContent).toContain('Montpellier → Nîmes');
-    expect(cartes[0].textContent).toContain('1 / 3 place prise');
+    expect(cartes[0].textContent).toContain('1 place prise sur 3');
     expect(element.textContent).toContain('2 trajets à venir · 1 place prise');
   });
 

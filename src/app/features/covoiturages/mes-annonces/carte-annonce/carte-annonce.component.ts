@@ -5,7 +5,7 @@ import {
   CLASSE_PASTILLE_STATUT_COVOITURAGE,
   LIBELLES_STATUT_COVOITURAGE,
 } from '../../../../shared/libelles/libelles';
-import { AnnonceAffichee } from '../annonces';
+import { AnnonceAffichee, libellePlacesPrises } from '../annonces';
 
 /** Carte d'une annonce de « Mes annonces » : trajet, date, places prises et actions. */
 @Component({
@@ -27,6 +27,6 @@ export class CarteAnnonceComponent {
     const a = this.annonce();
     return a.statut === 'ANNULE'
       ? 'Réservations annulées'
-      : `${a.placesPrises} / ${a.placesInitiales} ${a.placesPrises > 1 ? 'places prises' : 'place prise'}`;
+      : `${libellePlacesPrises(a.placesPrises)} sur ${a.placesInitiales}`;
   });
 }

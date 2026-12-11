@@ -44,6 +44,11 @@ export interface AnnonceAffichee {
   supprimable: boolean;
 }
 
+/** « 1 place prise », « 3 places prises » (0 au singulier, comme en français). */
+export function libellePlacesPrises(nombre: number): string {
+  return `${nombre} ${nombre > 1 ? 'places prises' : 'place prise'}`;
+}
+
 export function presenterAnnonce(covoiturage: Covoiturage, maintenant: Date): AnnonceAffichee {
   const dateDepart = depuisIsoLocal(covoiturage.dateHeureDebut);
   const aVenir = covoiturage.statut === 'PAS_COMMENCER';
