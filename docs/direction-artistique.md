@@ -87,6 +87,7 @@ Réutilise-les avant d'écrire du CSS (voir `AGENTS.md` § 5.1) :
 | `button.danger`                                     | Bouton pilule rouge : confirmer une suppression                                                            |
 | `.page`, `.carte`                                   | Bloc blanc arrondi (20 px), 24 px de marge intérieure                                                      |
 | `.bandeau`                                          | Grand bloc vert d'en-tête de page, texte blanc, cercles `.decor`                                           |
+| `.bandeau.entete`, `.accroche`                      | En-tête de page standard : contenu empilé, titre et explication dans `.accroche` (40 rem max)              |
 | `.grille-cartes`                                    | Rangée de cartes qui passent à la ligne (18 rem minimum chacune)                                           |
 | `.pastille` (`.jaune`, `.bleu`, `.rouge`, `.grise`) | Étiquette arrondie : type de trajet, statut                                                                |
 | `.alerte.erreur`, `.alerte.info`                    | Message dans un formulaire                                                                                 |

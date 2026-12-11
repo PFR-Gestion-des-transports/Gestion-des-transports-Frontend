@@ -40,6 +40,9 @@
           <div class="identite">
             <p class="nom">
               <strong>{{ item.utilisateur.prenom }} {{ item.utilisateur.nom }}</strong>
+              <span class="pastille" [class.jaune]="item.admin">
+                {{ item.admin ? 'Administrateur' : 'Collaborateur' }}
+              </span>
               @if (item.moi) {
                 <span class="pastille bleu">Vous</span>
               }
@@ -47,9 +50,6 @@
             <p class="texte-doux">{{ item.utilisateur.email }}</p>
             <p class="texte-doux">{{ item.utilisateur.adresse.ville }}</p>
           </div>
-          <span class="pastille" [class.jaune]="item.admin">
-            {{ item.admin ? 'Administrateur' : 'Collaborateur' }}
-          </span>
           <div class="actions">
             <a class="bouton secondaire" [routerLink]="[item.utilisateur.id, 'modifier']">
               Modifier

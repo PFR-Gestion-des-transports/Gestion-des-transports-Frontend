@@ -362,6 +362,11 @@ a.bouton.secondaire:hover {
   outline-color: var(--accent);
 }
 
+/* Sur une carte blanche posée dans le bandeau, le contour de focus redevient vert. */
+.bandeau .carte :focus-visible {
+  outline-color: var(--focus);
+}
+
 /* Contenu du bandeau au-dessus des cercles */
 .bandeau > :not(.decor) {
   position: relative;
@@ -386,6 +391,30 @@ a.bouton.secondaire:hover {
   width: 12.5rem;
   height: 12.5rem;
   background: var(--accent);
+}
+
+/* En-tête de page standard : contenu empilé, titre et explication dans <div class="accroche"> */
+.bandeau.entete {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-6);
+  padding-block: var(--espace-10);
+}
+
+.bandeau .accroche {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2);
+  max-width: 40rem;
+}
+
+.bandeau .accroche h1,
+.bandeau .accroche p {
+  margin: 0;
+}
+
+.bandeau .accroche p {
+  font-size: 1.0625rem;
 }
 
 @media (max-width: 40rem) {

@@ -1,34 +1,35 @@
-<section class="page" aria-labelledby="titre-recherche">
-  <h1 id="titre-recherche">Rechercher un covoiturage</h1>
-  <p class="texte-doux">
-    Renseignez vos critères ou laissez les champs vides pour voir tous les trajets.
-  </p>
+<section class="bandeau entete" aria-labelledby="titre-recherche">
+  <span class="decor vert" aria-hidden="true"></span>
+  <span class="decor jaune" aria-hidden="true"></span>
 
-  <form [formGroup]="form" (ngSubmit)="rechercher()" novalidate>
-    <div class="ligne">
-      <label>
-        Ville de départ
-        <input type="text" formControlName="villeDepart" [attr.maxlength]="longueurVilleMax" />
-        @if (form.controls.villeDepart.touched && form.controls.villeDepart.invalid) {
-          <small class="erreur-champ"
-            >La ville ne doit pas dépasser {{ longueurVilleMax }} caractères.</small
-          >
-        }
-      </label>
-      <label>
-        Ville d’arrivée
-        <input type="text" formControlName="villeArrivee" [attr.maxlength]="longueurVilleMax" />
-        @if (form.controls.villeArrivee.touched && form.controls.villeArrivee.invalid) {
-          <small class="erreur-champ"
-            >La ville ne doit pas dépasser {{ longueurVilleMax }} caractères.</small
-          >
-        }
-      </label>
-      <label>
-        Date de départ
-        <input type="date" formControlName="date" />
-      </label>
-    </div>
+  <div class="accroche">
+    <h1 id="titre-recherche">Rechercher un covoiturage</h1>
+    <p>Renseignez vos critères ou laissez les champs vides pour voir tous les trajets.</p>
+  </div>
+
+  <form class="carte" [formGroup]="form" (ngSubmit)="rechercher()" novalidate>
+    <label>
+      Ville de départ
+      <input type="text" formControlName="villeDepart" [attr.maxlength]="longueurVilleMax" />
+      @if (form.controls.villeDepart.touched && form.controls.villeDepart.invalid) {
+        <small class="erreur-champ"
+          >La ville ne doit pas dépasser {{ longueurVilleMax }} caractères.</small
+        >
+      }
+    </label>
+    <label>
+      Ville d’arrivée
+      <input type="text" formControlName="villeArrivee" [attr.maxlength]="longueurVilleMax" />
+      @if (form.controls.villeArrivee.touched && form.controls.villeArrivee.invalid) {
+        <small class="erreur-champ"
+          >La ville ne doit pas dépasser {{ longueurVilleMax }} caractères.</small
+        >
+      }
+    </label>
+    <label>
+      Date de départ
+      <input type="date" formControlName="date" />
+    </label>
     <button class="accent" type="submit" [disabled]="chargement()">
       {{ chargement() ? 'Recherche en cours…' : 'Rechercher' }}
     </button>
