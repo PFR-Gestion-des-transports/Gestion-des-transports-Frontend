@@ -1,0 +1,102 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.carte {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-3);
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--espace-3);
+}
+
+.entete h3 {
+  margin: 0;
+}
+
+.entete .pastille {
+  flex: none;
+}
+
+.infos,
+.places,
+.aide {
+  margin: 0;
+}
+
+.infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-1) var(--espace-4);
+}
+
+.date {
+  font-weight: 700;
+  color: var(--texte);
+}
+
+.places {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  padding: var(--espace-3) var(--espace-4);
+  border-radius: var(--rayon);
+  background: var(--fond);
+  font-weight: 600;
+}
+
+.sieges {
+  display: flex;
+  gap: var(--espace-1);
+}
+
+.siege {
+  width: 0.875rem;
+  height: 0.875rem;
+  box-sizing: border-box;
+  border: 2px solid var(--primaire);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.siege.prise {
+  background: var(--primaire);
+}
+
+.aide {
+  font-size: var(--taille-petit);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-top: auto;
+  padding-top: var(--espace-1);
+}
+
+.espace {
+  flex: 1;
+}
+
+/* Action destructive discrète : texte rouge sans fond, la confirmation porte le bouton rouge. */
+button.lien-danger {
+  padding-inline: var(--espace-3);
+  border-color: transparent;
+  background: transparent;
+  color: var(--erreur);
+}
+
+button.lien-danger:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--erreur-clair);
+}

@@ -103,7 +103,8 @@ Convention des pastilles de trajet : **passager** = `.pastille` (vert),
 Statut d'un véhicule : **en service** = `.pastille`, **en réparation** = `.pastille.jaune`,
 **hors service** = `.pastille.rouge`.
 Statut d'une réservation : **à venir** = `.pastille.bleu`, **en cours** = `.pastille`,
-**terminée** = `.pastille.grise`, **annulée** = `.pastille.rouge`.
+**terminée** = `.pastille.grise`, **annulée** = `.pastille.rouge`. Statut d'un covoiturage : mêmes
+couleurs (`CLASSE_PASTILLE_STATUT_COVOITURAGE`).
 
 Fenêtres : une seule modale générique (`app-modale`) et une seule confirmation
 (`app-confirmation`), dans `src/app/shared/components/`.

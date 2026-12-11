@@ -1,14 +1,87 @@
-<section class="page">
-  <h1>Mes annonces de covoiturage</h1>
+<section class="bandeau">
+  <span class="decor vert" aria-hidden="true"></span>
+  <span class="decor jaune" aria-hidden="true"></span>
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>Liste : <code>CovoiturageApiService.mesAnnonces()</code>.</li>
-      <li>
-        Actions : modifier (<code>modifier()</code>), annuler (<code>annuler()</code>), supprimer
-        (<code>supprimer()</code>, 409 s'il y a des passagers).
-      </li>
-    </ul>
+  <div class="accroche">
+    <h1>Mes annonces</h1>
+    <p>Les trajets que vous proposez à vos collègues en tant que conducteur.</p>
+  </div>
+
+  <div class="actions">
+    <a class="bouton accent" routerLink="/covoiturages/nouveau">Proposer un trajet</a>
+    @if (annonces().length > 0) {
+      <p class="resume">{{ resume() }}</p>
+    }
   </div>
 </section>
+
+<app-etat-chargement
+  class="pile"
+  [chargement]="covoiturages.isLoading()"
+  [erreur]="erreur()"
+  (reessayer)="covoiturages.reload()"
+>
+  @if (annonces().length > 0) {
+    <div class="filtres" role="group" aria-label="Filtrer mes annonces">
+      @for (f of filtres(); track f.valeur) {
+        <button
+          type="button"
+          class="secondaire"
+          [class.actif]="categorie() === f.valeur"
+          [attr.aria-pressed]="categorie() === f.valeur"
+          (click)="categorie.set(f.valeur)"
+        >
+          {{ f.libelle }} · {{ f.nombre }}
+        </button>
+      }
+    </div>
+
+    @if (visibles().length > 0) {
+      <ul class="grille">
+        @for (annonce of visibles(); track annonce.id) {
+          <li>
+            <app-carte-annonce
+              [annonce]="annonce"
+              (annuler)="demander('annuler', $event)"
+              (supprimer)="demander('supprimer', $event)"
+            />
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="carte aucune texte-doux">Aucune annonce dans cette catégorie.</p>
+    }
+  } @else {
+    <section class="carte etat-vide">
+      <span class="illustration" aria-hidden="true">
+        <svg width="92" height="38" viewBox="0 0 120 48">
+          <path d="M6 36v-8l10-4 16-12h38l18 12 18 4c4 1 6 4 6 8" />
+          <path d="M6 36h13M41 36h38M101 36h13" />
+          <circle cx="30" cy="36" r="9" />
+          <circle cx="90" cy="36" r="9" />
+          <path d="M36 24l10-8h20l12 8z" />
+        </svg>
+      </span>
+      <h2>Vous n’avez proposé aucun trajet</h2>
+      <p class="texte-doux">
+        Vous faites souvent la même route ? Proposez-la à vos collègues : ils pourront réserver une
+        place.
+      </p>
+      <a class="bouton" routerLink="/covoiturages/nouveau">Proposer un trajet</a>
+    </section>
+  }
+</app-etat-chargement>
+
+@if (confirmation(); as c) {
+  <app-confirmation
+    [titre]="c.titre"
+    [message]="c.message"
+    [libelleConfirmer]="c.libelle"
+    [libelleAnnuler]="c.renoncer"
+    [danger]="true"
+    [enCours]="enCours()"
+    [erreur]="erreurAction()"
+    (confirmer)="confirmer()"
+    (annuler)="fermer()"
+  />
+}
