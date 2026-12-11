@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import localeFr from '@angular/common/locales/fr';
 import { LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { AuthService } from '../../../core/auth/auth.service';
 import { apiUrl } from '../../../core/http/api-url';
 import { errorInterceptor } from '../../../core/http/error.interceptor';
@@ -150,5 +150,51 @@ describe('RechercheCovoituragesComponent', () => {
     const requete = backend.expectOne(url);
     fixture.destroy();
     expect(requete.cancelled).toBe(true);
+  });
+});
+
+describe('RechercheCovoituragesComponent depuis la recherche rapide de l’accueil', () => {
+  it('reprend les critères de l’URL dans le formulaire et la première recherche', () => {
+    registerLocaleData(localeFr);
+    TestBed.configureTestingModule({
+      imports: [RechercheCovoituragesComponent],
+      providers: [
+        provideRouter([]),
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: LOCALE_ID, useValue: 'fr-FR' },
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              queryParamMap: convertToParamMap({
+                villeDepart: 'Nantes',
+                villeArrivee: 'Rennes',
+                date: '2026-12-15',
+              }),
+            },
+          },
+        },
+      ],
+    });
+    const backend = TestBed.inject(HttpTestingController);
+    const fixture = TestBed.createComponent(RechercheCovoituragesComponent);
+    const element: HTMLElement = fixture.nativeElement;
+    fixture.detectChanges();
+    const champ = (nom: string) =>
+      element.querySelector<HTMLInputElement>(`[formControlName="${nom}"]`)?.value;
+    expect(champ('villeDepart')).toBe('Nantes');
+    expect(champ('villeArrivee')).toBe('Rennes');
+    expect(champ('date')).toBe('2026-12-15');
+    backend
+      .expectOne(apiUrl('/covoiturages/findall'))
+      .flush([
+        trajet,
+        { ...trajet, id: 8, dateHeureDebut: '2026-12-16T08:00:00' },
+        { ...trajet, id: 9, adresseDepart: { ...trajet.adresseDepart, ville: 'Brest' } },
+      ]);
+    fixture.detectChanges();
+    expect(element.querySelectorAll('article')).toHaveLength(1);
+    backend.verify();
   });
 });
