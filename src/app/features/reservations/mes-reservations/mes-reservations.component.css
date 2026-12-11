@@ -2,7 +2,3 @@
   display: grid;
   gap: var(--espace-6);
 }
-
-.bandeau p {
-  margin-bottom: 0;
-}

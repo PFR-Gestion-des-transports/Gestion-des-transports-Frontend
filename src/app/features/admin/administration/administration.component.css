@@ -4,30 +4,6 @@
   gap: var(--espace-6);
 }
 
-/* Bandeau : titre, explication et onglets (cercles : styles globaux) */
-.bandeau {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espace-6);
-  padding-block: var(--espace-10);
-}
-
-.accroche {
-  display: flex;
-  flex-direction: column;
-  gap: var(--espace-2);
-  max-width: 38rem;
-}
-
-.accroche h1,
-.accroche p {
-  margin: 0;
-}
-
-.accroche p {
-  font-size: 1.0625rem;
-}
-
 .accroche .surtitre {
   display: flex;
   align-items: center;
