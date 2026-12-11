@@ -21,6 +21,13 @@ import { depuisIsoLocal, versIsoLocal } from '../utils/date-iso';
  */
 
 /** Date-heure ISO locale dans `jours` jours, à `heure`:`minute`. */
+/** Dans quelques heures, à la minute près : pour un trajet à moins de 24 h du départ. */
+function dansHeures(heures: number): string {
+  const date = new Date(Date.now() + heures * 3_600_000);
+  date.setSeconds(0, 0);
+  return versIsoLocal(date);
+}
+
 function dansJours(jours: number, heure: number, minute = 0): string {
   const date = new Date();
   date.setDate(date.getDate() + jours);
@@ -211,10 +218,41 @@ function covoiturage(
   };
 }
 
+/** Mes annonces : à venir (dont une à moins de 24 h et une sans place prise), terminée, annulée. */
 const mesAnnonces: Covoiturage[] = [
-  covoiturage(1, 'Montpellier', 'Sète', dansJours(4, 17, 45), { nbrPlaceRestante: 1 }),
-  covoiturage(2, 'Montpellier', 'Béziers', dansJours(-3, 8, 0), { statut: 'TERMINE' }),
+  covoiturage(1, 'Montpellier', 'Sète', dansJours(4, 17, 45), {
+    nbrPlaceRestante: 1,
+    dureeMinutes: 45,
+  }),
+  covoiturage(2, 'Montpellier', 'Béziers', dansJours(-3, 8, 0), {
+    statut: 'TERMINE',
+    nbrPlaceRestante: 0,
+    dureeMinutes: 70,
+  }),
+  covoiturage(4, 'Montpellier', 'Lunel', dansHeures(20), {
+    nbrPlaceInitial: 2,
+    nbrPlaceRestante: 1,
+    dureeMinutes: 30,
+  }),
+  covoiturage(5, 'Montpellier', 'Nîmes', dansJours(6, 7, 30), {
+    nbrPlaceRestante: 3,
+    dureeMinutes: 50,
+  }),
+  covoiturage(6, 'Sète', 'Montpellier', dansJours(-6, 18, 0), {
+    statut: 'ANNULE',
+    nbrPlaceInitial: 2,
+    nbrPlaceRestante: 2,
+    dureeMinutes: 45,
+  }),
 ];
+
+/** Annulation et suppression de mes annonces (réponses du back, les données ne changent pas). */
+const reponsesMesAnnonces: Record<string, () => unknown> = Object.fromEntries(
+  mesAnnonces.flatMap((trajet) => [
+    [`PATCH /covoiturages/${trajet.id}/annuler`, () => ({ ...trajet, statut: 'ANNULE' })],
+    [`DELETE /covoiturages/${trajet.id}`, () => null],
+  ]),
+);
 
 const mesReservationsCovoiturage: ReservationCovoiturage[] = [
   {
@@ -382,6 +420,7 @@ export const REPONSES_MOCK: Record<string, ReponseMock> = {
   'GET /covoiturages/findall': () => covoiturages,
   ...reponsesCovoiturages,
   'GET /covoiturages/mes-annonces': () => mesAnnonces,
+  ...reponsesMesAnnonces,
   'GET /reservations-covoiturage/mes-reservations': () => mesReservationsCovoiturage,
   'GET /reservations-vehicules/mes-reservations': () => mesReservationsVehicule,
   'GET /vehicules/service': vehiculesServiceLibres,

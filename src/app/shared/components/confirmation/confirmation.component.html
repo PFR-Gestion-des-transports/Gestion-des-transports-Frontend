@@ -5,7 +5,7 @@
   }
   <div class="actions">
     <button type="button" class="secondaire" [disabled]="enCours()" (click)="annuler.emit()">
-      Annuler
+      {{ libelleAnnuler() }}
     </button>
     <button
       type="button"

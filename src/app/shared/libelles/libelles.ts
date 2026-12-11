@@ -91,3 +91,14 @@ export const CLASSE_PASTILLE_STATUT_RESERVATION: Record<StatutReservation, strin
   TERMINEE: 'grise',
   ANNULEE: 'rouge',
 };
+
+/**
+ * Couleur de la pastille d'un statut de covoiturage, comme pour une réservation : à venir =
+ * `.pastille.bleu`, en cours = `.pastille`, terminé = `.pastille.grise`, annulé = `.pastille.rouge`.
+ */
+export const CLASSE_PASTILLE_STATUT_COVOITURAGE: Record<StatutCovoiturage, string> = {
+  PAS_COMMENCER: 'bleu',
+  EN_COURS: '',
+  TERMINE: 'grise',
+  ANNULE: 'rouge',
+};
