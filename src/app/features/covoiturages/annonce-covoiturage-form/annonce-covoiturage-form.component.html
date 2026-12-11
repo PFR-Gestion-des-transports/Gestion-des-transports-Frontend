@@ -1,22 +1,50 @@
-<section class="page">
-  <h1>{{ id() ? 'Modifier le covoiturage' : 'Proposer un covoiturage' }}</h1>
+<section class="bandeau">
+  <span class="decor vert" aria-hidden="true"></span>
+  <span class="decor jaune" aria-hidden="true"></span>
 
-  <div class="todo">
-    <strong>À faire</strong>
-    <ul>
-      <li>
-        Création si pas d'id (<code>creer()</code>), modification sinon (<code>modifier()</code>,
-        refusée à moins de 24 h du départ).
-      </li>
-      <li>
-        Véhicule : <code>VehiculeApiService.mesVehiculesDisponibles()</code>, plus les véhicules de
-        service réservés sur le trajet (<code>vehiculesServiceReservesParMoi()</code>). Places entre
-        1 et le nombre de places du véhicule moins le conducteur.
-      </li>
-      <li>
-        Date : champ datetime-local converti avec <code>depuisChampDateHeure()</code>. Durée estimée
-        obligatoire (<code>dureeMinutes</code>, de 1 à 1440).
-      </li>
-    </ul>
+  <div class="accroche">
+    <a [routerLink]="retour">← Mes annonces</a>
+    <h1>{{ titre() }}</h1>
+    @if (charge()?.covoiturage; as c) {
+      <p>
+        {{ c.adresseDepart.ville }} → {{ c.adresseArrivee.ville }},
+        {{ c.dateHeureDebut | date: "EEEE d MMMM 'à' HH:mm" }}.
+      </p>
+    } @else {
+      <p>
+        Indiquez votre trajet, l'heure de départ et la voiture : vos collègues pourront réserver une
+        place dès la publication.
+      </p>
+    }
   </div>
 </section>
+
+<app-etat-chargement
+  [chargement]="donnees.isLoading()"
+  [erreur]="erreurChargement()"
+  (reessayer)="donnees.reload()"
+>
+  @if (verrouillee(); as c) {
+    <section class="carte verrou">
+      <span class="pastille">{{ libellesStatut[c.statut] }}</span>
+      <h2>Ce covoiturage ne peut plus être modifié</h2>
+      <p class="texte-doux">
+        Une annonce se modifie tant qu'elle est à venir, jusqu'à 24 h avant le départ. Depuis vos
+        annonces, vous pouvez encore l'annuler ou ajuster les places prises hors de l'application
+        avant le départ.
+      </p>
+      <a class="bouton" [routerLink]="retour">Retour à mes annonces</a>
+    </section>
+  } @else if (charge(); as d) {
+    <app-formulaire-covoiturage
+      [covoiturage]="d.covoiturage"
+      [vehiculesPerso]="d.vehicules"
+      [reservationsService]="d.reservations"
+      [libelleValider]="libelleValider()"
+      [enCours]="enCours()"
+      [erreur]="erreur()"
+      (valider)="enregistrer($event)"
+      (annuler)="annuler()"
+    />
+  }
+</app-etat-chargement>

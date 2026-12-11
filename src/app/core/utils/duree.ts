@@ -15,3 +15,12 @@ export function libelleDuree(debut: Date, fin: Date): string {
   const partieHeures = reste > 0 ? `${reste} h` : '';
   return [partieJours, partieHeures].filter(Boolean).join(' et ');
 }
+
+/** Durée d'un trajet en minutes, lisible : « 45 min », « 1 h », « 1 h 30 ». */
+export function libelleMinutes(minutes: number): string {
+  if (minutes < 60) {
+    return `${minutes} min`;
+  }
+  const reste = minutes % 60;
+  return `${Math.floor(minutes / 60)} h${reste ? ` ${String(reste).padStart(2, '0')}` : ''}`;
+}
