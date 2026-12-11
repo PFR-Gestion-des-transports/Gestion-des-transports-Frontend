@@ -1,0 +1,41 @@
+@let a = annonce();
+<article class="carte">
+  <header class="entete">
+    <h3>{{ a.depart }} → {{ a.arrivee }}</h3>
+    <span class="pastille {{ pastilles[a.statut] }}">{{ libellesStatut[a.statut] }}</span>
+  </header>
+
+  <p class="infos texte-doux">
+    <span class="date">{{ a.dateDepart | date: formatDate }}</span>
+    <span>{{ a.duree }}</span>
+  </p>
+
+  <p class="places">
+    <span class="sieges" aria-hidden="true">
+      @for (prise of a.sieges; track $index) {
+        <span class="siege" [class.prise]="prise"></span>
+      }
+    </span>
+    {{ places() }}
+  </p>
+
+  @if (a.modificationBloquee) {
+    <p class="aide texte-doux">Départ dans moins de 24 h : le trajet ne peut plus être modifié.</p>
+  }
+
+  <div class="actions">
+    <a class="bouton secondaire" [routerLink]="['/covoiturages', a.id]">Voir</a>
+    @if (a.modifiable) {
+      <a class="bouton secondaire" [routerLink]="['/covoiturages', a.id, 'modifier']">Modifier</a>
+    } @else if (a.modificationBloquee) {
+      <button type="button" class="secondaire" disabled>Modifier</button>
+    }
+    <span class="espace"></span>
+    @if (a.annulable) {
+      <button type="button" class="lien-danger" (click)="annuler.emit(a)">Annuler le trajet</button>
+    }
+    @if (a.supprimable) {
+      <button type="button" class="lien-danger" (click)="supprimer.emit(a)">Supprimer</button>
+    }
+  </div>
+</article>

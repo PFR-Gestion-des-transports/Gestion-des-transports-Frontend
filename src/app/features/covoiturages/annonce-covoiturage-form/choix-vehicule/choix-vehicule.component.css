@@ -1,0 +1,71 @@
+:host {
+  display: grid;
+  gap: var(--espace-3);
+}
+
+.groupes {
+  display: grid;
+  gap: var(--espace-2);
+}
+
+.titre-groupe {
+  margin: var(--espace-2) 0 0;
+  font-size: var(--taille-petit);
+  font-weight: 700;
+  color: var(--texte-doux);
+}
+
+/* Carte radio : le cercle suit l'état du bouton radio, masqué mais accessible au clavier. */
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--espace-4);
+  padding: var(--espace-4);
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--surface);
+  color: var(--texte);
+  font-size: var(--taille-texte);
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.option input {
+  flex: none;
+  width: 1.25rem;
+  min-height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--primaire);
+}
+
+.option:has(input:checked) {
+  border-color: var(--primaire);
+  background: var(--primaire-clair);
+}
+
+.description {
+  display: grid;
+  flex: 1;
+}
+
+.description .texte-doux {
+  font-size: var(--taille-petit);
+}
+
+.vide {
+  padding: var(--espace-5);
+  border-radius: var(--rayon-carte);
+  background: var(--fond);
+  text-align: center;
+}
+
+.vide p,
+.liens {
+  margin: 0;
+}
+
+.liens {
+  font-size: var(--taille-petit);
+}

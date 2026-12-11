@@ -15,6 +15,8 @@ export class ConfirmationComponent {
   readonly titre = input.required<string>();
   readonly message = input.required<string>();
   readonly libelleConfirmer = input('Confirmer');
+  /** Libellé du bouton qui renonce à l'action (« Garder le trajet » quand l'action est déjà une annulation). */
+  readonly libelleAnnuler = input('Annuler');
   /** Action irréversible : bouton de confirmation en rouge. */
   readonly danger = input(false);
   /** Action en cours : boutons désactivés. */

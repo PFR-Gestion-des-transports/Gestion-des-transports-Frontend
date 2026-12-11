@@ -1,4 +1,4 @@
-import { libelleDuree } from './duree';
+import { libelleDuree, libelleMinutes } from './duree';
 
 describe('libelleDuree', () => {
   const debut = new Date(2030, 2, 30, 8, 0);
@@ -17,5 +17,16 @@ describe('libelleDuree', () => {
   it('renvoie une chaîne vide si la fin ne suit pas le début', () => {
     expect(libelleDuree(debut, debut)).toBe('');
     expect(libelleDuree(debut, apres(-2))).toBe('');
+  });
+});
+
+describe('libelleMinutes', () => {
+  it.each([
+    [45, '45 min'],
+    [60, '1 h'],
+    [70, '1 h 10'],
+    [125, '2 h 05'],
+  ])('%i min donnent « %s »', (minutes, attendu) => {
+    expect(libelleMinutes(minutes)).toBe(attendu);
   });
 });

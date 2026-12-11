@@ -1,0 +1,13 @@
+/* Un message d'erreur sous un champ ne doit pas étirer ses voisins de ligne. */
+.ligne {
+  align-items: flex-start;
+}
+
+/* Sans largeur explicite, le champ garde sa taille par défaut et élargit la colonne courte. */
+.court {
+  min-width: 0;
+}
+
+.court input {
+  width: 100%;
+}

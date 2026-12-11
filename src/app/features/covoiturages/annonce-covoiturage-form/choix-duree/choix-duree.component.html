@@ -1,0 +1,45 @@
+<div class="pilules" role="radiogroup" aria-label="Durée estimée du trajet">
+  @for (option of options; track option.minutes) {
+    <label class="pilule">
+      <input
+        type="radio"
+        name="duree"
+        [checked]="!autre() && minutes() === option.minutes"
+        (change)="choisirRaccourci(option.minutes)"
+      />
+      {{ option.libelle }}
+    </label>
+  }
+  <label class="pilule">
+    <input type="radio" name="duree" [checked]="autre()" (change)="ouvrirAutre()" />
+    Autre
+  </label>
+</div>
+
+@if (autre()) {
+  <div class="ligne">
+    <label class="court">
+      Heures
+      <input
+        #h
+        type="number"
+        min="0"
+        [max]="heuresMax"
+        [value]="heures()"
+        (input)="saisir(h.valueAsNumber, m.valueAsNumber)"
+      />
+    </label>
+    <label class="court">
+      Minutes
+      <input
+        #m
+        type="number"
+        min="0"
+        max="59"
+        step="5"
+        [value]="reste()"
+        (input)="saisir(h.valueAsNumber, m.valueAsNumber)"
+      />
+    </label>
+  </div>
+}

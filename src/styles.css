@@ -182,6 +182,63 @@ textarea.ng-touched.ng-invalid {
   font-size: var(--taille-petit);
 }
 
+/* Choix unique en pilules : <div class="pilules"><label class="pilule"><input type="radio" />…</label></div> */
+.pilules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+}
+
+/* Bouton radio présenté en pilule : sélectionné = vert plein */
+.pilule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--espace-2) var(--espace-5);
+  border: 1.5px solid var(--bordure-champ);
+  border-radius: var(--rayon-pilule);
+  background: var(--surface);
+  color: var(--texte);
+  font-size: var(--taille-texte);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pilule input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pilule:has(input:checked) {
+  border-color: var(--primaire);
+  background: var(--primaire);
+  color: var(--texte-sur-primaire);
+}
+
+.pilule:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Point d'une étape de trajet : départ vert, arrivée jaune cerclée (<span class="point-trajet depart">) */
+.point-trajet {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+}
+
+.point-trajet.depart {
+  background: var(--primaire);
+}
+
+.point-trajet.arrivee {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--texte);
+}
+
 /* Boutons : primaire (vert) par défaut, .accent (jaune) pour l'action phare, .secondaire (contour) */
 button {
   font: inherit;
@@ -398,6 +455,12 @@ a.bouton.secondaire:hover {
   border-color: var(--primaire);
   background: var(--primaire);
   color: var(--texte-sur-primaire);
+}
+
+/* Le survol d'un bouton .secondaire ne doit pas éclaircir le choix courant (texte blanc illisible). */
+.filtres button.actif:hover:not(:disabled) {
+  border-color: var(--primaire-survol);
+  background: var(--primaire-survol);
 }
 
 .recherche {

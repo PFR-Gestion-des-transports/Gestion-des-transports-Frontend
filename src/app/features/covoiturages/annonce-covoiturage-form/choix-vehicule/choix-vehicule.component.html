@@ -1,0 +1,46 @@
+@if (groupes().length > 0) {
+  <div class="groupes" role="radiogroup" aria-label="Véhicule du covoiturage">
+    @for (groupe of groupes(); track groupe.titre) {
+      <p class="titre-groupe">{{ groupe.titre }}</p>
+      @for (option of groupe.options; track option.vehicule.id) {
+        @let v = option.vehicule;
+        <label class="option">
+          <input
+            type="radio"
+            name="vehicule"
+            [checked]="vehiculeId() === v.id"
+            (change)="choisir.emit(v.id)"
+          />
+          <span class="description">
+            <strong>{{ v.marque }} {{ v.modele }}</strong>
+            <span class="texte-doux">
+              {{ v.immatriculation }} · {{ v.nombreDePlace }} places
+              @if (option.reservation; as r) {
+                · réservé du {{ r.dateHeureDebut | date: formatDate }} au
+                {{ r.dateHeureFin | date: formatDate }}
+              }
+            </span>
+          </span>
+          @if (option.reservation) {
+            <span class="pastille jaune">Service</span>
+          }
+        </label>
+      }
+    }
+  </div>
+} @else {
+  <div class="vide">
+    <strong>Aucun véhicule pour ce créneau</strong>
+    <p class="texte-doux">
+      Vous n'avez pas de voiture en service, ni de véhicule de service réservé sur tout le trajet.
+    </p>
+  </div>
+}
+
+<p class="liens texte-doux">
+  Pas le bon véhicule ?
+  <a routerLink="/vehicules-service" [queryParams]="periodeRecherche()"
+    >Réserver un véhicule de service</a
+  >
+  ou <a routerLink="/mes-vehicules/nouveau">ajouter une voiture</a>.
+</p>
