@@ -2,7 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { catchError, map, of, startWith, Subject, switchMap } from 'rxjs';
 import {
   CovoiturageApiService,
@@ -30,10 +30,18 @@ export class RechercheCovoituragesComponent {
 
   protected readonly longueurVilleMax = 100;
   protected readonly libellesStatut = LIBELLES_STATUT_COVOITURAGE;
+  // Critères reçus dans l'URL, notamment depuis la recherche rapide de l'accueil.
+  private readonly criteresUrl = inject(ActivatedRoute).snapshot.queryParamMap;
   protected readonly form = inject(NonNullableFormBuilder).group({
-    villeDepart: ['', Validators.maxLength(this.longueurVilleMax)],
-    villeArrivee: ['', Validators.maxLength(this.longueurVilleMax)],
-    date: [''],
+    villeDepart: [
+      this.criteresUrl.get('villeDepart') ?? '',
+      Validators.maxLength(this.longueurVilleMax),
+    ],
+    villeArrivee: [
+      this.criteresUrl.get('villeArrivee') ?? '',
+      Validators.maxLength(this.longueurVilleMax),
+    ],
+    date: [this.criteresUrl.get('date') ?? ''],
   });
   protected readonly etat = toSignal(
     this.recherches.pipe(
